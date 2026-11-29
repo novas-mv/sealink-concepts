@@ -1,194 +1,236 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meatplus Foods · logo</title>
+<title>Meatplus Foods · logo and links to Sealink</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1B1F1D;--mute:#4F5652;--line:#E3E4EA;--bg:#FFFFFF}
+@page{size:297mm 210mm;margin:0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif}
-main{max-width:1180px;margin:0 auto;padding:48px 24px 96px}
-h1{font-size:34px;line-height:1.15;margin:0 0 8px}
-.lede{color:var(--mute);max-width:62ch;margin:0 0 8px}
-nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 40px}
-nav.jump a{padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin:0 0 28px}
-.opt-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
-.tag{flex:none;width:44px;height:44px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
-.kind{margin:0;color:var(--mute);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-h2{margin:0 0 6px;font-size:26px;line-height:1.2}
-.idea{margin:0 0 10px;max-width:70ch}
-.sw{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
-.sw li{display:flex;align-items:center;gap:6px}
-.chip{width:18px;height:18px;border-radius:5px;border:1px solid rgba(0,0,0,.15)}
-code{font:600 14px ui-monospace,Menlo,monospace}
-.contrast{margin:0;font-size:14px;color:var(--mute)}
-.row{display:grid;gap:14px}
-.logos{grid-template-columns:1.6fr 1.6fr .8fr .8fr;margin-bottom:14px}
-.use{grid-template-columns:1.4fr .9fr 1.4fr}
+html{background:#E4E6EA}
+body{margin:0;color:#1B1F1D;font:11pt/1.45 "Source Sans 3",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:297mm;height:210mm;margin:8mm auto;background:#fff;position:relative;overflow:hidden;padding:14mm 16mm 16mm;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+@media print{html{background:#fff}.pg{margin:0;box-shadow:none;break-after:page}}
+.pg>header{margin-bottom:6mm}
+.kick{margin:0 0 1mm;font-size:9pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4F5652}
+.kick.light{color:rgba(255,255,255,.75)}
+h1{font-size:28pt;line-height:1.1;margin:0 0 8mm;max-width:20ch;color:#fff}
+h2{font-size:20pt;line-height:1.15;margin:0}
+h3{font-size:12pt;margin:0 0 1mm}
+.lede{margin:0 0 5mm;max-width:80ch;color:#3A3F3C}
+.note{font-size:10pt;color:#4F5652;max-width:90ch;margin:5mm 0 0}
+.foot{position:absolute;left:16mm;right:16mm;bottom:7mm;display:flex;justify-content:space-between;font-size:8pt;color:#8A8F8C}
+code{font:600 8.5pt ui-monospace,Menlo,monospace}
 figure{margin:0}
-.tile{border-radius:10px;border:1px solid var(--line);height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 22px 34px;position:relative}
-.tile img{max-width:100%;max-height:110px}
-.tile.sq img{max-height:96px}
-figcaption{font-size:13px;color:var(--mute);margin-top:8px}
-.tile figcaption{position:absolute;left:12px;bottom:8px;margin:0}
-.tile figcaption.on-dark{color:#fff;opacity:.85}
-.scene{background:#F5F6F8;border-radius:10px;padding:16px 16px 10px;display:flex;flex-direction:column}
-.shop{justify-content:flex-end}
-.fascia{height:76px;border-radius:4px 4px 0 0;display:flex;align-items:center;justify-content:center;padding:10px}
-.fascia img{max-height:56px;max-width:80%}
-.front{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;background:#C9C3B6;padding:8px;height:120px}
-.win{background:linear-gradient(160deg,#9FB3B8,#6F8489);border-radius:2px}
-.door{background:#4B4F4D;border-radius:2px;display:flex;justify-content:center;padding-top:14px}
-.hang{width:42px;height:42px;border-radius:6px;display:grid;place-items:center;padding:5px}
-.hang img{max-width:100%;max-height:100%}
-.bagwrap{align-items:center;justify-content:flex-end}
-.bag{position:relative;width:150px;height:180px;margin-top:40px;border-radius:4px 4px 8px 8px;box-shadow:0 6px 14px rgba(0,0,0,.12),inset 0 -6px 0 rgba(0,0,0,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
-.handle{position:absolute;top:-36px;left:45px;width:60px;height:56px;border:6px solid;border-bottom:none;border-radius:30px 30px 0 0}
-.bag-mark{width:62px;max-height:62px}
-.bag-word{width:110px}
-.pair{justify-content:center}
-.pair-in{background:#fff;border-radius:6px;height:150px;display:flex;align-items:center;justify-content:center;gap:22px;padding:0 22px}
-.pair .sl{height:42px}
-.pair .mp{max-height:58px;max-width:44%}
-.pair .div{width:1px;align-self:stretch;margin:34px 0;background:#D5D1C8}
-.current .cur-wrap{position:relative;max-width:520px}
-.current img{width:100%;border-radius:10px;display:block}
-.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:#1B1F1D;color:#fff;font:700 14px/26px "Source Sans 3",sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}
-.cur-grid{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:28px;align-items:start}
-.look{margin:0;padding:0;list-style:none}
-.look li{display:flex;gap:10px;margin:0 0 10px}
-.look b.n{flex:none;width:24px;height:24px;border-radius:50%;background:#1B1F1D;color:#fff;font-size:13px;display:grid;place-items:center}
-.note{font-size:15px;color:var(--mute);max-width:70ch}
-.ba{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:14px;margin-bottom:14px;align-items:start}
-.pinwrap{position:relative;display:inline-block;max-width:100%}
-.pinwrap img{display:block;max-width:100%;max-height:110px}
-.sub{margin:18px 0 8px}
-.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:6px}
-.sz{height:110px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:22px}
-.px{image-rendering:pixelated}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.shop.big .fascia{height:96px}.shop.big .front{height:150px}
-.round{font-size:22px;margin:44px 0 14px;padding-top:10px;border-top:2px solid var(--ink)}
-
-.r3cur{margin-bottom:6px}
-.r3cur .cur-wrap{position:relative;max-width:520px}
-.r3cur .cur-wrap img{width:100%;border-radius:10px;display:block}
-.ovgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.ov{position:relative;border-radius:10px;height:150px;display:flex;align-items:center;justify-content:center;padding:18px 18px 30px}
-.ov img{max-width:88%;max-height:96px}
-.ov figcaption{position:absolute;left:12px;bottom:8px;margin:0;color:#fff;opacity:.9}
-.ovn{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;color:#1B1F1D;font-weight:700;font-size:13px;display:grid;place-items:center}
-.r3use{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
-.r3c{background:#F5F6F8;border-radius:10px;padding:16px 18px}
-.cr{list-style:none;margin:0 0 10px;padding:0;font-size:15px}
-.cr li{display:flex;gap:10px;align-items:center;margin:0 0 7px}
-.aa{flex:none;width:40px;height:28px;border-radius:5px;display:grid;place-items:center;font-weight:700;font-size:15px;border:1px solid rgba(0,0,0,.12)}
-.short{font-size:15px;margin:0 0 12px;padding:8px 12px;border-left:3px solid #C77700;background:#fff;border-radius:0 6px 6px 0}
-.szrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.szl{font-size:13px;color:var(--mute)}
-.szb{display:inline-flex;align-items:center;gap:12px;padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
-.pinbox{position:relative}
-.pinbox .pin{transform:translate(-50%,-50%);z-index:2}
-.lk3{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;gap:14px}
-.lk2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.lk2>*,.lk3>*{min-width:0}
-.slh,.topbar{overflow:hidden}
-.lkfoot{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-top:18px}
-.isrec{border:2px solid #1B1F1D}
-.rec{display:inline-block;vertical-align:middle;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#1B1F1D;color:#fff;border-radius:99px;padding:3px 10px;margin-left:8px}
-.meters{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0}
-.meter{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--mute)}
-.meter .ml{margin-right:6px}
-.meter i{width:22px;height:8px;border-radius:4px;background:#E2DED4}
-.meter i.on{background:#1B1F1D}
-.fascia.lk{justify-content:space-between;gap:12px;padding:10px 16px;position:relative;overflow:hidden}
-.fascia.lk .mpw{max-height:56px;max-width:58%}
-.endo{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding-left:12px;border-left:1px solid rgba(255,255,255,.4)}
-.endo small{font:500 10px/1 'Instrument Sans',sans-serif;color:#fff;letter-spacing:.02em;white-space:nowrap}
-.endo img{height:20px}
-.fascia.hasA{justify-content:flex-start}
-.apexc{position:absolute;right:18px;bottom:-22px;width:36px;aspect-ratio:163/331;background:#F03010;-webkit-mask:url(../assets/apex.svg) center/contain no-repeat;mask:url(../assets/apex.svg) center/contain no-repeat}
-.lkbag{justify-content:flex-start;padding-top:24px;height:206px;gap:10px}
-.lkbag .bag-mark{width:54px}
-.apexclip{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
-.bagendo{position:absolute;bottom:12px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:5px}
-.bagendo small{font:500 10px 'Instrument Sans',sans-serif;color:#1C1266}
-.bagendo img{height:13px}
-.apexbag{position:absolute;left:16px;bottom:-12px;width:24px;aspect-ratio:163/331;background:#F03010;-webkit-mask:url(../assets/apex.svg) center/contain no-repeat;mask:url(../assets/apex.svg) center/contain no-repeat}
-.brw{background:#fff;border:1px solid #D7D3CA;border-radius:8px;overflow:hidden;font-family:'Instrument Sans',system-ui,sans-serif}
-.brw .bar{height:22px;background:#EDEAE3;display:flex;align-items:center;gap:5px;padding:0 9px}
-.brw .bar i{width:7px;height:7px;border-radius:50%;background:#C9C4BA}
-.brw .bar span{margin-left:10px;font:11px ui-monospace,Menlo,monospace;color:#6A6F6C}
-.slh{display:flex;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid #E3E4EA;color:#1C1266;font-size:10.5px;font-weight:500}
-.slh img{height:17px}
-.slh nav{display:flex;gap:10px;white-space:nowrap}
+figcaption{font-size:9.5pt;color:#3A3F3C;margin-top:2.5mm}
+/* cover */
+.cover-pg{background:#123F2C;padding:0}
+.cover{display:grid;grid-template-columns:1fr 1.15fr;height:100%;align-items:center;gap:14mm;padding:0 20mm}
+.cover-logo{width:100%}
+.toc{margin:0;padding:0;list-style:none;counter-reset:t;color:#fff}
+.toc li{counter-increment:t;display:grid;grid-template-columns:9mm 1fr;padding:1.6mm 0;border-top:1px solid rgba(255,255,255,.18);font-size:10.5pt;opacity:.92}
+.toc li::before{content:counter(t);font-weight:700;color:#F5A623}
+.toc b{display:block;font-size:11pt}
+/* logo rows */
+.sw{display:flex;gap:8mm;list-style:none;padding:0;margin:0 0 5mm;font-size:9.5pt}
+.sw li{display:flex;align-items:center;gap:2mm}
+.sw i{width:5mm;height:5mm;border-radius:1mm;border:1px solid transparent}
+.lrow{display:grid;grid-template-columns:48mm 1fr 1fr;gap:5mm;align-items:stretch;margin-bottom:4mm}
+.lmeta{display:flex;flex-direction:column;justify-content:center;border-top:2px solid #1B1F1D;padding-top:2mm}
+.lmeta p{margin:0;color:#4F5652;font-size:10pt}
+.lt{border-radius:2.5mm;height:38mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3mm;padding:4mm}
+.lt>img{height:17mm;max-width:90%}
+.lt.sm{height:30mm}.lt.sm>img{height:14mm}
+.endo{display:inline-flex;align-items:center;gap:2mm;border-top:1px solid;padding-top:1.6mm;font:500 8.5pt "Instrument Sans",sans-serif;white-space:nowrap}
+.endo img{height:4mm}
+.endo.w{color:#fff;border-color:rgba(255,255,255,.6)}
+.endo.n{color:#1C1266;border-color:#1C1266}
+.endo.side{border-top:none;padding-top:0;border-left:1px solid rgba(255,255,255,.5);padding-left:2.5mm;flex-direction:column;align-items:flex-start;gap:1mm}
+.goto{grid-column:2/4;border:1.5px dashed #C9CCD3;border-radius:2.5mm;display:flex;align-items:center;padding:0 6mm;color:#4F5652;height:16mm}
+/* type 4 */
+.t4before{display:grid;grid-template-columns:78mm 1fr;gap:6mm;align-items:center;background:#F5F6F8;border-radius:2.5mm;padding:4mm;margin-bottom:6mm}
+.t4before p{margin:0;font-size:10.5pt}
+.t4grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
+.t4 .lt{height:30mm;margin-bottom:2.5mm}.t4 .lt>img{height:13mm}
+.t4 h3{margin-top:1mm}
+.t4 p{margin:0;font-size:10pt;color:#3A3F3C}
+/* colour sets */
+.cstab{width:100%;border-collapse:separate;border-spacing:3mm 2.5mm;margin:-2.5mm -3mm}
+.cstab th{font-size:9.5pt;text-align:left;font-weight:700;vertical-align:middle}
+.cstab tbody th{width:34mm;font-weight:600}
+.cs{border-radius:2mm;height:26mm;display:flex;align-items:center;justify-content:center}
+.cs img{height:10mm;max-width:88%}
+/* tees */
+.tees{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}
+.tee{position:relative;aspect-ratio:220/252;max-height:78mm;margin:0 auto}
+.tee svg{width:100%;height:100%;display:block}
+.tee-in{position:absolute;inset:0}
+.tee .chest{position:absolute;left:54%;top:22%;width:22%}
+.tee .back{position:absolute;left:30%;top:24%;width:40%}
+.tee .tee-endo{position:absolute;left:50%;top:52%;transform:translateX(-50%) scale(.62);transform-origin:top center}
+.tees figcaption{text-align:center}
+.teetypes{display:grid;grid-template-columns:repeat(6,1fr);gap:3mm}
+.teetypes .tee{max-height:50mm}
+.teetypes .chest{width:28%;left:52%}
+.teetypes figcaption{text-align:center;font-size:8.5pt;margin-top:1mm}
+/* collateral */
+.coll{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;gap:6mm}
+.cbox>div:first-child{background:#F5F6F8;border-radius:2.5mm;height:64mm;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cbox.wide{grid-column:span 2}
+.apron svg{height:56mm}
+.apron img{position:absolute;top:22mm;width:20mm}
+.cap svg{width:62mm}
+.cap img{position:absolute;top:22mm;width:26mm}
+.bag{position:relative;width:38mm;height:46mm;background:#fff;border-radius:1mm 1mm 2mm 2mm;box-shadow:0 2mm 4mm rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3mm;margin-top:8mm}
+.bag .handle{position:absolute;top:-9mm;left:11mm;width:16mm;height:13mm;border:1.6mm solid #123F2C;border-bottom:none;border-radius:8mm 8mm 0 0}
+.bag>img{width:28mm}
+.bag-endo{transform:scale(.8)}
+.tray{background:linear-gradient(#E9ECEF,#DADDE2)!important}
+.label{width:58mm;background:#fff;border-radius:1.5mm;box-shadow:0 1mm 3mm rgba(0,0,0,.12);overflow:hidden}
+.label>img{width:30mm;margin:3mm 0 0 3.5mm}
+.lbl-body{display:flex;flex-direction:column;padding:1.5mm 3.5mm 2.5mm;font-size:8.5pt}
+.lbl-body .price{font-weight:700;font-size:11pt;color:#123F2C}
+.lbl-foot{display:flex;align-items:center;gap:1.5mm;padding:1.4mm 3.5mm;color:#fff;font:500 6.5pt "Instrument Sans",sans-serif}
+.lbl-foot img{height:2.6mm}
+.van{position:relative;width:150mm;height:52mm}
+.van-body{position:absolute;left:0;right:0;top:0;bottom:8mm;border-radius:3mm 12mm 2mm 2mm;display:flex;flex-direction:column;justify-content:center;padding:0 0 0 10mm;gap:2.5mm}
+.van-body img{width:62mm}
+.van-body .endo{align-self:flex-start;width:auto}
+.van-tel{color:#fff;font-size:8.5pt;opacity:.85}
+.van .win{position:absolute;right:4mm;top:5mm;width:22mm;height:15mm;background:#9FB3B8;border-radius:1mm 7mm 1mm 1mm}
+.wheel{position:absolute;bottom:0;width:15mm;height:15mm;border-radius:50%;background:#2A2D2C;border:3mm solid #4B4F4D}
+.w1{left:22mm}.w2{right:24mm}
+/* link A / B */
+.lk3{display:grid;grid-template-columns:1.25fr .8fr 1.25fr;gap:6mm;align-items:start}
+.scene{background:#F5F6F8;border-radius:2.5mm;padding:5mm}
+.scene.center{display:flex;flex-direction:column;align-items:center}
+.fascia{height:24mm;border-radius:1mm 1mm 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 5mm}
+.fascia .mpw{height:13mm}
+.front{display:grid;grid-template-columns:1fr 20mm 1fr;gap:2.5mm;background:#C9C3B6;padding:2.5mm;height:32mm}
+.swin{background:linear-gradient(160deg,#9FB3B8,#6F8489);border-radius:.5mm}
+.door{background:#4B4F4D;border-radius:.5mm}
+.brw{background:#fff;border:1px solid #D7D3CA;border-radius:2mm;overflow:hidden;font-family:"Instrument Sans",system-ui,sans-serif}
+.brw .bar{height:6mm;background:#EDEAE3;display:flex;align-items:center;gap:1.4mm;padding:0 2.5mm}
+.brw .bar i{width:2mm;height:2mm;border-radius:50%;background:#C9C4BA}
+.brw .bar span{margin-left:3mm;font:8pt ui-monospace,Menlo,monospace;color:#6A6F6C}
+.mpfoot{display:flex;align-items:center;gap:3mm;padding:6mm 4mm;min-height:30mm}
+.mpfoot>img{height:10mm}
 .sp{flex:1}
-.slh .btn{background:#1C1266;color:#fff;border-radius:3px;padding:4px 7px;white-space:nowrap}
-.slh .lnk{white-space:nowrap}
-.slpage{position:relative;overflow:hidden;background:#F5F6F8;padding:14px 14px 18px;color:#1C1266;min-height:118px}
-.slpage .kick{height:30px;display:block;margin-bottom:8px}
-.slpage h4{margin:0 0 4px;font-size:17px;font-weight:600;line-height:1.15}
-.slpage h4.big{font-size:21px;max-width:15ch}
-.slpage p{margin:0;font-size:11px;color:#5B5A6E;max-width:34ch}
-.apexcrop{position:absolute;right:16px;bottom:-12px;width:26px;aspect-ratio:163/331;background:#F03010;-webkit-mask:url(../assets/apex.svg) center/contain no-repeat;mask:url(../assets/apex.svg) center/contain no-repeat}
-.topbar{display:flex;align-items:center;gap:6px;padding:5px 12px;background:#fff;border-bottom:1px solid #E3E4EA;font-size:10px;color:#4B4F4D}
-.topbar img{height:11px}
-.topbar span{white-space:nowrap}
-.topbar .u{text-decoration:underline;color:#1C1266}
-.mph{display:flex;align-items:center;gap:14px;padding:9px 12px;color:#fff;font-size:11px;font-weight:600}
-.mph img{height:30px}
-.mph nav{display:flex;gap:12px;margin-left:auto}
-.mppage{background:#F5F6F8;padding:14px;min-height:78px;color:#123F2C}
-.mppage h4{margin:0 0 4px;font-size:17px;font-weight:600}
-.mppage p{margin:0;font-size:11px}
-.mpfoot{display:flex;align-items:center;gap:12px;padding:16px 14px;min-height:96px}
-.mpfoot>img{height:34px}
-.poster{border-radius:6px;padding:16px 18px;color:#fff;font-family:'Instrument Sans',system-ui,sans-serif;min-height:175px;display:flex;flex-direction:column;justify-content:flex-end}
-.poster img{height:40px;align-self:flex-start;margin-bottom:auto}
-.poster h4{margin:14px 0 4px;font-size:20px;font-weight:600;line-height:1.15}
-.poster p{margin:0;font-size:12px;opacity:.9}
-@media (max-width:860px){.ovgrid,.r3use,.lk3,.lk2,.lkfoot{grid-template-columns:1fr}}
+.brw.big{margin:0 0 5mm}
+.slh{display:flex;align-items:center;gap:6mm;padding:3.5mm 6mm;border-bottom:1px solid #E3E4EA;color:#1C1266;font-size:9.5pt;font-weight:500}
+.slh img{height:6mm}.slh nav{display:flex;gap:5mm}
+.slh .btn{background:#1C1266;color:#fff;border-radius:1mm;padding:1.5mm 3mm}
+.slpage{position:relative;overflow:hidden;background:#F5F6F8;padding:7mm 8mm 9mm;color:#1C1266}
+.slpage .kickl{height:11mm;display:block;margin-bottom:3mm}
+.slpage h4{margin:0 0 1.5mm;font-size:18pt;font-weight:600}
+.slpage p{margin:0 0 4mm;font-size:10pt;color:#5B5A6E;max-width:60ch}
+.outlets{display:flex;gap:5mm}
+.outlets div{background:#fff;border-radius:1.5mm;padding:3mm 4mm;display:flex;flex-direction:column;font-size:9pt;min-width:60mm}
+.apexcrop{position:absolute;right:16mm;bottom:-6mm;width:10mm;aspect-ratio:1/2;background:#F03010;-webkit-mask:url(../assets/apex.svg) center/contain no-repeat;mask:url(../assets/apex.svg) center/contain no-repeat}
+.look{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;font-size:10pt}
+.look li{display:flex;gap:2.5mm}
+.look b.n{flex:none;width:5.5mm;height:5.5mm;border-radius:50%;background:#1B1F1D;color:#fff;font-size:8pt;display:grid;place-items:center}
+.asks{margin:0;padding:0;list-style:none;counter-reset:a;max-width:180mm}
+.asks li{counter-increment:a;display:grid;grid-template-columns:12mm 1fr;padding:4mm 0;border-top:1px solid #E3E4EA;font-size:12pt}
+.asks li::before{content:counter(a);font-weight:700;font-size:16pt;color:#123F2C}
+.asks b{display:block}
+</style></head><body>
+<section class="pg cover-pg">
+<div class="cover">
+  <img class="cover-logo" src="svg/foods-regular-dark.svg" alt="Meatplus Foods">
+  <div>
+    <p class="kick light">Meatplus Foods · logo and links to Sealink</p>
+    <h1>Logo options, uniforms and how Meatplus shows it is part of Sealink</h1>
+    <ol class="toc">
+      <li><div><b>The logo</b> Three typefaces in deep green and amber</div></li>
+      <li><div><b>Type 4, new treatments</b> One weight, bold meat, or stacked</div></li>
+      <li><div><b>Other colour sets</b> The same logos in sets 2 to 5</div></li>
+      <li><div><b>T-shirts</b> Staff and outlet wear</div></li>
+      <li><div><b>Other collateral</b> Apron, cap, bag, pack label, van</div></li>
+      <li><div><b>Link A</b> Signs, bags and packs: “a Sealink company”</div></li>
+      <li><div><b>Link B</b> Online: Meatplus inside the Sealink website</div></li>
+      <li><div><b>What we need from you</b></div></li>
+    </ol>
+  </div>
+</div></section>
+<section class="pg"><header><p class="kick">Colour set 1 · Deep green and amber</p><h2>The logo</h2></header><p class="lede">Today’s shapes stay: “plus” on a circle, FOODS under “meat”. Only the typeface changes. Each logo is shown on deep green and on white, with “a Sealink company” under it.</p><ul class="sw"><li><i style="background:#123F2C"></i>Deep green <code>#123F2C</code></li><li><i style="background:#F5A623"></i>Amber <code>#F5A623</code></li><li><i style="background:#FFFFFF;border-color:#ccc"></i>White</li></ul>
 
-@media (max-width:860px){.ba,.sizes,.vs{grid-template-columns:1fr}}
-@media (max-width:860px){.logos{grid-template-columns:1fr 1fr}.use,.cur-grid{grid-template-columns:1fr}}
-</style></head><body><main>
-<h1>Meatplus Foods · logo</h1>
-<p class="lede">Today’s shapes: “plus” on a circle and FOODS under “meat”, in five colour sets. Three ways to set FOODS, an “mp” circle mark, and two ways to show that Meatplus is part of Sealink.</p>
-<nav class="jump"><a href="#compare">Colours</a><a href="#link">Link to Sealink</a><a href="#r2c">Round 2 · C</a></nav>
-<h2 class="round">The logo</h2>
-<style>.lugrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.lu{margin:0;border-radius:10px;padding:22px 16px 12px;display:flex;flex-direction:column;align-items:center;gap:12px}.lu .lw{height:58px;max-width:100%}.lu .le{display:flex;align-items:center;gap:8px;border-top:1px solid;padding-top:10px;opacity:.95}.lu .le small{font:500 11px Instrument Sans,sans-serif;white-space:nowrap}.lu .le img{height:14px}.lu figcaption{font-size:12px;opacity:.8;align-self:flex-start}@media(max-width:860px){.lugrid{grid-template-columns:1fr 1fr}}</style><section class="opt" id="compare"><header class="opt-head"><span class="tag">=</span><div><h2>Colours, side by side with Sealink</h2><p class="idea">Five colour sets. 1 to 3 use green, orange and yellow. 4 and 5 use Sealink navy. Each row: smaller, regular and lighter FOODS on the brand colour, then regular on the Sealink canvas grey. Each one sits with “a Sealink company” and the Sealink logo.</p></div></header><style>.tt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.tt button{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;display:flex;flex-direction:column;line-height:1.25;color:var(--ink)}.tt button b{font-size:15px}.tt button small{font-size:12px;color:var(--mute)}.tt button[aria-selected="true"]{background:#1B1464;border-color:#1B1464;color:#fff}.tt button[aria-selected="true"] small{color:#fff;opacity:.8}.tt button:focus-visible{outline:2px solid #1B1464;outline-offset:2px}.tt-d{margin:0 0 22px;color:var(--mute)}</style><div class="tt" role="tablist" aria-label="Typeface" aria-controls="compare"><button type="button" role="tab" data-t="cur" aria-selected="true"><b>1 · Current</b><small>Archivo Expanded</small></button><button type="button" role="tab" data-t="sl" aria-selected="false"><b>2 · Close to Sealink</b><small>Archivo, capitals</small></button><button type="button" role="tab" data-t="ins" aria-selected="false"><b>3 · Same as the website</b><small>Instrument Sans</small></button><button type="button" role="tab" data-t="jak" aria-selected="false"><b>4 · Light and bold</b><small>Plus Jakarta Sans</small></button><button type="button" role="tab" data-t="bri" aria-selected="false"><b>5 · Condensed</b><small>Bricolage Grotesque</small></button></div><p class="tt-d" aria-live="polite">The type from round 3: Archivo in a wide, heavy cut.</p><p class="kind sub">1 · Deep green and amber</p><div class="lugrid"><figure class="lu" style="background:#123F2C"><img class="lw" src="svg/foods-small-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Smaller FOODS</figcaption></figure><figure class="lu" style="background:#123F2C"><img class="lw" src="svg/foods-regular-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Regular FOODS</figcaption></figure><figure class="lu" style="background:#123F2C"><img class="lw" src="svg/foods-light-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Lighter FOODS</figcaption></figure><figure class="lu" style="background:#F5F6F8"><img class="lw" src="svg/foods-regular-light.svg" alt=""><span class="le" style="color:#1B1464;border-color:#1B1464"><small>a Sealink company</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span><figcaption style="color:#1B1464">Regular, on Sealink canvas</figcaption></figure></div><p class="kind sub">2 · Pine and yellow</p><div class="lugrid"><figure class="lu" style="background:#0F4A3A"><img class="lw" src="svg/yellow-small-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Smaller FOODS</figcaption></figure><figure class="lu" style="background:#0F4A3A"><img class="lw" src="svg/yellow-regular-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Regular FOODS</figcaption></figure><figure class="lu" style="background:#0F4A3A"><img class="lw" src="svg/yellow-light-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Lighter FOODS</figcaption></figure><figure class="lu" style="background:#F5F6F8"><img class="lw" src="svg/yellow-regular-light.svg" alt=""><span class="le" style="color:#1B1464;border-color:#1B1464"><small>a Sealink company</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span><figcaption style="color:#1B1464">Regular, on Sealink canvas</figcaption></figure></div><p class="kind sub">3 · Mid green, orange, yellow FOODS</p><div class="lugrid"><figure class="lu" style="background:#1E5631"><img class="lw" src="svg/accent-small-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Smaller FOODS</figcaption></figure><figure class="lu" style="background:#1E5631"><img class="lw" src="svg/accent-regular-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Regular FOODS</figcaption></figure><figure class="lu" style="background:#1E5631"><img class="lw" src="svg/accent-light-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Lighter FOODS</figcaption></figure><figure class="lu" style="background:#F5F6F8"><img class="lw" src="svg/accent-regular-light.svg" alt=""><span class="le" style="color:#1B1464;border-color:#1B1464"><small>a Sealink company</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span><figcaption style="color:#1B1464">Regular, on Sealink canvas</figcaption></figure></div><p class="kind sub">4 · Sealink navy and Sealink red</p><div class="lugrid"><figure class="lu" style="background:#1C1266"><img class="lw" src="svg/navyred-small-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Smaller FOODS</figcaption></figure><figure class="lu" style="background:#1C1266"><img class="lw" src="svg/navyred-regular-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Regular FOODS</figcaption></figure><figure class="lu" style="background:#1C1266"><img class="lw" src="svg/navyred-light-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Lighter FOODS</figcaption></figure><figure class="lu" style="background:#F5F6F8"><img class="lw" src="svg/navyred-regular-light.svg" alt=""><span class="le" style="color:#1B1464;border-color:#1B1464"><small>a Sealink company</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span><figcaption style="color:#1B1464">Regular, on Sealink canvas</figcaption></figure></div><p class="kind sub">5 · Sealink navy and yellow</p><div class="lugrid"><figure class="lu" style="background:#1C1266"><img class="lw" src="svg/navyyellow-small-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Smaller FOODS</figcaption></figure><figure class="lu" style="background:#1C1266"><img class="lw" src="svg/navyyellow-regular-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Regular FOODS</figcaption></figure><figure class="lu" style="background:#1C1266"><img class="lw" src="svg/navyyellow-light-dark.svg" alt=""><span class="le" style="color:#fff;border-color:#fff"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><figcaption style="color:#fff">Lighter FOODS</figcaption></figure><figure class="lu" style="background:#F5F6F8"><img class="lw" src="svg/navyyellow-regular-light.svg" alt=""><span class="le" style="color:#1B1464;border-color:#1B1464"><small>a Sealink company</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span><figcaption style="color:#1B1464">Regular, on Sealink canvas</figcaption></figure></div><p class="kind sub">Circle mark: “mp”, in each colour set</p><div class="lugrid" style="grid-template-columns:repeat(5,1fr)"><figure class="lu" style="background:#123F2C"><img src="svg/amber-mark.svg" style="height:64px" alt=""><figcaption style="color:#fff">1</figcaption></figure><figure class="lu" style="background:#0F4A3A"><img src="svg/yellow-mark.svg" style="height:64px" alt=""><figcaption style="color:#fff">2</figcaption></figure><figure class="lu" style="background:#1E5631"><img src="svg/accent-mark.svg" style="height:64px" alt=""><figcaption style="color:#fff">3</figcaption></figure><figure class="lu" style="background:#1C1266"><img src="svg/navyred-mark.svg" style="height:64px" alt=""><figcaption style="color:#fff">4</figcaption></figure><figure class="lu" style="background:#1C1266"><img src="svg/navyyellow-mark.svg" style="height:64px" alt=""><figcaption style="color:#fff">5</figcaption></figure></div></section>
-<h2 class="round" id="link">How Meatplus shows it is part of Sealink</h2>
-<p class="lede">A and B work together. A is for things people hold or walk past. B is for the website. Both use the regular FOODS logo here.</p>
-<section class="opt lkopt isrec" id="link-a">
-  <header class="opt-head"><span class="tag">A</span><div><p class="kind">Link to Sealink</p><h2>On signs, bags and packs: “a Sealink company”</h2>
-    <p class="idea">Add “a Sealink company” with the small Sealink logo, set apart from the Meatplus logo. The Meatplus logo itself does not change.</p>
-    </div></header>
-  <div class="lk3"><figure class="scene shop lks"><div class="pinbox"><div class="fascia lk " style="background:#123F2C"><img class="mpw" src="svg/foods-regular-dark.svg" alt="Meatplus Foods"><span class="endo"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span></div>
-      <div class="front"><div class="win"></div><div class="door"><span class="hang" style="background:#F5F6F8"><img src="svg/amber-mark.svg" alt=""></span></div><div class="win"></div></div><span class="pin" style="left:62%;top:19%">1</span></div><figcaption>Outlet sign</figcaption></figure><figure class="scene bagwrap"><div class="pinbox"><div class="bag lkbag" style="background:#F5F6F8"><div class="handle" style="border-color:#123F2C"></div>
-      <img class="bag-mark" src="svg/amber-mark.svg" alt=""><img class="bag-word" src="svg/foods-regular-light.svg" alt=""><span class="bagendo"><small>by</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span></div><span class="pin" style="left:-7%;top:91%">2</span></div><figcaption>Shop bag</figcaption></figure><figure class="scene"><div class="pinbox"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>meatplus.mv</span></div><div class="mpfoot" style="background:#123F2C"><img src="svg/foods-regular-dark.svg" alt=""><span class="sp"></span><span class="endo"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span></div></div><span class="pin" style="left:62%;top:59%">3</span></div><figcaption>Website footer</figcaption></figure></div>
-  <div class="lkfoot"><div><p class="kind" style="margin-bottom:10px">Look at</p><ol class="look"><li><b class="n">1</b><span>On the sign: a thin rule, then “a Sealink company” and the Sealink logo in white. Far smaller than the Meatplus logo.</span></li><li><b class="n">2</b><span>On the bag: “by Sealink” at the bottom, in Sealink’s own navy and red.</span></li><li><b class="n">3</b><span>On a Meatplus website: the same line in the footer.</span></li></ol></div>
-  <div><p class="kind" style="margin-bottom:10px">Trade-off</p><p class="note" style="margin:0">Clear to any shopper who reads it, and Meatplus keeps its own look. It is small, so on a busy street it is a second read, not a first.</p></div></div>
-</section><section class="opt lkopt" id="link-c">
-  <header class="opt-head"><span class="tag">B</span><div><p class="kind">Link to Sealink</p><h2>Online: inside Sealink, or its own site</h2>
-    <p class="idea">Two ways online. Left: Meatplus is a page inside the Sealink site, under Sealink’s header (as in the Final look). Right: Meatplus has its own site and a top bar links back to Sealink.</p>
-    </div></header>
-  <div class="lk2"><figure class="scene"><div class="pinbox"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>sealink.mv/meatplus</span></div><div class="slh"><img src="../assets/sealink-logo-trace.svg" alt="Sealink"><nav><span>Products</span><span>Brands</span><span>For Trade</span><span>About</span></nav>
-      <span class="sp"></span><span class="lnk">WhatsApp</span><span class="btn">Request a quote</span></div><div class="slpage"><img class="kick" src="svg/foods-regular-light.svg" alt=""><h4>Meatplus Foods outlets</h4><p>Meatplus Foods is Sealink’s retail brand, with shops in Malé. Visit an outlet to buy for home.</p><span class="apexcrop"></span></div></div><span class="pin" style="left:-1.5%;top:20%">1</span><span class="pin" style="left:-1.5%;top:43%">2</span></div><figcaption>Inside the Sealink site</figcaption></figure><figure class="scene"><div class="pinbox"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>meatplus.mv</span></div><div class="topbar"><span>Part of</span><img src="../assets/sealink-logo-trace.svg" alt="Sealink"><span class="sp"></span><span class="u">Buying for a business? Go to sealink.mv</span></div><div class="mph" style="background:#123F2C"><img src="svg/foods-regular-dark.svg" alt=""><nav><span>Outlets</span><span>Offers</span><span>About</span></nav></div><div class="mppage"><h4>Find your nearest Meatplus</h4><p>[OUTLET 1 NAME] · [OUTLET 2 NAME]</p></div></div><span class="pin" style="left:-1.5%;top:19%">3</span></div><figcaption>Its own site</figcaption></figure></div>
-  <div class="lkfoot"><div><p class="kind" style="margin-bottom:10px">Look at</p><ol class="look"><li><b class="n">1</b><span>Sealink’s header and nav from the Final look. Meatplus is reached from it.</span></li><li><b class="n">2</b><span>The Meatplus logo is a small label above a navy heading. The page is Sealink’s, not Meatplus’s.</span></li><li><b class="n">3</b><span>On its own site, a thin bar on top says “Part of Sealink” and sends trade buyers to sealink.mv.</span></li></ol></div>
-  <div><p class="kind" style="margin-bottom:10px">Trade-off</p><p class="note" style="margin:0">Inside Sealink is the strongest link, but online Meatplus takes Sealink’s navy look. Its own site keeps the green and orange, and the link is one line at the top.</p></div></div>
-</section>
-<h2 class="round">Also kept</h2>
-<section class="opt r2" id="r2c"><header class="opt-head"><span class="tag">C</span><div><p class="kind">Kept from round 2</p><h2>Four cuts</h2><p class="idea">A different direction, kept to compare: a square mark made of four cuts beside the name.</p></div></header>
-<div class="row logos"><figure class="tile" style="background:#F5F6F8"><img src="svg/c-cuts-full-light.svg" alt="Full logo, light"><figcaption>Full logo, light</figcaption></figure><figure class="tile" style="background:#24452A"><img src="svg/c-cuts-full-dark.svg" alt="Full logo, dark"><figcaption class="on-dark">Full logo, dark</figcaption></figure><figure class="tile sq" style="background:#F5F6F8"><img src="svg/c-cuts-mark-light.svg" alt="Mark"><figcaption>Mark</figcaption></figure><figure class="tile sq" style="background:#24452A"><img src="svg/c-cuts-mark-dark.svg" alt="Mark"><figcaption class="on-dark">Mark</figcaption></figure></div></section>
-
-<p class="lede">Shapes and colours are for review, not final artwork. Items in [brackets] are content to come from Sealink.</p>
-</main><script>(()=>{const sec=document.getElementById('compare');if(!sec)return;const D={cur:'The type from round 3: Archivo in a wide, heavy cut.',sl:'Capitals with wide letter spacing, like the SEALINK wordmark. The strongest link to Sealink.',ins:'The typeface of the new Sealink website, so the two brands share their letters.',jak:'“meat” is light and “plus” is bold, so “plus” stands out on the circle.',bri:'A tall, narrow cut. It has the most character, like a market sign.'};
-const imgs=[...sec.querySelectorAll('img')].filter(i=>/svg\/(foods|amber|yellow|accent|navyred|navyyellow)-/.test(i.getAttribute('src')));
-imgs.forEach(i=>i.dataset.o=i.getAttribute('src'));
-const map=(o,t)=>{if(t==='cur')return o;const f=o.split('/').pop().replace('.svg','');let m=f.match(/^(\w+)-mark$/);if(m)return 'svg/t-'+t+'-'+m[1]+'-mark.svg';
-m=f.match(/^(foods|yellow|accent|navyred|navyyellow)-(small|regular|light)-(light|dark)$/);if(m)return 'svg/t-'+t+'-'+(m[1]==='foods'?'amber':m[1])+'-'+m[2]+'-'+m[3]+'.svg';return o};
-const set=t=>{imgs.forEach(i=>i.src=map(i.dataset.o,t));sec.querySelectorAll('.tt button').forEach(b=>(b.setAttribute('aria-selected',b.dataset.t===t),b.tabIndex=b.dataset.t===t?0:-1));sec.querySelector('.tt-d').textContent=D[t];};
-sec.querySelector('.tt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.t)});
-sec.querySelector('.tt').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...sec.querySelectorAll('.tt button')];const i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();set(n.dataset.t);e.preventDefault()});set('cur');})();</script>
+<div class="lrow">
+  <div class="lmeta"><h3>1 · Current</h3><p>Archivo Expanded</p></div>
+  <figure class="lt" style="background:#123F2C"><img src="svg/foods-regular-dark.svg" alt=""><span class="endo w"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span></figure>
+  <figure class="lt" style="background:#F5F6F8"><img src="svg/foods-regular-light.svg" alt=""><span class="endo n"><small>a Sealink company</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span></figure>
+</div>
+<div class="lrow">
+  <div class="lmeta"><h3>2 · Close to Sealink</h3><p>Archivo, capitals</p></div>
+  <figure class="lt" style="background:#123F2C"><img src="svg/t-sl-amber-regular-dark.svg" alt=""><span class="endo w"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span></figure>
+  <figure class="lt" style="background:#F5F6F8"><img src="svg/t-sl-amber-regular-light.svg" alt=""><span class="endo n"><small>a Sealink company</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span></figure>
+</div>
+<div class="lrow">
+  <div class="lmeta"><h3>4 · Light and bold</h3><p>Plus Jakarta Sans</p></div>
+  <div class="goto">New treatments of type 4 are on the next page.</div>
+</div><div class="foot"><span>Meatplus Foods · logo and links to Sealink</span><span>2 / 9</span></div></section>
+<section class="pg"><header><p class="kick">Colour set 1 · Deep green and amber</p><h2>Type 4, new treatments</h2></header><div class="t4top">
+  <div class="t4before"><figure class="lt sm" style="background:#123F2C"><img src="svg/t-jak-amber-regular-dark.svg" alt=""></figure>
+  <div><p class="kick">Before</p><p>In the first version, “meat” is light and “plus” is bold. But the circle already makes “plus” stand out. So “plus” was marked two times, and the two words looked like they came from different logos.</p></div></div>
+</div>
+<div class="t4grid">
+<div class="t4">
+  <figure class="lt" style="background:#123F2C"><img src="svg/t-4a-amber-regular-dark.svg" alt=""></figure>
+  <figure class="lt" style="background:#F5F6F8"><img src="svg/t-4a-amber-regular-light.svg" alt=""></figure>
+  <h3>4A · One weight</h3><p>“meat” and “plus” are the same weight. Only the circle marks “plus”, and “plus” is centred in it.</p></div>
+<div class="t4">
+  <figure class="lt" style="background:#123F2C"><img src="svg/t-4s-amber-regular-dark.svg" alt=""></figure>
+  <figure class="lt" style="background:#F5F6F8"><img src="svg/t-4s-amber-regular-light.svg" alt=""></figure>
+  <h3>4A2 · One weight, smaller FOODS</h3><p>The same as 4A, but FOODS is smaller and ends under the “e”, so “meat plus” reads first.</p></div>
+<div class="t4">
+  <figure class="lt" style="background:#123F2C"><img src="svg/t-4b-amber-regular-dark.svg" alt=""></figure>
+  <figure class="lt" style="background:#F5F6F8"><img src="svg/t-4b-amber-regular-light.svg" alt=""></figure>
+  <h3>4B · Bold meat, light plus</h3><p>The weights change places. “meat” is bold, and “plus” is light on the circle. Each word gets one kind of emphasis.</p></div>
+<div class="t4">
+  <figure class="lt" style="background:#123F2C"><img src="svg/t-4c-amber-regular-dark.svg" alt=""></figure>
+  <figure class="lt" style="background:#F5F6F8"><img src="svg/t-4c-amber-regular-light.svg" alt=""></figure>
+  <h3>4C · Stacked</h3><p>“meat” and FOODS make one block. “plus” sits fully inside a bigger circle beside them, like a sticker.</p></div>
+</div><div class="foot"><span>Meatplus Foods · logo and links to Sealink</span><span>3 / 9</span></div></section>
+<section class="pg"><header><p class="kick">Sets 2 to 5, for comparison</p><h2>Other colour sets</h2></header><p class="lede">The lead colour set is deep green and amber. These are the other four sets with the same logos. Each is shown on its own dark background.</p>
+<table class="cstab"><thead><tr><th></th><th>1 · Current</th><th>2 · Close to Sealink</th><th>4A · One weight</th><th>4A2 · One weight, smaller FOODS</th></tr></thead><tbody><tr><th>2 · Pine and yellow</th><td><figure class="cs" style="background:#0F4A3A"><img src="svg/yellow-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#0F4A3A"><img src="svg/t-sl-yellow-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#0F4A3A"><img src="svg/t-4a-yellow-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#0F4A3A"><img src="svg/t-4s-yellow-regular-dark.svg" alt=""></figure></td></tr><tr><th>3 · Mid green, orange, yellow FOODS</th><td><figure class="cs" style="background:#1E5631"><img src="svg/accent-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#1E5631"><img src="svg/t-sl-accent-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#1E5631"><img src="svg/t-4a-accent-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#1E5631"><img src="svg/t-4s-accent-regular-dark.svg" alt=""></figure></td></tr><tr><th>4 · Sealink navy and Sealink red</th><td><figure class="cs" style="background:#1C1266"><img src="svg/navyred-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#1C1266"><img src="svg/t-sl-navyred-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#1C1266"><img src="svg/t-4a-navyred-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#1C1266"><img src="svg/t-4s-navyred-regular-dark.svg" alt=""></figure></td></tr><tr><th>5 · Sealink navy and yellow</th><td><figure class="cs" style="background:#1C1266"><img src="svg/navyyellow-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#1C1266"><img src="svg/t-sl-navyyellow-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#1C1266"><img src="svg/t-4a-navyyellow-regular-dark.svg" alt=""></figure></td><td><figure class="cs" style="background:#1C1266"><img src="svg/t-4s-navyyellow-regular-dark.svg" alt=""></figure></td></tr></tbody></table><div class="foot"><span>Meatplus Foods · logo and links to Sealink</span><span>4 / 9</span></div></section>
+<section class="pg"><header><p class="kick">Shown with type 1 · Deep green and amber</p><h2>T-shirts</h2></header>
+<div class="tees">
+  <figure><div class="tee"><svg viewBox="0 0 220 252"><path d="M60 10 L92 0 Q110 18 128 0 L160 10 L206 46 L184 82 L162 70 L162 250 L58 250 L58 70 L36 82 L14 46 Z" fill="#123F2C" stroke="none" stroke-width="1.2"/><path d="M92 0 Q110 26 128 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg><div class="tee-in"><img class="chest" src="svg/foods-regular-dark.svg" alt=""></div></div><figcaption><b>Green, front.</b> Small logo on the left chest.</figcaption></figure>
+  <figure><div class="tee"><svg viewBox="0 0 220 252"><path d="M60 10 L92 0 Q110 18 128 0 L160 10 L206 46 L184 82 L162 70 L162 250 L58 250 L58 70 L36 82 L14 46 Z" fill="#123F2C" stroke="none" stroke-width="1.2"/><path d="M92 0 Q110 10 128 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg><div class="tee-in"><img class="back" src="svg/foods-regular-dark.svg" alt=""><span class="endo w tee-endo"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span></div></div><figcaption><b>Green, back.</b> Large logo and “a Sealink company”.</figcaption></figure>
+  <figure><div class="tee"><svg viewBox="0 0 220 252"><path d="M60 10 L92 0 Q110 18 128 0 L160 10 L206 46 L184 82 L162 70 L162 250 L58 250 L58 70 L36 82 L14 46 Z" fill="#FFFFFF" stroke="#C9CCD3" stroke-width="1.2"/><path d="M92 0 Q110 26 128 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg><div class="tee-in"><img class="chest" src="svg/foods-regular-light.svg" alt=""></div></div><figcaption><b>White, front.</b> For kitchen and counter staff.</figcaption></figure>
+  <figure><div class="tee"><svg viewBox="0 0 220 252"><path d="M60 10 L92 0 Q110 18 128 0 L160 10 L206 46 L184 82 L162 70 L162 250 L58 250 L58 70 L36 82 L14 46 Z" fill="#FFFFFF" stroke="#C9CCD3" stroke-width="1.2"/><path d="M92 0 Q110 10 128 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg><div class="tee-in"><img class="back" src="svg/foods-regular-light.svg" alt=""><span class="endo n tee-endo"><small>a Sealink company</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span></div></div><figcaption><b>White, back.</b> Large logo and “a Sealink company”.</figcaption></figure>
+</div>
+<p class="kick" style="margin-top:6mm">The green front with each typeface</p>
+<div class="teetypes"><figure><div class="tee"><svg viewBox="0 0 220 252"><path d="M60 10 L92 0 Q110 18 128 0 L160 10 L206 46 L184 82 L162 70 L162 250 L58 250 L58 70 L36 82 L14 46 Z" fill="#123F2C" stroke="none" stroke-width="1.2"/><path d="M92 0 Q110 26 128 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg><div class="tee-in"><img class=chest src=svg/foods-regular-dark.svg alt></div></div><figcaption>1 · Current</figcaption></figure><figure><div class="tee"><svg viewBox="0 0 220 252"><path d="M60 10 L92 0 Q110 18 128 0 L160 10 L206 46 L184 82 L162 70 L162 250 L58 250 L58 70 L36 82 L14 46 Z" fill="#123F2C" stroke="none" stroke-width="1.2"/><path d="M92 0 Q110 26 128 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg><div class="tee-in"><img class=chest src=svg/t-sl-amber-regular-dark.svg alt></div></div><figcaption>2 · Close to Sealink</figcaption></figure><figure><div class="tee"><svg viewBox="0 0 220 252"><path d="M60 10 L92 0 Q110 18 128 0 L160 10 L206 46 L184 82 L162 70 L162 250 L58 250 L58 70 L36 82 L14 46 Z" fill="#123F2C" stroke="none" stroke-width="1.2"/><path d="M92 0 Q110 26 128 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg><div class="tee-in"><img class=chest src=svg/t-4a-amber-regular-dark.svg alt></div></div><figcaption>4A · One weight</figcaption></figure><figure><div class="tee"><svg viewBox="0 0 220 252"><path d="M60 10 L92 0 Q110 18 128 0 L160 10 L206 46 L184 82 L162 70 L162 250 L58 250 L58 70 L36 82 L14 46 Z" fill="#123F2C" stroke="none" stroke-width="1.2"/><path d="M92 0 Q110 26 128 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg><div class="tee-in"><img class=chest src=svg/t-4s-amber-regular-dark.svg alt></div></div><figcaption>4A2 · One weight, smaller FOODS</figcaption></figure><figure><div class="tee"><svg viewBox="0 0 220 252"><path d="M60 10 L92 0 Q110 18 128 0 L160 10 L206 46 L184 82 L162 70 L162 250 L58 250 L58 70 L36 82 L14 46 Z" fill="#123F2C" stroke="none" stroke-width="1.2"/><path d="M92 0 Q110 26 128 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg><div class="tee-in"><img class=chest src=svg/t-4b-amber-regular-dark.svg alt></div></div><figcaption>4B · Bold meat, light plus</figcaption></figure><figure><div class="tee"><svg viewBox="0 0 220 252"><path d="M60 10 L92 0 Q110 18 128 0 L160 10 L206 46 L184 82 L162 70 L162 250 L58 250 L58 70 L36 82 L14 46 Z" fill="#123F2C" stroke="none" stroke-width="1.2"/><path d="M92 0 Q110 26 128 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></svg><div class="tee-in"><img class=chest src=svg/t-4c-amber-regular-dark.svg alt></div></div><figcaption>4C · Stacked</figcaption></figure></div><div class="foot"><span>Meatplus Foods · logo and links to Sealink</span><span>5 / 9</span></div></section>
+<section class="pg"><header><p class="kick">Shown with type 1 · Deep green and amber</p><h2>Other collateral</h2></header>
+<div class="coll">
+  <figure class="cbox"><div class="apron"><svg viewBox="0 0 200 250"><path d="M62 0 H138 V40 L176 70 V250 H24 V70 L62 40 Z" fill="#123F2C"/><path d="M62 0 Q40 -10 30 8 M138 0 Q160 -10 170 8" stroke="#123F2C" stroke-width="5" fill="none"/><rect x="58" y="150" width="84" height="46" rx="3" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg><img src="svg/foods-regular-dark.svg" alt=""></div><figcaption><b>Apron.</b> Logo at chest height, white on green.</figcaption></figure>
+  <figure class="cbox"><div class="cap"><svg viewBox="0 0 220 150"><path d="M30 110 Q30 20 110 18 Q190 20 190 110 Z" fill="#123F2C"/><path d="M14 112 Q110 96 206 112 Q206 130 110 128 Q14 130 14 112 Z" fill="#0C2C1F"/><circle cx="110" cy="20" r="6" fill="#0C2C1F"/></svg><img src="svg/foods-regular-dark.svg" alt=""></div><figcaption><b>Cap.</b> Logo on the front panel.</figcaption></figure>
+  <figure class="cbox"><div><div class="bag"><div class="handle"></div><img src="svg/foods-regular-light.svg" alt=""><span class="endo n bag-endo"><small>a Sealink company</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span></div></div><figcaption><b>Shop bag.</b> White paper, green handle.</figcaption></figure>
+  <figure class="cbox"><div class="tray"><div class="label"><img src="svg/foods-regular-light.svg" alt=""><div class="lbl-body"><b>[PRODUCT NAME]</b><span>[WEIGHT] kg</span><span class="price">MVR [PRICE]</span></div><div class="lbl-foot" style="background:#123F2C"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt=""></div></div></div><figcaption><b>Pack label.</b> On meat trays and frozen packs.</figcaption></figure>
+  <figure class="cbox wide"><div class="van"><div class="van-body" style="background:#123F2C"><img src="svg/foods-regular-dark.svg" alt=""><span class="endo w"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span><span class="van-tel">[PHONE] · [WEBSITE]</span><i class="win"></i></div><i class="wheel w1"></i><i class="wheel w2"></i></div><figcaption><b>Delivery van.</b> Green body, logo and phone number on the side.</figcaption></figure>
+</div><div class="foot"><span>Meatplus Foods · logo and links to Sealink</span><span>6 / 9</span></div></section>
+<section class="pg"><header><p class="kick">How Meatplus shows it is part of Sealink</p><h2>Link A · Signs, bags and packs</h2></header>
+<p class="lede">Add “a Sealink company” and the small Sealink logo, set apart from the Meatplus logo. The Meatplus logo itself does not change.</p>
+<div class="lk3">
+  <figure class="scene"><div class="fascia" style="background:#123F2C"><img class="mpw" src="svg/foods-regular-dark.svg" alt="Meatplus Foods"><span class="endo w side"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span></div><div class="front"><div class="swin"></div><div class="door"></div><div class="swin"></div></div><figcaption><b>Outlet sign.</b> A thin rule, then “a Sealink company” in white. Far smaller than the Meatplus logo.</figcaption></figure>
+  <figure class="scene center"><div class="bag"><div class="handle"></div><img src="svg/foods-regular-light.svg" alt=""><span class="endo n bag-endo"><small>by</small><img src="../assets/sealink-logo-trace.svg" alt="Sealink"></span></div><figcaption><b>Shop bag.</b> “by Sealink” at the bottom, in Sealink navy and red.</figcaption></figure>
+  <figure class="scene"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>sealink.mv/meatplus</span></div><div class="mpfoot" style="background:#123F2C"><img src="svg/foods-regular-dark.svg" alt=""><span class="sp"></span><span class="endo w side"><small>a Sealink company</small><img src="../assets/sealink-logo-trace-white.svg" alt="Sealink"></span></div></div><figcaption><b>Footer.</b> The same line at the foot of the Meatplus page.</figcaption></figure>
+</div>
+<p class="note">This is clear to any shopper who reads it, and Meatplus keeps its own look. The line is small, so on a busy street people see it second, not first.</p><div class="foot"><span>Meatplus Foods · logo and links to Sealink</span><span>7 / 9</span></div></section>
+<section class="pg"><header><p class="kick">How Meatplus shows it is part of Sealink</p><h2>Link B · Online, inside the Sealink website</h2></header>
+<p class="lede">Meatplus is a page inside the Sealink website, under Sealink’s header. It does not have its own website.</p>
+<div class="brw big"><div class="bar"><i></i><i></i><i></i><span>sealink.mv/meatplus</span></div>
+  <div class="slh"><img src="../assets/sealink-logo-trace.svg" alt="Sealink"><nav><span>Products</span><span>Brands</span><span>For Trade</span><span>About</span></nav><span class="sp"></span><span>WhatsApp</span><span class="btn">Request a quote</span></div>
+  <div class="slpage"><img class="kickl" src="svg/foods-regular-light.svg" alt=""><h4>Meatplus Foods outlets</h4><p>Meatplus Foods is Sealink’s retail brand, with shops in Malé. Visit an outlet to buy for home.</p>
+  <div class="outlets"><div><b>[OUTLET 1 NAME]</b><span>[ADDRESS] · [HOURS]</span></div><div><b>[OUTLET 2 NAME]</b><span>[ADDRESS] · [HOURS]</span></div></div><span class="apexcrop"></span></div>
+</div>
+<ul class="look"><li><b class="n">1</b>Sealink’s header and menu stay at the top. People reach Meatplus from the Sealink menu.</li><li><b class="n">2</b>The Meatplus logo sits above the heading. The page uses Sealink’s navy and layout.</li><li><b class="n">3</b>One website to keep up to date. Trade buyers and home shoppers start in the same place.</li></ul><div class="foot"><span>Meatplus Foods · logo and links to Sealink</span><span>8 / 9</span></div></section>
+<section class="pg"><header><h2>What we need from you</h2></header>
+<ol class="asks">
+  <li><div><b>Typeface.</b> Pick one: 1, 2, 4A, 4A2, 4B or 4C.</div></li>
+  <li><div><b>Colour set.</b> We lead with 1 · Deep green and amber. Tell us if you prefer another set.</div></li>
+  <li><div><b>Links to Sealink.</b> We plan to use A on signs, bags and packs, and B on the website. Tell us if you agree.</div></li>
+  <li><div><b>Details for the mockups.</b> Outlet names, addresses, hours and the phone number, so we can replace the [brackets].</div></li>
+</ol>
+<p class="note">Shapes and colours are for review, not final artwork. Items in [brackets] are content to come from Sealink.</p><div class="foot"><span>Meatplus Foods · logo and links to Sealink</span><span>9 / 9</span></div></section>
 </body></html>
