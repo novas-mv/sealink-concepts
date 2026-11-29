@@ -257,7 +257,7 @@ body.bare #bar{display:none}
    rule applies as is. This block only adds the A and styles the new pages.
    ===================================================================== */
 [data-v="final"]{--r:#F03010}
-[data-v="final"] .A{display:block;aspect-ratio:163/331;background:var(--c,var(--r));-webkit-mask:url(assets/apex.svg) center/contain no-repeat;mask:url(assets/apex.svg) center/contain no-repeat}
+[data-v="final"] .A{display:block;aspect-ratio:1/2;background:var(--c,var(--r));-webkit-mask:url(assets/apex.svg) center/contain no-repeat;mask:url(assets/apex.svg) center/contain no-repeat}
 [data-v="final"] .x{white-space:normal}
 /* section marks */
 [data-v="final"] .sh{display:flex;align-items:center;gap:14px}
@@ -266,7 +266,7 @@ body.bare #bar{display:none}
 [data-v="final"] .stg{gap:9px}
 [data-v="final"] .stg .ta{display:block;width:8px;flex:none}
 [data-v="final"] .card .st,[data-v="final"] .tag-st{display:inline-flex;align-items:center;gap:6px}
-[data-v="final"] .card .st::before,[data-v="final"] .tag-st::before{content:"";width:6px;flex:none;aspect-ratio:163/331;background:var(--r);-webkit-mask:url(assets/apex.svg) center/contain no-repeat;mask:url(assets/apex.svg) center/contain no-repeat}
+[data-v="final"] .card .st::before,[data-v="final"] .tag-st::before{content:"";width:6px;flex:none;aspect-ratio:1/2;background:var(--r);-webkit-mask:url(assets/apex.svg) center/contain no-repeat;mask:url(assets/apex.svg) center/contain no-repeat}
 [data-v="final"] .card .img,[data-v="final"] .card h3{cursor:pointer}
 [data-v="final"] .card h3:hover{text-decoration:underline;text-underline-offset:3px}
 /* image crops: the A rises from the bottom edge and is cut off by the frame */
@@ -277,7 +277,7 @@ body.bare #bar{display:none}
 [data-v="final"] .trade .w{padding-right:calc(var(--pad) + 150px)}
 [data-v="final"] .ptop .crop{right:max(12px,calc(50% - 720px + 22px));bottom:-12px;width:56px}
 [data-v="final"] .btop .crop{right:max(4%,calc(50% - 620px));bottom:-22px;width:104px}
-[data-v="final"] .ph.pic::after{content:"";position:absolute;right:28px;bottom:-26px;width:110px;aspect-ratio:163/331;background:var(--r);-webkit-mask:url(assets/apex.svg) center/contain no-repeat;mask:url(assets/apex.svg) center/contain no-repeat;pointer-events:none}
+[data-v="final"] .ph.pic::after{content:"";position:absolute;right:28px;bottom:-26px;width:110px;aspect-ratio:1/2;background:var(--r);-webkit-mask:url(assets/apex.svg) center/contain no-repeat;mask:url(assets/apex.svg) center/contain no-repeat;pointer-events:none}
 [data-v="final"] .ph.pic.nocrop::after{display:none}
 
 /* new pages: shared parts */
@@ -812,13 +812,122 @@ body.bare #bar{display:none}
 [data-v="paper"] .bc-go{display:flex;justify-content:space-between;padding:16px 14px 6px;color:var(--n);font-weight:500;text-decoration:none}
 [data-v="paper"] .bc-go:hover span{transform:translateX(3px)}[data-v="paper"] .bc-go span{transition:transform .2s}
 @media(max-width:900px){[data-v="paper"] .bcards{grid-template-columns:1fr}[data-v="paper"] .bc-logo{height:150px}}
+/* =====================================================================
+   8 · REVIEW ROUND   new Meatplus logo, fewer eyebrows, no trade page
+   ===================================================================== */
+/* logo pair: Sealink first, hairline, then Meatplus (divider ~70% of the Meatplus height) */
+.lpair{display:flex;align-items:center;gap:22px}
+.lpair .lsep{display:block;width:1px;height:39px;background:#C9CBD8;flex:none}
+[data-v="paper"] .ft .lpair img.sl{width:150px;height:auto}
+[data-v="paper"] .ft .lpair img.mp{width:auto;height:56px}
+[data-v="paper"] .ft .lpair .lsep{background:rgba(255,255,255,.4)}
+/* home hero without search and buttons */
+[data-v="paper"] .hero .who{margin-top:24px}
+/* Meatplus section: light, navy type, amber only in the logo circle */
+[data-v="paper"] .mpg{background:var(--band);color:var(--ink2);padding-block:104px}
+[data-v="paper"] .mpg h2{color:var(--n)}
+[data-v="paper"] .mpg-logo{width:auto;height:96px;margin-bottom:32px}
+[data-v="paper"] .mpg .open{margin-top:12px;font-size:16px;color:var(--soft)}
+[data-v="paper"] .mpg .x{background:#fff;color:var(--ink2)}
+[data-v="paper"] .mpg .ph{min-height:440px}
+/* range: three static columns */
+[data-v="paper"] .range h2{max-width:24ch}
+[data-v="paper"] .rcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+[data-v="paper"] .rcol{background:#fff;border-radius:16px;padding:28px 26px 26px;display:flex;flex-direction:column;gap:14px}
+[data-v="paper"] .rcol .rh{display:flex;align-items:center;gap:14px}
+[data-v="paper"] .rcol h3{font-size:24px}
+[data-v="paper"] .rcol>p{font-size:16px;color:var(--ink2);min-height:3.2em}
+[data-v="paper"] .rcol .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto;padding-top:8px}
+[data-v="paper"] .rcol .tile{font-size:13.5px;gap:8px}
+[data-v="paper"] .rcol .tile .im{background:var(--band);padding:10px}
+[data-v="paper"] .tile .tb2 small{letter-spacing:0;text-transform:none;font-weight:400;font-size:12.5px}
+[data-v="paper"] .rall{margin-top:36px}
+/* partner tiles: "Since" as plain text under the name */
+[data-v="paper"] .logo-t .since2{display:block;color:var(--soft);font-size:14.5px;margin-top:2px}
+/* products hero: one left-aligned block, search under the intro */
+[data-v="paper"] .phero .w{display:block;padding-block:64px 48px}
+[data-v="paper"] .phero .pintro{margin:20px 0 28px;max-width:56ch}
+[data-v="paper"] .phero .search{max-width:680px}
+[data-v="paper"] .ptitle{gap:28px}
+[data-v="paper"] .pbar{min-height:0;height:45px;align-self:center}
+[data-v="paper"] .pmpl img{height:64px}
+[data-v="paper"] .search input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 16.5px/1 var(--f);color:var(--ink2);height:44px}
+[data-v="paper"] .search input::placeholder{color:var(--soft)}
+[data-v="paper"] .search .q:focus-within{color:var(--n)}
+[data-v="paper"] .search:focus-within{border-color:var(--n)}
+[data-v="paper"] .stabs .stg{cursor:pointer;font:500 15.5px/1 var(--f)}
+[data-v="paper"] .nores[hidden],[data-v="paper"] .pager[hidden]{display:none}
+/* pagination */
+@media (min-width:1181px){[data-v="paper"] #plist .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+[data-v="paper"] .pager{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:40px;flex-wrap:wrap}
+[data-v="paper"] .pager .nums2{display:flex;gap:6px}
+[data-v="paper"] .pager button{min-width:44px;height:44px;padding:0 14px;border-radius:999px;background:var(--band);color:var(--n);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s}
+[data-v="paper"] .pager button:hover:not(:disabled){background:var(--tint)}
+[data-v="paper"] .pager button[aria-current]{background:var(--n);color:#fff}
+[data-v="paper"] .pager button:disabled{opacity:.4;cursor:default}
+/* brands: two brand cards, IOEC as a full-width callout */
+[data-v="paper"] .bcards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-v="paper"] .ioec{background:var(--n);color:#D9D7EF}
+[data-v="paper"] .ioec .w{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:72px}
+[data-v="paper"] .io-logo{height:180px;border-radius:14px;background:rgba(255,255,255,.06);display:grid;place-items:center}
+[data-v="paper"] .io-logo img{max-width:70%;max-height:90px}
+[data-v="paper"] .io-since{font-size:15px;color:#A9A5D6}
+[data-v="paper"] .ioec h2{color:#fff;font-size:clamp(26px,2.6vw,36px);line-height:1.18;margin-top:8px}
+[data-v="paper"] .io-txt>p:not(.io-since){margin-top:14px}
+[data-v="paper"] .ioec .lnk{color:#fff}
+[data-v="paper"] .io-go{margin-top:22px!important}
+[data-v="paper"] .io-ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+/* about: director cards without portraits */
+[data-v="paper"] .dark .intro{max-width:60ch;margin-top:18px;font-size:18.5px}
+[data-v="paper"] .person2{display:block;padding:32px}
+[data-v="paper"] .person2 .role{margin-top:4px}
+[data-v="paper"] .person2 p:not(.role){color:#D9D7EF}
+/* contact: one Meatplus outlet at the top */
+[data-v="paper"] .ct-top{padding-bottom:48px}
+[data-v="paper"] .mpo{padding-bottom:104px}
+[data-v="paper"] .mpo-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;background:var(--band);border-radius:20px;padding:40px}
+[data-v="paper"] .mpo-logo{width:auto;height:84px;margin-bottom:28px}
+[data-v="paper"] .mpo h2{color:var(--n);font-size:30px;line-height:1.15}
+[data-v="paper"] .mpo h2 .x{font-size:.7em}
+[data-v="paper"] .mpo-lede{margin:10px 0 20px;color:var(--ink2)}
+[data-v="paper"] .mpo .x{background:#fff}
+[data-v="paper"] .mpo .acc{margin-top:6px}
+[data-v="paper"] .mpo-media{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+[data-v="paper"] .mpo-photo{min-height:440px;background:#fff!important;align-items:center;justify-content:center}
+[data-v="final"] .mpo-map{min-height:440px;background:#E8EAF1!important;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px;
+  background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)!important;background-size:44px 44px!important}
+[data-v="paper"] .mpo-map .mlab .x{background:#fff}
+[data-v="paper"] .mpo-map .lnk{background-color:#fff;padding:8px 14px;border-radius:999px;background-image:none}
+/* contact: quote form section */
+[data-v="paper"] .qsec>.w{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;padding-block:104px}
+[data-v="paper"] .qsec h2{font-size:clamp(28px,2.8vw,40px);line-height:1.15}
+[data-v="paper"] .qsec .side p{margin-top:14px}
+[data-v="paper"] .qsec .side .alt{margin-top:24px;font-size:15.5px;color:var(--soft)}
+[data-v="paper"] .qsec .fform{box-shadow:0 10px 40px rgba(27,20,100,.08)}
+@media (max-width:900px){
+  [data-v="paper"] .mpg{padding-block:64px}[data-v="paper"] .mpg-logo{height:72px;margin-bottom:24px}[data-v="paper"] .mpg .ph{min-height:240px}
+  [data-v="paper"] .rcols{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:32px}
+  [data-v="paper"] .rcol>p{min-height:0}
+  [data-v="paper"] .ptitle{gap:18px}[data-v="paper"] .pmpl img{height:48px}[data-v="paper"] .pbar{height:34px}
+  [data-v="paper"] .phero .w{padding-block:40px}
+  [data-v="paper"] .pager .nums2{order:-1;width:100%;justify-content:center;flex-wrap:wrap}
+  [data-v="paper"] .bcards.two{grid-template-columns:minmax(0,1fr)}
+  [data-v="paper"] .ioec .w{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:56px}
+  [data-v="paper"] .io-logo{height:130px}
+  [data-v="paper"] .person2{padding:22px}
+  [data-v="paper"] .mpo-card{grid-template-columns:minmax(0,1fr);padding:22px;gap:28px}
+  [data-v="paper"] .mpo-media{grid-template-columns:minmax(0,1fr)}
+  [data-v="paper"] .mpo-photo,[data-v="final"] .mpo-map{min-height:240px}
+  [data-v="paper"] .qsec>.w{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:64px}
+  [data-v="paper"] .lpair{gap:16px}[data-v="paper"] .ft .lpair img.sl{width:128px}[data-v="paper"] .ft .lpair img.mp{height:48px}[data-v="paper"] .ft .lpair .lsep{height:34px}
+}
 </style>
 </head>
 <body>
 <nav id="bar" aria-label="Variant switcher">
   <div class="grp"><a class="back" href="../index.html#looks">&larr; Back to the presentation</a><a class="back" href="meatplus/index.html">Meatplus logo concepts &rarr;</a></div>
   <div class="grp"><span class="lbl">Page</span>
-    <a data-set-p="home" href="#">Home</a><a data-set-p="products" href="#">Products</a><a data-set-p="brands" href="#">Brands</a><a data-set-p="trade" href="#">For Trade</a><a data-set-p="about" href="#">About</a><a data-set-p="contact" href="#">Contact</a><a data-set-p="product" href="#">Product</a></div>
+    <a data-set-p="home" href="#">Home</a><a data-set-p="products" href="#">Products</a><a data-set-p="brands" href="#">Brands</a><a data-set-p="about" href="#">About</a><a data-set-p="contact" href="#">Contact</a><a data-set-p="product" href="#">Product</a></div>
   <span class="note">Items in [brackets] are content to come from Sealink. Product photos are Emborg pack shots; other photos are sample stock images.</span>
 </nav>
 <div id="site"></div>
@@ -826,7 +935,7 @@ body.bare #bar{display:none}
 <script>
 /* ---------- Content ---------- */
 const IMG='products/';
-const LOGO='assets/sealink-logo-trace.svg', LOGO_W='assets/sealink-logo-trace-white.svg', MP='meatplus/svg/foods-regular-light.svg', MP_D='meatplus/svg/foods-regular-dark.svg', MP_M='meatplus/svg/amber-mark.svg';
+const LOGO='assets/sealink-logo-trace.svg', LOGO_W='assets/sealink-logo-white-red-a.svg', MP='assets/meatplus-navy-on-light.svg', MP_N='assets/meatplus-on-navy.svg';
 const PARTNERS=[
   {name:'Emborg',logo:'emborg.svg',maker:'Uhrenholt',country:'Denmark',since:2006,short:'We are its sole distributor in the Maldives.',role:'Sole distributor since 2006',lines:'Butter, cheese, cream, frozen vegetables, frozen fruit, UHT milk, yogurt'},
   {name:'Sumich',logo:'sumich.png',country:'Australia',since:2004,short:'We are its sole distributor in the Maldives.',role:'Sole distributor, partner since 2004',lines:'Carrots and other vegetables'},
@@ -942,11 +1051,11 @@ const ICO_S='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentCol
 let CUR={v:'final',p:'home',bare:false};
 const L=(p,extra='')=>`href="#v=${CUR.v}&p=${p}${extra}${CUR.bare?'&bare':''}"`;
 /* Nav from the Novas proposal sitemap. Outlets live on Contact Us; Careers is left out of the nav. */
-const NAV=[['Brands','brands'],['Products','products'],['For Trade','trade'],['About','about'],['Contact','contact']];
+const NAV=[['Brands','brands'],['Products','products'],['About','about'],['Contact','contact']];
 const header=(V,P)=>`<header class="hd"><div class="w">
   <a class="logo" ${L('home')}><img src="${LOGO}" alt="Sealink Pvt Ltd, home"></a>
   <nav aria-label="Main" id="mainnav">${NAV.map(([n,k,id])=>`<a ${L(k)}${(id||k)===P?' aria-current="page"':''}>${n}</a>`).join('')}</nav>
-  <div class="side"><a class="hm" ${L('products')}>${ICO_S}Find products</a><a class="btn" ${L('trade')}>Request a quote</a><button class="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
+  <div class="side"><a class="hm" ${L('products')}>${ICO_S}Find products</a><a class="btn" ${L('contact','&to=quote')}>Request a quote</a><button class="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
 </div></header>`;
 const search=(V,ph)=>`<form class="search" role="search" onsubmit="return false"><label class="q">${ICO_S}<span>${ph}</span></label><button class="go" type="button">Search</button></form>`;
 const stg=(name,on,V,sub)=>{
@@ -961,60 +1070,43 @@ const tabs=(id,label,items,cls='')=>`<div class="tabs ${cls}"><div role="tablist
   ${items.map((t,i)=>`<div role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" tabindex="0"${i?' hidden':''}>${t.body}</div>`).join('')}</div>`;
 const carousel=(label,head,slides)=>`<div class="car" role="region" aria-roledescription="carousel" aria-label="${label}"><div class="top">${head}<div class="ctl"><span class="cnt" aria-live="polite"></span><button type="button" class="prev" aria-label="Previous">${ARR(0)}</button><button type="button" class="next" aria-label="Next">${ARR(1)}</button></div></div>
   <div class="track" tabindex="0" aria-label="${label}, scroll sideways">${slides.join('')}</div><div class="prog" aria-hidden="true"><i></i></div></div>`;
-const outlet=V=>`<div class="outlet"><div class="w"><img src="${MP}" alt="Meatplus Foods"><span>Shopping for home? Visit a Meatplus outlet in Malé.</span><span>Open today ${x('[HOURS TODAY]')}</span><a class="lnk" ${L('contact','&to=outlets')}>Find an outlet</a></div></div>`;
+const outlet=V=>`<div class="outlet"><div class="w"><img src="${MP}" alt="Meatplus Foods"><span>Shopping for home? Visit the Meatplus outlet in Malé.</span><span>Open today ${x('[HOURS TODAY]')}</span><a class="lnk" ${L('contact','&to=outlets')}>Find the outlet</a></div></div>`;
 const footer=V=>`<footer class="ft"><div class="w"><div class="cols">
-  <div><img src="${LOGO_W}" alt="Sealink Pvt Ltd"><p style="margin-top:22px">Head office<br>G. Fanas, 5th floor, Ameenee Magu, Malé</p><img class="mpf" src="meatplus/svg/foods-regular-white-navy.svg" alt="Meatplus Foods, Sealink’s trading brand"></div>
+  <div><div class="lpair"><img class="sl" src="${LOGO_W}" alt="Sealink Pvt Ltd"><i class="lsep" aria-hidden="true"></i><img class="mp" src="${MP_N}" alt="Meatplus Foods, Sealink’s trading brand"></div><p style="margin-top:26px">Head office<br>G. Fanas, 5th floor, Ameenee Magu, Malé</p></div>
   <div><h4>Contact</h4><p>+960 333 2933<br>WhatsApp ${x('[NUMBER]')}<br>Viber ${x('[NUMBER]')}</p></div>
-  <div><h4>Sealink</h4><ul><li><a ${L('contact','&to=outlets')}>Meatplus outlets</a></li><li><a ${L('contact')}>Contact</a></li><li><a href="#">Legal</a></li></ul></div>
+  <div><h4>Sealink</h4><ul><li><a ${L('contact','&to=outlets')}>Meatplus outlet</a></li><li><a ${L('contact')}>Contact</a></li><li><a href="#">Legal</a></li></ul></div>
 </div></div></footer>`;
 
 /* ---------- Pages ---------- */
 function home(V){
   const hero = `<section class="hero"><div class="w"><div>
-        <p class="eyebrow">Sealink Pvt Ltd · Family owned · Malé</p>
         <h1>A family business bringing food to the Maldives since 1994.</h1>
         <p class="who">Sealink began as a small family business in Malé, and it is still family owned. We import fresh, chilled and frozen food for resorts, hotels and restaurants, and for home shoppers at Meatplus in Malé.</p>
-        ${search(V,'Search products, brands or codes')}
-        <div class="acts"><a class="btn" ${L('trade')}>Request a quote</a><a class="btn s" ${L('about')}>Our story</a></div>
       </div>${pic(...HERO[V])}</div></section>`;
-  /* big numbers: all from the company profile */
-  const stats = `<section class="stats"><div class="w"><ul class="nums">
-     <li>${ic('house','lg')}<b>1994</b><span>Sealink founded in Malé</span></li>
-     <li>${ic('users','lg')}<b>6</b><span>Shareholders</span></li>
-     <li>${ic('user','lg')}<b>2</b><span>Family directors in charge day to day</span></li>
-     <li>${ic('globe','lg')}<b>1998</b><span>First year with IOEC, South Africa, our oldest partner</span></li>
-   </ul></div></section>`;
   /* family: dark navy split */
   const family = `<section class="dark"><div class="w row2">
-     <div><p class="eyebrow">The family</p>
-       <h2>Still owned by the family that started it.</h2>
+     <div><h2>Still owned by the family that started it.</h2>
        <p class="intro">The family that started Sealink in 1994 still owns it.</p>
        <p style="margin-top:32px"><a class="lnk" ${L('about')}>About Sealink</a></p></div>
      ${pic('warehouse-team','warehouse team at work','50% 55%')}
    </div></section>`;
-  /* range: segmented tabs with a moving indicator, then a card grid */
+  /* range: three static columns, one per storage type (view only, no tabs) */
   const pick=(st,names)=>names.map(n=>PRODUCTS.find(p=>p.st===st&&p.name.startsWith(n))).filter(Boolean);
   const tile=p=>`<a class="tile" ${L('product','&i='+PRODUCTS.indexOf(p))}><span class="im"><img src="${pimg(p)}" alt="" loading="lazy"></span><span class="tb2"><small>${p.brand}</small>${p.name.split(',')[0]}</span></a>`;
   const RANGE=[
-    {tab:`${svgi('snow')}Frozen`,k:'Frozen',txt:'Fries, vegetables and fruit from Emborg of Denmark.',ps:pick('Frozen',['French Fries, straight','Mixed Vegetables','Sweet Corn','Strawberries'])},
-    {tab:`${svgi('drop')}Chilled`,k:'Chilled',txt:'Butter, cheese, cooking and whipping cream, UHT milk and yogurt from Emborg.',ps:pick('Chilled',['Butter, unsalted','Mozzarella, shredded','Whipping Cream','Yogurt'])},
-    {tab:`${svgi('leaf')}Fresh`,k:'Fresh',txt:'Carrots from Sumich in Australia. Apples and oranges from South Africa, Australia, New Zealand and France.',ps:pick('Fresh',['Carrots','Apples','Oranges'])},
+    {ic:'snow',k:'Frozen',txt:'Fries, vegetables and fruit from Emborg of Denmark.',ps:pick('Frozen',['French Fries, straight','Mixed Vegetables','Strawberries'])},
+    {ic:'drop',k:'Chilled',txt:'Butter, cheese, cooking and whipping cream, UHT milk and yogurt from Emborg.',ps:pick('Chilled',['Butter, unsalted','Mozzarella, shredded','Whipping Cream'])},
+    {ic:'leaf',k:'Fresh',txt:'Carrots from Sumich in Australia. Apples and oranges from South Africa, Australia, New Zealand and France.',ps:pick('Fresh',['Carrots','Apples','Oranges'])},
   ];
   const range = `<section class="pz band range"><div class="w">
-     <div class="top"><div><p class="eyebrow">Our range</p><h2>Frozen, chilled and fresh food from our own cold store.</h2></div>
-     </div>
-     ${tabs('rg','Storage type',RANGE.map(r=>({tab:r.tab,body:`<div class="pnl"><div><p>${r.txt}</p><a class="lnk" ${L('products')}>All ${r.k.toLowerCase()} products</a></div><div class="tiles">${r.ps.map(tile).join('')}</div></div>`})),'seg')}
+     <h2>Frozen, chilled and fresh food from our own cold store.</h2>
+     <div class="rcols">${RANGE.map(r=>`<article class="rcol"><div class="rh">${ic(r.ic)}<h3>${r.k}</h3></div><p>${r.txt}</p><div class="tiles">${r.ps.map(tile).join('')}</div></article>`).join('')}</div>
+     <p class="rall"><a class="lnk" ${L('products')}>See all products</a></p>
    </div></section>`;
-  /* built together: full-bleed photo with an overlapping panel */
-  const together = `<section class="ovl"><div class="ovl-img">${pic('warehouse-pallets','pallets in the cold store','50% 60%')}</div>
-     <div class="w"><div class="ovl-p"><p class="eyebrow">Special requests</p>
-       <h2>Need something we don’t stock? Ask us.</h2>
-       <p class="intro">Chefs tell us what their kitchens need. Our team in Malé works with our partners abroad to bring it in and deliver it cold.</p>
-       <p class="intro">${x('[EXAMPLE: a product added because a customer asked]')}</p></div></div></section>`;
   /* customers: carousel with progress */
   const cslide=(f,alt,pos,who)=>`<article class="slide">${pic(f,alt,pos)}<div class="in"><q>${x('[CUSTOMER QUOTE: one or two lines in their words]')}</q><p class="by">${who}<br>Customer since ${x('[YEAR]')}</p></div></article>`;
   const customers = `<section class="pz"><div class="w">
-     ${carousel('Our customers',`<div><p class="eyebrow">Our customers</p><h2>Who we supply</h2>
+     ${carousel('Our customers',`<div><h2>Who we supply</h2>
        <p class="intro">We supply resort and hotel kitchens, restaurants, cafés and caterers across the Maldives, and people who shop at Meatplus.</p></div>`,[
        cslide('chefs','chefs at work in a hotel kitchen','55% 60%',x('[NAME, ROLE, RESORT]')),
        cslide('cheese','cheese on a board','50% 50%',x('[NAME, ROLE, RESTAURANT]')),
@@ -1023,22 +1115,20 @@ function home(V){
    </div></section>`;
   /* partners: card grid */
   const partners = `<section class="pz band"><div class="w">
-     <div class="top2"><div><p class="eyebrow">Our partners</p><h2>The producers behind our range.</h2></div><a class="lnk" ${L('brands')}>See our brands</a></div>
-     <div class="logos">${PARTNERS.slice().sort((a,b)=>a.role.match(/\d{4}/)[0]-b.role.match(/\d{4}/)[0]).map(p=>`<a class="logo-t" ${L('brands')}><span class="lg${p.dark?' dk':''}"${p.dark?' style="background:var(--n)"':''}><img src="${lg(p)}" alt="${p.name}"></span><span><small class="sc">Since ${p.role.match(/\d{4}/)[0]}</small><b>${p.name}, ${p.country}</b></span></a>`).join('')}</div>
+     <div class="top2"><div><h2>The producers behind our range.</h2></div><a class="lnk" ${L('brands')}>See our brands</a></div>
+     ${partnerTiles()}
    </div></section>`;
-  const tradeBand = `<section class="trade" style="margin-top:0">${A('crop')}<div class="w"><h2>Supplying a resort or restaurant? Send us your list and we’ll send you prices.</h2>
-     <p class="rt">We reply within ${x('[REPLY TIME]')}.</p>
-     <div class="acts"><a class="btn" ${L('trade')}>Request a quote</a><a class="btn s" ${L('trade')}>About trade accounts</a></div></div></section>`;
-  return header(V,'home')+`<main>${hero}${stats}${family}${range}${together}${customers}${partners}${mpSection()}${tradeBand}</main>`+footer(V);
+  return header(V,'home')+`<main>${hero}${mpSection()}${family}${range}${customers}${partners}</main>`+footer(V);
 }
-/* Meatplus Foods: deep green and amber, variation 1 */
-const mpSection=()=>`<section class="mpg" aria-labelledby="mp-h"><img class="mpg-mark" src="${MP_M}" alt=""><div class="w">
+const partnerTiles=()=>`<div class="logos">${PARTNERS.slice().sort((a,b)=>a.since-b.since).map(p=>`<a class="logo-t" ${L('brands')}><span class="lg${p.dark?' dk':''}"${p.dark?' style="background:var(--n)"':''}><img src="${lg(p)}" alt="${p.name}"></span><span><b>${p.name}, ${p.country}</b><span class="since2">Since ${p.since}</span></span></a>`).join('')}</div>`;
+/* Meatplus: right under the hero, new logo */
+const mpSection=()=>`<section class="mpg" aria-labelledby="mp-h"><div class="w">
    <div class="mpg-in"><div class="txt"><img class="mpg-logo" src="${MP}" alt="Meatplus Foods">
      <h2 id="mp-h">Most people in the Maldives know us as Meatplus.</h2>
-     <p>Meatplus is Sealink’s trading brand, with outlets in Malé. Anyone can walk in and shop: fruit and vegetables, cheese, butter, cream and milk.</p>
-     <div class="acts"><a class="btn amb" ${L('contact','&to=outlets')}>Find an outlet</a></div></div>
+     <p>Meatplus is Sealink’s trading brand, with an outlet in Malé. Anyone can walk in and shop: fruit and vegetables, cheese, butter, cream and milk.</p>
+     <p class="open">Open today ${x('[HOURS TODAY]')}</p>
+     <div class="acts"><a class="btn" ${L('contact','&to=outlets')}>Find the outlet</a></div></div>
      ${pic('apples-oranges','apples and oranges','50% 50%')}</div>
-   <div class="mpg-ol">${[1,2,3].map(n=>`<a class="o" ${L('contact','&to=outlets')}><small class="sc">Outlet ${n}</small><h3>${x(`[OUTLET ${n} NAME]`)}</h3><span>${x('[AREA, MALÉ]')}</span><span class="open">Open today ${x('[HOURS TODAY]')}</span></a>`).join('')}</div>
  </div></section>`;
 
 function card(p,V){
@@ -1050,29 +1140,65 @@ function card(p,V){
   return `<article class="card"><div class="img">${img}</div>${meta}<button class="add${p.inq?' in':''}" type="button">${p.inq?'Added to quote':'Add to quote'}</button></article>`;
 }
 function products(V){
-  const tabs = ['All','Frozen','Chilled','Fresh'].map((s,i)=>stg(s,i===0,V)).join('');
-  const chk=(l,c)=>`<label><input type="checkbox"${c?' checked':''}> ${l}</label>`;
+  const tabs = ['All','Frozen','Chilled','Fresh'].map((s,i)=>`<button type="button" class="stg${i===0?' on':''}" data-st="${i?s:''}" aria-pressed="${i===0}">${s}</button>`).join('');
+  const chk=(g,l)=>`<label><input type="checkbox" data-g="${g}" value="${l}"> ${l}</label>`;
   return header(V,'products')+`<main>
    <section class="phero"><div class="w">
-     <div class="pl"><div class="ptitle"><h1>Products</h1><span class="pbar" aria-hidden="true"></span><a class="pmpl" ${L('contact','&to=outlets')}><small>In store at</small><img src="${MP}" alt="Meatplus Foods"></a></div><p class="pintro">Trade customers buy by the case. Add products to your quote list and we’ll send you prices. Shopping for home? Visit a Meatplus outlet.</p></div>
-     <div class="pr">${search(V,'Search products, brands or codes')}</div>
+     <div class="ptitle"><h1>Products</h1><span class="pbar" aria-hidden="true"></span><a class="pmpl" ${L('contact','&to=outlets')}><img src="${MP}" alt="Meatplus Foods outlet"></a></div>
+     <p class="pintro">Resorts, hotels and restaurants buy by the case: add products to your quote list and we’ll send you prices. Shopping for home? Visit the Meatplus outlet.</p>
+     <form class="search" role="search" onsubmit="return false"><label class="q">${ICO_S}<input type="search" id="pq" placeholder="Search products, brands or codes" aria-label="Search products"></label><button class="go" type="submit">Search</button></form>
    </div></section>
-   <div class="stabs"><div class="w" role="tablist" aria-label="Storage">${tabs}</div></div>
-   <div class="w pbody">
+   <div class="stabs"><div class="w" role="group" aria-label="Storage">${tabs}</div></div>
+   <div class="w pbody" id="plist">
      <aside class="filters" aria-label="Filters">
-       <h3>Type</h3>${['Frozen','Chilled','Fresh'].map(s=>chk(s)).join('')}
-       <h3>Category</h3>${CATS.map(c=>chk(c)).join('')}
-       <h3>Brand</h3>${['Emborg','Sumich','IOEC'].map(b=>chk(b)).join('')}
+       <h3>Type</h3>${['Frozen','Chilled','Fresh'].map(s=>chk('st',s)).join('')}
+       <h3>Category</h3>${CATS.map(c=>chk('cat',c)).join('')}
+       <h3>Brand</h3>${['Emborg','Sumich','IOEC'].map(b=>chk('brand',b)).join('')}
      </aside>
      <div class="res">
-       <div class="rbar"><b>${PRODUCTS.length} products</b><button class="fbtn" type="button">Filters</button><span class="sort">Sort: A to Z</span></div>
-       <div class="grid">${PRODUCTS.map(p=>card(p,V)).join('')}</div>
-       <div class="nores"><span class="tag">When a search finds nothing</span><p>No results for ‘lamb shank’. Try another word or a category, or ask us on WhatsApp. We may be able to bring it in.</p></div>
+       <div class="rbar"><b class="pcount" aria-live="polite">${PRODUCTS.length} products</b><button class="fbtn" type="button">Filters</button><span class="sort">Sort: A to Z</span></div>
+       <div class="grid"></div>
+       <div class="nores" hidden><p></p></div>
+       <nav class="pager" aria-label="Product pages"></nav>
      </div>
    </div>
-   <div class="qbar"><div class="w"><b>Your quote list</b><span class="n">3 items</span><a class="btn" ${L('trade')}>Send quote request</a></div></div>
+   <div class="qbar"><div class="w"><b>Your quote list</b><span class="n">3 items</span><a class="btn" ${L('contact','&to=quote')}>Send quote request</a></div></div>
   </main>`+footer(V);
 }
+/* Products list: storage pills, filters and search narrow the list; 20 per page */
+const PER=20;
+function wireProducts(el){
+  const root=el.querySelector('#plist'); if(!root)return;
+  const grid=root.querySelector('.grid'),pager=root.querySelector('.pager'),cnt=root.querySelector('.pcount'),nores=root.querySelector('.nores'),q=el.querySelector('#pq');
+  const pills=[...el.querySelectorAll('.stabs .stg')];
+  let page=1,pill='';
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const list=()=>{const on=g=>[...root.querySelectorAll(`input[data-g=${g}]:checked`)].map(i=>i.value);
+    const st=on('st'),cat=on('cat'),br=on('brand'),t=(q&&q.value||'').trim().toLowerCase();
+    return PRODUCTS.filter(p=>(!pill||p.st===pill)&&(!st.length||st.includes(p.st))&&(!cat.length||cat.includes(p.cat))&&(!br.length||br.includes(p.brand))&&(!t||(p.name+' '+p.brand+' '+p.cat+' '+(p.pack||'')).toLowerCase().includes(t)))};
+  const draw=scroll=>{const all=list(),pages=Math.max(1,Math.ceil(all.length/PER));page=Math.min(page,pages);
+    grid.innerHTML=all.slice((page-1)*PER,page*PER).map(p=>card(p,'paper')).join('');
+    cnt.textContent=`${all.length} product${all.length===1?'':'s'}`+(pages>1?` · page ${page} of ${pages}`:'');
+    nores.hidden=all.length>0;
+    if(!all.length)nores.querySelector('p').innerHTML=`No results${q&&q.value.trim()?` for ‘${esc(q.value.trim())}’`:''}. Try another word or a category, or ask us on WhatsApp. We may be able to bring it in.`;
+    const b=(n,l,lab,dis,cur)=>`<button type="button" data-pg="${n}"${dis?' disabled':''}${cur?' aria-current="page"':''}${lab?` aria-label="${lab}"`:''}>${l}</button>`;
+    pager.hidden=pages<2;
+    pager.innerHTML=pages<2?'':b(page-1,ARR(0)+'<span>Previous</span>','Previous page',page===1)+`<span class="nums2">${Array.from({length:pages},(_,i)=>b(i+1,i+1,'Page '+(i+1),0,i+1===page)).join('')}</span>`+b(page+1,'<span>Next</span>'+ARR(1),'Next page',page===pages);
+    if(scroll){const hd=el.querySelector('.hd');scrollTo({top:root.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-12,behavior:RM.matches?'auto':'smooth'})}};
+  pager.addEventListener('click',e=>{const t=e.target.closest('[data-pg]');if(!t||t.disabled)return;page=+t.dataset.pg;draw(true)});
+  root.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')){page=1;draw()}});
+  pills.forEach(b=>b.addEventListener('click',()=>{pill=b.dataset.st;pills.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});page=1;draw()}));
+  if(q){q.addEventListener('input',()=>{page=1;draw()});q.form.addEventListener('submit',()=>{page=1;draw(true)})}
+  draw();
+}
+/* IOEC is a fruit supplier, not a brand: a full-width callout on the Brands page */
+const ioec=()=>{const p=PARTNERS.find(q=>q.name==='IOEC');return `<section class="ioec" aria-labelledby="ioec-h"><div class="w">
+   <div class="io-logo"><img src="${lg(p)}" alt="IOEC logo"></div>
+   <div class="io-txt"><p class="io-since">Partner since 1998</p><h2 id="ioec-h">Our oldest partner: apples and oranges from South Africa.</h2>
+     <p>We have worked with IOEC in South Africa on our fruit imports since 1998. We also bring in apples and oranges from Australia, New Zealand and France.</p>
+     <p class="io-go"><a class="lnk" ${L('products')}>See our fresh fruit</a></p></div>
+   <img class="io-ph" src="assets/photos/life-fruit.webp" alt="Sample photo: a bowl of oranges and apples" loading="lazy">
+ </div></section>`};
 function brands(V){
   /* Lifestyle photos: free Unsplash stock (Unsplash License) until Sealink sends its own. */
   const LIFE={Emborg:['life-breakfast','Grandmother and granddaughter at breakfast'],Sumich:['life-cooking','A mother and child cooking vegetables at home'],IOEC:['life-fruit','A bowl of oranges and apples']};
@@ -1084,9 +1210,9 @@ function brands(V){
       <a class="bc-go" ${L('products')}>See ${p.name} products <span aria-hidden="true">&rarr;</span></a>
     </article>`;
   return header(V,'brands')+`<main>
-   <section class="ab-top"><div class="w"><p class="eyebrow">Our brands</p><h1>The brands we bring to the Maldives.</h1><p class="intro">We are the sole Maldives distributor for Emborg and Sumich, and we have worked with IOEC since 1998.</p></div></section>
-   <section class="bcards-s"><div class="w"><div class="bcards">${PARTNERS.map(card).join('')}</div></div></section>
-   <section class="origins"><div class="w"><p class="eyebrow">Where our fruit comes from</p><p>We also bring in apples and oranges from South Africa, Australia, New Zealand and France. ${x('[SEASONS]')}</p></div></section>
+   <section class="ab-top"><div class="w"><h1>The brands we bring to the Maldives.</h1><p class="intro">We are the sole Maldives distributor for Emborg and Sumich. Our fruit comes from IOEC in South Africa, our partner since 1998.</p></div></section>
+   <section class="bcards-s"><div class="w"><div class="bcards two">${PARTNERS.filter(p=>p.name!=='IOEC').map(card).join('')}</div></div></section>
+   ${ioec()}
    <section class="pz"><div class="w"><h2>Other brands we carry</h2>
      <div class="lwall">${[1,2,3,4].map(n=>`<div class="ltile">${x(`[BRAND ${n} LOGO]`)}</div>`).join('')}</div>
      <p class="intro">${x('[FULL BRAND LIST, with logo files from Sealink]')}</p></div></section>
@@ -1106,30 +1232,6 @@ const quoteForm=()=>`<form class="fform" onsubmit="return false" aria-label="Quo
   ${field('Your product list','area','full')}
   <div class="send full"><button class="btn" type="button">Send quote request</button><p>We reply within ${x('[REPLY TIME]')}.</p></div>
 </form>`;
-
-function trade(V){
-  const steps=[
-    ['list','Send your list','Fill in the form below, or send your list by WhatsApp or Viber. You can also build a list on the Products page with the Add to quote button.'],
-    ['tag','We send prices',`We send a price for each item on your list within ${x('[REPLY TIME]')}.`],
-    ['check','Confirm the order','Tell us what you want to order and when you need it.'],
-    ['truck','We deliver',`${x('[DELIVERY: days, order cut-off, atolls served]')}`],
-  ];
-  return header(V,'trade')+`<main>
-   ${pageTop('For Trade','If you buy for a resort, hotel, restaurant or catering business in the Maldives, send us your product list. We’ll send you trade prices.')}
-   <section class="sec"><div class="w">${sh('How a quote works')}
-     <ol class="steps">${steps.map(([k,h,p])=>`<li>${ic(k,'lg')}<h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div></section>
-   <section class="sec"><div class="w split">
-     <div>${sh('Trade accounts')}<p class="lede">Regular customers can open a trade account. ${x('[ACCOUNT: who can open one and what we need]')}</p>
-       <a class="lnk" ${L('products')}>See products</a></div>
-     ${facts([['Prices',x('[PRICE TERMS]')],['Payment',x('[PAYMENT TERMS]')],['Minimum order',x('[MINIMUM ORDER]')],['Delivery',x('[DELIVERY: atolls served]')],['Certificates',x('[HALAL CERTIFICATE]')]])}
-   </div></section>
-   <section class="fband" id="quote"><div class="w">
-     <div class="side">${sh('Request a quote')}<p>List the products and pack sizes you need. Rough quantities are fine.</p>
-       <p class="alt">Prefer to message? WhatsApp ${x('[NUMBER]')}, Viber ${x('[NUMBER]')}, or call ${PHONE}.</p></div>
-     ${quoteForm()}
-   </div></section>
-  </main>`+footer(V);
-}
 
 const ICO={
   house:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
@@ -1166,7 +1268,7 @@ function about(V){
     [x('[YEAR]'),'box','The first Meatplus outlet',x('[MEATPLUS STORY: when and where the first outlet opened]')],
     ['Today','bldg','Still family owned','Sealink is one of the main food importers in the Maldives, with its own cold store and Meatplus outlets.'],
   ];
-  const track = `<section class="pz trk-s"><div class="trk-pin"><div class="trk-st"><div class="w trk-h"><div><p class="eyebrow">Timeline</p><h2>Year by year</h2></div>
+  const track = `<section class="pz trk-s"><div class="trk-pin"><div class="trk-st"><div class="w trk-h"><div><h2>Year by year</h2></div>
      <div class="trk-ctl"><button type="button" class="tb" data-d="-1" aria-label="Earlier">${ARR(0)}</button><button type="button" class="tb" data-d="1" aria-label="Later">${ARR(1)}</button></div></div>
      <ol class="trk" tabindex="0" aria-label="Timeline, 1994 to today">${MS.map(([y,k,h,p],i)=>`<li class="${i===MS.length-1?'now':''}${i===0?' on':''}"><span class="ty">${y}</span>${ic(k)}<span class="nm">${h}</span><p>${p}</p></li>`).join('')}</ol></div></div></section>`;
   /* scroll story: the chapter in view picks the picture */
@@ -1176,35 +1278,32 @@ function about(V){
     ['warehouse-team','warehouse team at work','50% 55%','Family','Two directors from the family','Reena Moosa joined in 2006 and Dheena Moosa in 2009. Together they run the company today. Sealink is family owned and has six shareholders.',''],
     ['apples-oranges','apples and oranges','50% 50%','Meatplus','Better known as Meatplus','Sealink’s trading brand is Meatplus, and most people in the Maldives know the company by that name.',''],
   ];
-  const story = `<section class="pz band"><div class="w"><p class="eyebrow">Our story</p><h2>How Sealink grew.</h2>
+  const story = `<section class="pz band"><div class="w"><h2>How Sealink grew.</h2>
      <div class="story"><div class="st-pics">${CH.map((c,i)=>`<figure class="spic${i?'':' on'}" data-i="${i}">${pic(c[0],c[1],c[2])}</figure>`).join('')}</div>
-     <div class="st-text">${CH.map((c,i)=>`<div class="chap" data-i="${i}"><div class="chap-m">${pic(c[0],c[1],c[2])}</div><small class="sc">${c[3]}</small><h3>${c[4]}</h3><p>${c[5]}</p>${c[6]?`<p>${c[6]}</p>`:''}</div>`).join('')}</div></div>
+     <div class="st-text">${CH.map((c,i)=>`<div class="chap" data-i="${i}"><div class="chap-m">${pic(c[0],c[1],c[2])}</div><h3>${c[4]}</h3><p>${c[5]}</p>${c[6]?`<p>${c[6]}</p>`:''}</div>`).join('')}</div></div>
    </div></section>`;
-  const person=(n,role,since,short,bio)=>`<article class="person2"><div class="ph">${x('[PORTRAIT]')}</div><div><small class="sc">Since ${since}</small><h3>${n}</h3><p class="role">${role}</p><p>${short}</p>
-     <details class="acc"><summary>Education and background</summary><div><p>${bio}</p></div></details></div></article>`;
+  const person=(n,role,since,bio)=>`<article class="person2"><h3>${n}</h3><p class="role">${role} · joined in ${since}</p>${bio.map(t=>`<p>${t}</p>`).join('')}</article>`;
   return header(V,'about')+`<main>
-   <section class="ab-top"><div class="w"><p class="eyebrow">About</p>
+   <section class="ab-top"><div class="w">
      <h1>Moosa Hassan founded Sealink in 1994. His family still owns it.</h1>
-     <p class="intro">Today Sealink is one of the main importers of fresh, chilled and frozen food in the Maldives, with its own cold store and Meatplus outlets in Malé.</p></div></section>
+     <p class="intro">Today Sealink is one of the main importers of fresh, chilled and frozen food in the Maldives, with its own cold store and the Meatplus outlet in Malé.</p></div></section>
    ${story}
    ${track}
-   <section class="dark"><div class="w"><p class="eyebrow">Leadership</p><h2>Two family directors run the company.</h2>
+   <section class="dark"><div class="w"><h2>Leadership</h2>
+     <p class="intro">Sealink is family owned, with six shareholders. Two of them, Reena Moosa and Dheena Moosa, manage the company.</p>
      <div class="people2">
-       ${person('Reena Moosa','Managing Director','2006','Reena oversees finance and accounts.','Before joining Sealink, Reena worked in human resources at Malé Water and Sewerage Company for five years. She holds a Bachelor of Commerce (Small Business Management) from Curtin University of Technology, Australia.')}
-       ${person('Dheena Moosa','Operations, Sales and Marketing','2009','Dheena oversees operations, sales and marketing.','Dheena worked in the government sector for over six years, on national planning and development and on social protection. She served three years on the board of the Maldives Pension Administration Office. She holds a Master of Development Economics from the Australian National University and a Bachelor of Commerce from Curtin University of Technology.')}
+       ${person('Reena Moosa','Managing Director','2006',['Reena oversees the Finance and Accounts Department.','Before joining Sealink she worked in human resources at Malé Water and Sewerage Company (MWSC) for five years. She holds a Bachelor of Commerce (Small Business Management) from Curtin University of Technology, Australia.'])}
+       ${person('Dheena Moosa','Director, Operations, Sales and Marketing','2009',['Dheena oversees the Operations, Sales and Marketing Department.','Before joining Sealink she worked in the government sector for over six years, on national planning and development and on social protection in the Maldives. She served three years on the board of the Maldives Pension Administration Office, representing the private sector. She holds a Master of Development Economics from the Australian National University and a Bachelor of Commerce (Economics and Management) from Curtin University of Technology, Australia.'])}
      </div>
      <p class="owners">Founder Moosa Hassan is still a shareholder, with Shaazly Shafeeg, Zeena Moosa and Lubna Moosa. They do not work in the daily running of the company.</p></div></section>
-   <section class="ovl"><div class="ovl-img">${pic('warehouse-pallets','pallets in the cold store','50% 60%')}</div>
-     <div class="w"><div class="ovl-p"><p class="eyebrow">Cold store</p><h2>Our own cold store</h2><p class="intro">Frozen, chilled and fresh food is kept in our cold store until it goes out to customers.</p>
-       ${facts([[fi('cube','Capacity'),x('[CAPACITY]')],[fi('snow','Frozen'),x('[TEMPERATURE]')],[fi('drop','Chilled'),x('[TEMPERATURE]')],[fi('leaf','Fresh'),x('[TEMPERATURE]')],[fi('truck','Delivery'),x('[DELIVERY: atolls served]')]])}</div></div></section>
    <section class="pz"><div class="w row2">
-     <div><p class="eyebrow">Our customers</p><h2>Who we supply</h2>
+     <div><h2>Who we supply</h2>
        <p class="intro">We supply resort and hotel kitchens, restaurants and caterers, and people who shop at Meatplus. When customers ask for something we don’t stock, we try to bring it in.</p>
        <p class="intro">${x('[CUSTOMERS: a few names, with permission]')}</p></div>
      ${pic('chefs','chefs at work in a hotel kitchen','55% 60%')}
    </div></section>
-   <section class="pz band"><div class="w"><div class="top2"><div><p class="eyebrow">Partners</p><h2>Our partners abroad</h2></div><a class="lnk" ${L('brands')}>Our brands</a></div>
-     <div class="logos">${PARTNERS.map(p=>`<a class="logo-t" ${L('brands')}><span class="lg${p.dark?' dk':''}"${p.dark?' style="background:var(--n)"':''}><img src="${lg(p)}" alt="${p.name}"></span><span><small class="sc">Since ${p.role.match(/\d{4}/)[0]}</small><b>${p.name}, ${p.country}</b></span></a>`).join('')}</div></div></section>
+   <section class="pz band"><div class="w"><div class="top2"><div><h2>Our partners abroad</h2></div><a class="lnk" ${L('brands')}>Our brands</a></div>
+     ${partnerTiles()}</div></section>
    <section class="pz"><div class="w"><h2>Certificates</h2>
      ${facts([['Halal',x('[HALAL CERTIFICATE: body, number, expiry]')],['Food safety',x('[MFDA OR OTHER LICENCE]')]])}</div></section>
    ${outlet(V)}
@@ -1212,34 +1311,38 @@ function about(V){
 }
 
 function contact(V){
-  const oc=n=>`<article class="oc"><div class="ph">${x('[OUTLET PHOTO]')}</div><div class="in">
-    <small class="sc">Outlet ${n}</small><h3>${x(`[OUTLET ${n} NAME]`)}</h3>
-    ${facts([['Address',x('[ADDRESS]')],['Phone',x('[PHONE]')],['Open today',x('[HOURS TODAY]')]])}
-    <details class="acc"><summary>Opening hours by day</summary><div><p>${x('[OPENING HOURS BY DAY]')}</p></div></details>
-    <div class="acts"><a class="btn s" href="#">Directions</a><a class="btn s" href="#">Call</a></div></div></article>`;
+  const GMAPS='https://www.google.com/maps/search/?api=1&query=Meatplus+Mal%C3%A9+Maldives';
   return header(V,'contact')+`<main>
-   <section class="ab-top"><div class="w"><p class="eyebrow">Contact</p><h1>Call, message or visit us in Malé.</h1>
-     <p class="intro">Our head office is in Malé. To shop for home, visit a Meatplus outlet.</p></div></section>
-   <section class="pz band" style="padding-top:88px"><div class="w split">
+   <section class="ab-top ct-top"><div class="w"><h1>Call, message or visit us in Malé.</h1>
+     <p class="intro">To shop for home, visit the Meatplus outlet. Buying for a resort, hotel or restaurant? Send us a quote request below.</p></div></section>
+   <section class="mpo" id="outlets"><div class="w"><div class="mpo-card">
+     <div class="mpo-info"><img class="mpo-logo" src="${MP}" alt="Meatplus Foods">
+       <h2>${x('[OUTLET NAME]')}</h2>
+       <p class="mpo-lede">Meatplus is Sealink’s trading brand. Anyone can walk in and shop.</p>
+       ${facts([[fi('pin','Address'),x('[OUTLET ADDRESS, MALÉ]')],[fi('phone','Phone'),x('[OUTLET PHONE]')],[fi('clock','Open today'),x('[HOURS TODAY]')]])}
+       <details class="acc"><summary>Opening hours by day</summary><div><p>${x('[OPENING HOURS BY DAY]')}</p></div></details>
+       <div class="acts"><a class="btn" href="${GMAPS}" target="_blank" rel="noopener">Get directions</a><a class="btn s" href="#">Call the outlet</a></div></div>
+     <div class="mpo-media">
+       <div class="ph mpo-photo">${x('[OUTLET PHOTO]')}</div>
+       <div class="ph map mpo-map"><i class="pin" aria-hidden="true"></i><span class="mlab">${x('[MAP: outlet location]')}</span><a class="lnk" href="${GMAPS}" target="_blank" rel="noopener">Open in Google Maps</a></div>
+     </div>
+   </div></div></section>
+   <section class="pz band"><div class="w split">
      <div><p class="eyebrow">Head office</p><h2>Sealink Pvt Ltd</h2>
        ${facts([[fi('pin','Address'),ADDR],[fi('phone','Phone'),`<a href="tel:+9603332933">${PHONE}</a>`],[fi('chat','WhatsApp'),x('[NUMBER]')],[fi('chat','Viber'),x('[NUMBER]')],[fi('mail','Email'),x('[EMAIL]')],[fi('clock','Office hours'),x('[OFFICE HOURS]')]])}
        <div class="acts"><a class="btn" href="tel:+9603332933">Call ${PHONE}</a><a class="btn s" href="#">WhatsApp</a><a class="btn s" href="#">Viber</a></div></div>
      <div class="ph map"><i class="pin" aria-hidden="true"></i>${x('[MAP: head office location]')}</div>
    </div></section>
-   <section class="pz mpo" id="outlets"><div class="w">
-     <div class="top2"><div><img class="mpo-logo" src="${MP}" alt="Meatplus Foods"><h2>Meatplus outlets</h2>
-       <p class="intro">Meatplus is Sealink’s trading brand. Anyone can walk in and shop.</p></div></div>
-     <div class="olist">${oc(1)}${oc(2)}</div>
-     <p class="onote">Outlet list to come: ${x('[NUMBER OF OUTLETS AND LOCATIONS]')}</p>
-     <div class="split" style="margin-top:56px"><div><p class="eyebrow">What you can buy</p><p class="lede">${x('[OUTLET RANGE: what the outlets sell]')}</p></div>
-       <div class="ph map"><i class="pin" aria-hidden="true"></i>${x('[MAP: outlet locations]')}</div></div>
+   <section class="qsec" id="quote"><div class="w">
+     <div class="side"><h2>Request a quote</h2><p>List the products and pack sizes you need. Rough quantities are fine. You can also build a list on the <a class="lnk" ${L('products')}>Products</a> page with the Add to quote button.</p>
+       <p class="alt">Prefer to message? WhatsApp ${x('[NUMBER]')}, Viber ${x('[NUMBER]')}, or call ${PHONE}.</p></div>
+     ${quoteForm()}
    </div></section>
    <section class="fband" style="margin-top:0"><div class="w">
-     <div class="side"><h2>Write to us</h2><p>Need trade prices? The quote form is quicker.</p>
-       <p class="alt"><a class="lnk" ${L('trade')}>Request a quote</a></p></div>
+     <div class="side"><h2>Write to us</h2><p>Questions about our brands, the Meatplus outlet or working at Sealink.</p></div>
      <form class="fform" onsubmit="return false" aria-label="Contact form">
        ${field('Your name')}${field('Phone or WhatsApp','tel')}
-       ${field('Email','email','','(optional)')}${field('Topic',['Trade quote','Brands and partners','Meatplus outlets','Careers','Something else'])}
+       ${field('Email','email','','(optional)')}${field('Topic',['Brands and partners','Meatplus outlet','Careers','Something else'])}
        ${field('Message','area','full')}
        <div class="send full"><button class="btn" type="button">Send message</button></div>
      </form>
@@ -1272,18 +1375,20 @@ function product(V,s){
 /* ---------- Router (state in the URL hash: #v=apex&p=home) ---------- */
 /* The final look renders the shared page functions with the paper content (V='paper')
    inside an inner [data-v="paper"] wrapper, so paper CSS applies and [data-v="final"] adds to it.
-   The new pages (trade, about, contact, outlets, product) exist in the final look only. */
-const VS=['final'], PS=['home','products','brands','trade','about','contact','outlets','product'];
-const FINAL_ONLY=['trade','about','contact','outlets','product'];
-const PAGES={home,products,brands,trade,about,contact,product,outlets:contact};
+   The new pages (about, contact, outlets, product) exist in the final look only. */
+const VS=['final'], PS=['home','products','brands','about','contact','outlets','product'];
+const FINAL_ONLY=['about','contact','outlets','product'];
+const PAGES={home,products,brands,about,contact,product,outlets:contact};
 function state(){const h=new URLSearchParams(location.hash.slice(1));
   const s={v:VS.includes(h.get('v'))?h.get('v'):'final',p:PS.includes(h.get('p'))?h.get('p'):'home',i:h.has('i')?parseInt(h.get('i'),10):null,bare:h.has('bare'),to:h.get('to')};
   if(s.p==='outlets'){s.p='contact';s.to='outlets'}
+  /* the old For Trade page is gone: its links land on the quote form on Contact */
+  if(h.get('p')==='trade'){s.p='contact';s.to='quote'}
   if(FINAL_ONLY.includes(s.p)&&s.v!=='final')s.v='final';
   return s}
 function go(o){const s={...state(),...o};
   if(FINAL_ONLY.includes(s.p)&&s.v!=='final'){if(o.v)s.p='home';else s.v='final'}
-  if(s.p!=='product')s.i=null;
+  if(s.p!=='product'){s.i=null}
   location.hash=`v=${s.v}&p=${s.p}${s.i!=null?'&i='+s.i:''}${s.bare?'&bare':''}`}
 function render(){
   const s=state(), el=document.getElementById('site'); CUR=s;
@@ -1294,7 +1399,7 @@ function render(){
   document.querySelectorAll('[data-set-p]').forEach(a=>a.setAttribute('aria-current',a.dataset.setP===s.p));
   document.title=`Sealink · ${s.v} · ${s.p}`;
   window.scrollTo(0,0);
-  wire(el);
+  wire(el); wireProducts(el);
   if(s.to){const t=el.querySelector('#'+s.to);if(t)requestAnimationFrame(()=>{const hd=el.querySelector('.hd');scrollTo(0,t.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-8)})}
 }
 /* ---------- Interactions: reveal, tabs, carousels, menu ---------- */
@@ -1375,7 +1480,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('#site .card .img,#site .card h3'); if(!t)return;
   const c=t.closest('.card'), name=c.querySelector('h3').textContent, pk=(c.querySelector('.pk')||{}).textContent||'';
   const i=PRODUCTS.findIndex(p=>p.name===name&&(!p.pack||pk.startsWith(p.pack)));
-  if(i>=0)go({p:'product',i});
+  if(i>=0)go({p:'product',i,to:null});
 });
 addEventListener('hashchange',render); addEventListener('resize',()=>document.querySelectorAll('#site .tabs [role=tablist]').forEach(moveInd)); render();
 </script>
