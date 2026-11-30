@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealink · 3 mobile items: options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--n:#1B1464;--soft:#5B5A6E;--line:#E3E4EA;--band:#F5F6F8;--tint:#E7EAF6;--r:#F03010;--ok:#1E7343}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light}
+body{background:#fff;font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;color:#2B2A3A;padding:36px clamp(16px,3vw,48px) 80px}
+h1.t{font-size:26px;font-weight:500;color:var(--n)}
+.lede{color:var(--soft);margin-top:6px;max-width:84ch}
+section.item{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+section.item>h2{font-size:22px;font-weight:500;color:var(--n)}
+.row{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px;align-items:flex-start}
+.col{width:330px}
+.col h3{font-size:16px;font-weight:500;color:var(--n)}
+.look{display:grid;gap:6px;font-size:13.5px;padding:0;margin:6px 0 12px;min-height:7.5em}
+.look li{list-style:none;display:flex;gap:8px}
+.m{flex:none;width:20px;height:20px;border-radius:50%;background:var(--r);color:#fff;font-size:11px;font-weight:600;display:inline-grid;place-items:center}
+.m.ok{background:var(--ok)}
+/* phone frame: 330 wide */
+.ph{width:330px;border:8px solid #1E1E2A;border-radius:34px;overflow:hidden;background:#fff;position:relative}
+.scr{height:560px;overflow:hidden;position:relative}
+.scr.tall{height:auto}
+.bar{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line);font-size:12px}
+.bar img{height:20px}
+.bar b{background:var(--n);color:#fff;border-radius:999px;padding:5px 10px;font-weight:500}
+.pad{padding:18px 16px}
+.band{background:var(--band)}
+h4{font-size:22px;font-weight:500;color:var(--n);line-height:1.15;letter-spacing:-.02em}
+.sb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:#fff;color:var(--n);font-size:13px;font-weight:500;margin-top:12px}
+/* producers */
+.big{height:84px;border-radius:10px;background:#fff;display:grid;place-items:center;margin-top:10px}
+.big.dk{background:var(--n)}
+.big img{max-height:38px;max-width:55%}
+.cap{font-size:12px;margin-top:6px;color:#2B2A3A}.cap span{display:block;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.three .lt{height:62px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.three .lt.dk{background:var(--n)}
+.three img{max-height:24px;max-width:72%}
+.three .cap{font-size:11px;text-align:center}
+.swipe{display:flex;gap:10px;margin:14px -16px 0;padding:0 16px;overflow:hidden}
+.swipe .c{flex:none;width:210px;border-radius:12px;background:#fff;padding:12px}
+.swipe .c .big{margin:0;height:70px;background:var(--band)}.swipe .c .big.dk{background:var(--n)}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:10px}.dots i{width:6px;height:6px;border-radius:50%;background:#C9CBD8}.dots i.on{background:var(--n)}
+/* products */
+.ptop{font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.fb{height:34px;padding:0 14px;border-radius:999px;background:var(--band);color:var(--n);font-weight:500;display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.srch{height:42px;border-radius:999px;background:var(--band);display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--soft);font-size:13px;flex:1}
+.srch svg{width:14px;height:14px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pc{background:var(--band);border-radius:10px;padding:8px}
+.pc span{display:block;height:84px;display:grid;place-items:center}
+.pc img{max-height:70px;max-width:90%;mix-blend-mode:multiply}
+.pc b{display:block;font-size:12px;font-weight:500;color:var(--n);margin-top:6px}
+.pc small{font-size:11px;color:var(--soft)}
+.hero2{padding:14px 16px 18px;background:var(--band)}
+.hero2 h4{font-size:28px}
+.sticky{position:absolute;left:0;right:0;top:46px;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:8px;z-index:2}
+.tag{position:absolute;right:10px;top:108px;z-index:3;background:var(--n);color:#fff;font-size:10px;border-radius:999px;padding:2px 8px}
+/* about */
+.bio{background:#252080;border-radius:12px;padding:16px;color:#D9D7EF;margin-top:12px}
+.bio .mono{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;font-size:14px;margin-bottom:10px}
+.bio b{display:block;color:#fff;font-size:16px;font-weight:500}
+.bio small{display:block;color:#A9A5D6;font-size:11.5px}
+.bio p{font-size:12px;margin-top:8px}
+.bio .more{display:inline-flex;margin-top:10px;font-size:12px;font-weight:500;color:#fff;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px}
+.navy{background:var(--n);color:#fff}
+.navy h4{color:#fff}
+.len{font-size:12px;color:var(--soft);margin:0;padding:8px 14px;background:#fff;border-top:1px solid var(--line)}
+.len b{color:var(--n)}
+.chap{border-radius:12px;overflow:hidden;background:#fff;flex:none;width:240px}
+.chap img{width:100%;height:120px;object-fit:cover;display:block}
+.chap div{padding:10px 12px;font-size:12px}
+.chap div b{display:block;font-size:14px;font-weight:500;color:var(--n);margin-bottom:4px}
+.storyimg{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;margin-top:12px}
+.st b{display:block;font-size:16px;font-weight:500;color:var(--n);margin-top:8px}
+.st p{font-size:12.5px}
+/* story C: photo strip with chapter count */
+.prog{display:flex;gap:4px;margin-top:12px}.prog i{flex:1;height:3px;border-radius:2px;background:#D5D7E0}.prog i.on{background:var(--n)}
+.strip{display:flex;gap:10px;margin:14px -16px 0;padding-left:16px;overflow:hidden}
+.sl{flex:none;width:272px}
+.sl img{width:100%;height:170px;object-fit:cover;border-radius:12px;display:block}
+.sl .num{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--soft);margin-top:12px}
+.sl b{display:block;font-size:18px;font-weight:500;color:var(--n);line-height:1.2;margin-top:4px}
+.sl p{font-size:13px;margin-top:6px;color:#3A3A48}
+/* story D: full photo, words on it */
+.full{position:relative;margin:14px -16px 0;height:360px;overflow:hidden}
+.full img{width:100%;height:100%;object-fit:cover;display:block}
+.full .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,10,50,.88) 0%,rgba(14,10,50,.35) 55%,rgba(14,10,50,0) 80%)}
+.full .prog{position:absolute;top:10px;left:16px;right:16px;margin:0}.full .prog i{background:rgba(255,255,255,.4)}.full .prog i.on{background:#fff}
+.full .txt{position:absolute;left:16px;right:16px;bottom:16px;color:#E4E2F5}
+.full .txt .num{font-size:12px;font-weight:600;letter-spacing:.06em;color:#C9C6EA}
+.full .txt b{display:block;font-size:20px;font-weight:500;color:#fff;margin-top:4px}
+.full .txt p{font-size:13px;margin-top:6px}
+.hint{font-size:11.5px;color:var(--soft);margin-top:8px;text-align:right}
+</style>
+</head>
+<body>
+<h1 class="t">Phone layout: 3 open items</h1>
+<p class="lede">Each item shows the phone screen now and 2 options, at real phone width. Red numbers mark the problem. Green numbers show the fix.</p>
+
+<section class="item"><h2>1 · Producer logos on Home</h2><div class="row" id="i1"></div></section>
+<section class="item"><h2>2 · Search on Products</h2><div class="row" id="i2"></div></section>
+<section class="item"><h2>3 · Length of the About page</h2><div class="row" id="i3"></div></section>
+<section class="item"><h2>3 · Story swipe, redrawn as a story (not cards)</h2><p class="lede" style="margin-top:4px">Your note: option B looked like cards to click. These two keep the swipe but read like chapters of one story. Bios get "Read more" in both.</p><div class="row" id="i3b"></div></section>
+
+<script>
+const BAR=`<div class="bar"><img src="assets/sealink-logo-trace.svg" alt=""><b>Request a quote</b></div>`;
+const L=[['ioec.png',1,'IOEC','South Africa','1998'],['sumich.png',0,'Sumich','Australia','2004'],['emborg.svg',0,'Emborg','Denmark','2006']];
+const S='<svg viewBox="0 0 24 24" fill="none" stroke="#1B1464" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const col=(h,look,screen)=>`<div class="col"><h3>${h}</h3><ul class="look">${look.map(([c,n,t])=>`<li><span class="${c}">${n}</span>${t}</li>`).join('')}</ul><div class="ph">${screen}</div></div>`;
+/* 1 producers */
+i1.innerHTML=[
+ col('Now',[['m','1','3 big cards, one per row. They take almost a full screen for 3 logos.']],
+  `<div class="scr">${BAR}<div class="pad band" style="height:514px"><h4>The producers behind our range.</h4><span class="sb">See our brands →</span>${L.map(([f,d,n,c,y])=>`<div class="big ${d?'dk':''}"><img src="assets/brands/${f}" alt=""></div><p class="cap">${n}, ${c}<span>Since ${y}</span></p>`).join('')}</div></div>`),
+ col('Option A · One row of 3 logos',[['m ok','1','All 3 logos fit in one row. The section is about a third of a screen.'],['m','2','Logos are small, and the year moves under each name.']],
+  `<div class="scr">${BAR}<div class="pad band" style="height:514px"><h4>The producers behind our range.</h4><div class="three">${L.map(([f,d,n,c,y])=>`<div><div class="lt ${d?'dk':''}"><img src="assets/brands/${f}" alt=""></div><p class="cap">${n}<span>Since ${y}</span></p></div>`).join('')}</div><span class="sb">See our brands →</span></div></div>`),
+ col('Option B · Swipe the cards',[['m ok','1','The cards keep their size and slide sideways. The next card peeks in, so people know to swipe.'],['m','2','People must swipe to see the third producer.']],
+  `<div class="scr">${BAR}<div class="pad band" style="height:514px"><h4>The producers behind our range.</h4><div class="swipe">${L.map(([f,d,n,c,y])=>`<div class="c"><div class="big ${d?'dk':''}"><img src="assets/brands/${f}" alt=""></div><p class="cap">${n}, ${c}<span>Since ${y}</span></p></div>`).join('')}</div><div class="dots"><i class="on"></i><i></i><i></i></div><span class="sb">See our brands →</span></div></div>`)
+].join('');
+/* 2 search */
+const P=['em-american-cheddar-slices','apples','em-blueberries','em-brie-cheese'];const N=['American Slices, Cheddar','Apples','Blueberries','Brie White Cheese'];
+const grid=`<div class="grid">${P.map((f,i)=>`<div class="pc"><span><img src="products/${f}.webp" alt=""></span><b>${N[i]}</b><small>${i===1?'South Africa':'Emborg'}</small></div>`).join('')}</div>`;
+i2.innerHTML=[
+ col('Now',[['m','1','No search box on the page. It is inside the Filters panel, so people must tap Filters first.']],
+  `<div class="scr">${BAR}<div class="hero2"><h4>Products</h4></div><div class="pad"><div class="ptop">78 products · page 1 of 4<span class="fb">Filters</span></div>${grid}</div></div>`),
+ col('Option A · Search box above the list',[['m ok','1','The search box is always visible above the products, with the Filters button next to it.'],['m','2','It scrolls away with the page.']],
+  `<div class="scr">${BAR}<div class="hero2"><h4>Products</h4></div><div class="pad"><div style="display:flex;gap:8px"><div class="srch">${S}Search products</div><span class="fb" style="height:42px">Filters</span></div><p class="ptop" style="margin-top:10px">78 products · page 1 of 4</p>${grid}</div></div>`),
+ col('Option B · Search bar stays at the top',[['m ok','1','Search and Filters stay at the top of the screen while you scroll the products.'],['m ok','2','People can search or filter from anywhere in the list.']],
+  `<div class="scr">${BAR}<div class="sticky"><div class="srch">${S}Search products</div><span class="fb" style="height:42px">Filters</span></div><span class="tag">stays while scrolling</span><div class="pad" style="padding-top:70px"><p class="ptop">78 products · page 1 of 4</p>${grid}${grid}</div></div>`)
+].join('');
+/* 3 about */
+const bioFull=`<p>Reena oversees the Finance and Accounts Department.</p><p>Before joining Sealink she worked in human resources at Malé Water and Sewerage Company (MWSC) for five years. She holds a Bachelor of Commerce (Small Business Management) from Curtin University of Technology, Australia.</p>`;
+const bio2Full=`<p>Dheena oversees the Operations, Sales and Marketing Department.</p><p>Before joining Sealink she worked in the government sector for over six years, on national planning and development and on social protection in the Maldives. She served three years on the board of the Maldives Pension Administration Office…</p>`;
+const ST=[['story-1994','A trading company in Malé'],['story-partners','Long partnerships abroad'],['story-family','Two directors from the family']];
+i3.innerHTML=[
+ col('Now · about 9 screens',[['m','1','Each story chapter is a full-width photo plus text, one after another.'],['m','2','The two leadership bios show in full, so the cards are very tall.']],
+  `<div class="scr">${BAR}<div class="pad band">${ST.slice(0,2).map(([f,t])=>`<div class="st"><img class="storyimg" src="assets/photos/${f}.webp" alt=""><b>${t}</b><p>Sealink started as a trading company in Malé…</p></div>`).join('')}</div><div class="pad navy"><h4>Leadership</h4><div class="bio"><div class="mono">RM</div><b>Reena Moosa</b><small>Managing Director · joined in 2006</small>${bioFull}</div></div></div><p class="len">Page length: <b>about 9 screens</b></p>`),
+ col('Option A · Short bios with "Read more"',[['m ok','2','Each bio shows its first line. "Read more" opens the full text in place.'],['m','1','The story chapters stay as they are now.']],
+  `<div class="scr">${BAR}<div class="pad navy"><h4>Leadership</h4>${[['RM','Reena Moosa','Managing Director · joined in 2006','Reena oversees the Finance and Accounts Department.'],['DM','Dheena Moosa','Director, Operations, Sales and Marketing · joined in 2009','Dheena oversees the Operations, Sales and Marketing Department.']].map(([i,n,r,t])=>`<div class="bio"><div class="mono">${i}</div><b>${n}</b><small>${r}</small><p>${t}</p><span class="more">Read more</span></div>`).join('')}</div><div class="pad band"><h4 style="font-size:18px">Who we supply</h4></div></div><p class="len">Page length: <b>about 7 screens</b></p>`),
+ col('Option B · Swipe the story, short bios',[['m ok','1','On phones, the 4 story chapters become cards you swipe sideways.'],['m ok','2','The bios also get "Read more".']],
+  `<div class="scr">${BAR}<div class="pad band"><h4>How Sealink grew.</h4><div class="swipe">${ST.map(([f,t])=>`<div class="chap"><img src="assets/photos/${f}.webp" alt=""><div><b>${t}</b>Sealink started as a trading company in Malé…</div></div>`).join('')}</div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div><div class="pad navy"><h4>Leadership</h4><div class="bio"><div class="mono">RM</div><b>Reena Moosa</b><small>Managing Director · joined in 2006</small><p>Reena oversees the Finance and Accounts Department.</p><span class="more">Read more</span></div></div></div><p class="len">Page length: <b>about 5 screens</b></p>`)
+].join('');
+
+const CHS=[['story-1994','A trading company in Malé','Sealink started as a trading company in Malé, importing and distributing food.'],['story-partners','Long partnerships abroad','IOEC since 1998, Sumich since 2004 and Emborg since 2006.'],['story-family','Two directors from the family','Reena Moosa joined in 2006 and Dheena Moosa in 2009.']];
+const shortBio=`<div class="pad navy"><h4>Leadership</h4><div class="bio"><div class="mono">RM</div><b>Reena Moosa</b><small>Managing Director · joined in 2006</small><p>Reena oversees the Finance and Accounts Department.</p><span class="more">Read more</span></div></div>`;
+i3b.innerHTML=[
+ col('Option C · Photo strip with chapter numbers',[['m ok','1','No card box: the photo sits on the page and the words sit under it, like a book page.'],['m ok','2','"01 / 04" and a 4-part line at the top show this is a story with 4 parts, read in order.'],['m ok','3','The next photo peeks in at the edge, so people know to swipe.']],
+  `<div class="scr">${BAR}<div class="pad band"><h4>How Sealink grew.</h4><div class="prog"><i class="on"></i><i></i><i></i><i></i></div><div class="strip">${CHS.map(([f,t,d],i)=>`<div class="sl"><img src="assets/photos/${f}.webp" alt=""><span class="num">0${i+1} / 04</span><b>${t}</b><p>${d}</p></div>`).join('')}</div><p class="hint">Swipe →</p></div>${shortBio}</div>`),
+ col('Option D · Full photo, words on the photo',[['m ok','1','One big photo fills the width, with the chapter words on a dark fade at the bottom.'],['m ok','2','A 4-part line at the top, like a phone story. Swipe for the next chapter.'],['m','3','White words on photos need dark enough photos. We cannot use the light Meatplus logo slide as it is.']],
+  `<div class="scr">${BAR}<div class="pad band"><h4>How Sealink grew.</h4><div class="full"><img src="assets/photos/story-1994.webp" alt=""><div class="shade"></div><div class="prog"><i class="on"></i><i></i><i></i><i></i></div><div class="txt"><span class="num">01 / 04 · 1994</span><b>A trading company in Malé</b><p>Sealink started as a trading company in Malé, importing and distributing food.</p></div></div></div>${shortBio}</div>`)
+].join('');
+</script>
+</body>
+</html>
