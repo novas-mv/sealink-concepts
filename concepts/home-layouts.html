@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealink · homepage layouts: 3 options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--n:#1B1464;--ink2:#2B2A3A;--soft:#5B5A6E;--line:#E3E4EA;--band:#F5F6F8;--tint:#E7EAF6;--g:#123F2C;--gl:#EEF4EF;--r:#F03010;--ok:#1E7343}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light}
+body{background:#fff;font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;color:var(--ink2)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.w{max-width:1180px;margin:0 auto;padding:0 32px}
+/* review strip */
+.rv{border-bottom:1px solid var(--line);padding:28px 0 22px;position:sticky;top:0;background:#fff;z-index:10}
+.rv h1{font-size:24px;font-weight:500;color:var(--n)}
+.rv .lede{color:var(--soft);font-size:15px;margin-top:2px;max-width:90ch}
+.opts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.opts button{height:40px;padding:0 16px;border-radius:999px;border:1px solid #C9CBD8;background:#fff;color:var(--n);font:500 15px 'Instrument Sans';cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--n);border-color:var(--n);color:#fff}
+.look{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;padding:0;margin-top:14px}
+.look li{list-style:none;display:flex;gap:8px;max-width:46ch}
+.m{flex:none;width:20px;height:20px;border-radius:50%;background:var(--r);color:#fff;font-size:11px;font-weight:600;display:inline-grid;place-items:center}
+.m.ok{background:var(--ok)}
+/* page parts */
+.hd{border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;gap:40px;height:72px}
+.hd img{width:124px}
+.hd nav{display:flex;gap:26px;font-weight:500;color:var(--n);font-size:15px}
+.hd .q{margin-left:auto;height:42px;padding:0 18px;border-radius:999px;background:var(--n);color:#fff;font-weight:500;display:inline-flex;align-items:center}
+section{position:relative}
+.tag{position:absolute;left:12px;top:12px;z-index:3;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:#fff;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;display:flex;gap:6px;align-items:center}
+.tag .m{width:16px;height:16px;font-size:10px}
+h2{font-size:clamp(28px,2.8vw,40px);font-weight:500;line-height:1.12;letter-spacing:-.025em;color:var(--n)}
+.hero h1{font-size:clamp(40px,4.4vw,62px);font-weight:500;line-height:1.04;letter-spacing:-.035em;color:var(--n)}
+p.big{font-size:19px;line-height:1.55;margin-top:20px;max-width:46ch}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;background:var(--n);color:#fff;font-weight:500}
+.btn.soft{background:var(--tint);color:var(--n)}
+.on-band .btn.soft,.band .btn.soft{background:#fff}
+.btn.g{background:var(--g)}
+.btn svg{width:16px;height:16px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.ph{border-radius:16px;overflow:hidden;background:var(--band)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pad{padding-block:96px}
+.band{background:var(--band)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split .ph{aspect-ratio:5/4}
+.mplogo{height:76px;width:auto;margin-bottom:26px}
+.gtxt h2{color:var(--g)}
+.open{font-size:15px;color:var(--soft);margin-top:12px}
+/* range */
+.rcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.rcol{background:var(--band);border-radius:16px;padding:24px}
+.band .rcol{background:#fff}
+.rcol h3{font-size:22px;font-weight:500;color:var(--n)}
+.rcol p{font-size:15px;color:var(--soft);margin-top:6px;min-height:3em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.tiles span{aspect-ratio:1;border-radius:10px;background:#fff;display:grid;place-items:center;padding:8px}
+.band .tiles span{background:var(--band)}
+.tiles img{max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+/* producers */
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.logos span{height:96px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.logos img{max-height:46px;max-width:60%}
+.logos .dk{background:var(--n)}
+.lrow{display:flex;align-items:center;gap:40px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:48px;padding-top:28px}
+.lrow b{font-weight:500;color:var(--soft);font-size:15px}
+.lrow img{height:34px;width:auto}
+.lrow .dk{background:var(--n);padding:8px 14px;border-radius:8px}
+.lrow .btn{margin-left:auto}
+.ft{background:var(--n);color:#C9C6EA;padding:48px 0;font-size:14px}
+/* A specials */
+.cust-full{position:relative;height:620px;overflow:hidden}
+.cust-full>img{width:100%;height:100%;object-fit:cover}
+.cust-full .panel{position:absolute;left:max(32px,calc((100% - 1180px)/2 + 32px));bottom:48px;background:#fff;border-radius:16px;padding:36px 40px;max-width:520px}
+.cust-full .panel p{font-size:18px;margin-top:12px}
+/* B specials */
+.hero-full{position:relative;height:640px;overflow:hidden}
+.hero-full>img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero-full .inner{position:absolute;inset:0;display:flex;align-items:flex-end;padding-bottom:64px;background:linear-gradient(90deg,rgba(10,8,40,.88) 0%,rgba(10,8,40,.6) 45%,rgba(10,8,40,.1) 80%)}.hero-full .inner .w{width:100%}
+.hero-full h1{color:#fff;max-width:16ch}
+.hero-full p.big{color:#E4E2F5}
+.hero-full .btn.soft{background:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duo>article{border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.duo .mpc{background:var(--gl);padding:40px}
+.duo .mpc .ph{aspect-ratio:16/9;margin-top:28px}
+.duo .cuc{background:var(--band)}
+.duo .cuc .ph{border-radius:0;aspect-ratio:16/10}
+.duo .cuc .in{padding:36px 40px 40px}
+/* C specials */
+.hero-c{text-align:center;padding:96px 0 0}
+.hero-c h1{max-width:18ch;margin:0 auto}
+.hero-c p.big{margin:20px auto 0}
+.hero-c .acts{justify-content:center}
+.strip{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px;margin-top:56px}
+.strip .ph{aspect-ratio:4/5}
+.strip .ph:nth-child(2){aspect-ratio:auto}
+.mpbar{background:var(--gl)}
+.mpbar .w{display:flex;align-items:center;gap:32px;padding-block:36px;flex-wrap:wrap}
+.mpbar img.l{height:60px}
+.mpbar .t{flex:1;min-width:280px}
+.mpbar .t b{display:block;font-size:22px;font-weight:500;color:var(--g)}
+.mpbar .t span{color:var(--soft);font-size:15px}
+.statement{text-align:center}
+.statement .k{font-size:15px;font-weight:600;color:var(--soft)}
+.statement p.huge{font-size:clamp(26px,2.6vw,36px);line-height:1.3;color:var(--n);letter-spacing:-.02em;max-width:30ch;margin:14px auto 0}
+.wide{aspect-ratio:21/8;margin-top:48px}
+.chip3{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:24px}
+.chip3 span{height:36px;padding:0 14px;border-radius:999px;background:var(--band);display:inline-flex;align-items:center;font-size:14px;color:var(--ink2)}
+@media (max-width:860px){.split,.duo,.rcols,.logos,.strip{grid-template-columns:minmax(0,1fr)}.cust-full .panel{left:16px;right:16px}}
+</style>
+</head>
+<body>
+<div class="rv"><div class="w">
+  <h1>Homepage layout: 3 options</h1>
+  <p class="lede">"Who we supply" is now "Our customers": a 2-line paragraph with one photo. All options use real copy and photos. The small labels on each section name its layout.</p>
+  <div class="opts" role="group" aria-label="Option">
+    <button type="button" data-o="now" aria-pressed="false">Now, with the new customers section</button>
+    <button type="button" data-o="A" aria-pressed="true">A · Alternate and break out</button>
+    <button type="button" data-o="B" aria-pressed="false">B · Photo hero and two cards</button>
+    <button type="button" data-o="C" aria-pressed="false">C · Centred and stacked</button>
+  </div>
+  <ul class="look" id="look"></ul>
+</div></div>
+<header class="hd"><div class="w"><img src="assets/sealink-logo-trace.svg" alt="Sealink"><nav><a>Brands</a><a>Products</a><a>About</a><a>Contact</a></nav><span class="q">Request a quote</span></div></header>
+<main id="app"></main>
+<footer class="ft"><div class="w">Footer</div></footer>
+<script>
+const AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const P=f=>`assets/photos/${f}.webp`, PR=f=>`products/${f}.webp`;
+const tag=(t,n,ok)=>`<span class="tag">${n?`<span class="m${ok?' ok':''}">${n}</span>`:''}${t}</span>`;
+const HERO_T='A family business bringing food to the Maldives since 1994.';
+const HERO_P='Sealink began as a small family business in Malé, and it is still family owned. We import fresh, chilled and frozen food for resorts, hotels and restaurants, and for home shoppers at Meatplus in Malé.';
+const MP_T='Most people in the Maldives know us as Meatplus.';
+const MP_P='Meatplus is Sealink’s trading brand, with an outlet in Malé. Anyone can walk in and shop: fruit and vegetables, cheese, butter, cream and milk.';
+const CU_P='We supply resort and hotel kitchens, restaurants, cafés and caterers across the Maldives, and people who shop at Meatplus.';
+const RANGE=[['Frozen','Fries, vegetables and fruit from Emborg of Denmark.',['em-straight-cut-french-fries','em-mixed-vegetables','em-strawberries']],['Chilled','Butter, cheese, cooking and whipping cream, UHT milk and yogurt from Emborg.',['em-unsalted-butter','em-mozzarella-cheese-block','em-whipping-cream']],['Fresh','Carrots from Sumich in Australia. Apples and oranges from South Africa.',['carrots','apples','oranges']]];
+const range=(cls='')=>`<div class="rcols">${RANGE.map(([k,t,ps])=>`<article class="rcol"><h3>${k}</h3><p>${t}</p><div class="tiles">${ps.map(p=>`<span><img src="${PR(p)}" alt=""></span>`).join('')}</div></article>`).join('')}</div>`;
+const LOGOS=[['ioec.png',1],['sumich.png'],['emborg.svg']];
+const logosGrid=()=>`<div class="logos">${LOGOS.map(([f,d])=>`<span class="${d?'dk':''}"><img src="assets/brands/${f}" alt=""></span>`).join('')}</div>`;
+const logoRow=()=>`<div class="lrow"><b>The producers behind our range</b>${LOGOS.map(([f,d])=>`<img class="${d?'dk':''}" src="assets/brands/${f}" alt="">`).join('')}<a class="btn soft">See our brands${AR}</a></div>`;
+const mpLogo=`<img class="mplogo" src="meatplus/svg/lead-amber-light.svg" alt="Meatplus Foods">`;
+const V={
+ now:{look:[['m','1','Four sections in a row use the same split: text on one side, a photo on the other.'],['m','2','Hero, Meatplus and Our customers all put the text on the left.'],['m','3','The producers sit alone in a second grey band at the end.']],
+  html:()=>`
+  <section class="pad">${tag('Split · text left',1)}<div class="w split"><div class="hero"><h1>${HERO_T}</h1><p class="big">${HERO_P}</p><div class="acts"><a class="btn soft">About Sealink${AR}</a></div></div><div class="ph"><img src="${P('chefs')}" alt=""></div></div></section>
+  <section class="pad" style="background:var(--gl)">${tag('Split · text left',2)}<div class="w split"><div class="gtxt">${mpLogo}<h2>${MP_T}</h2><p class="big">${MP_P}</p><p class="open">Open today 8:30 am to 5 pm</p><div class="acts"><a class="btn g">Find the outlet</a></div></div><div class="ph"><img src="${P('apples-oranges')}" alt=""></div></div></section>
+  <section class="pad band">${tag('Three cards')}<div class="w"><h2 style="max-width:22ch">Frozen, chilled and fresh food from our own cold store.</h2>${range()}<div class="acts"><a class="btn soft">See all products${AR}</a></div></div></section>
+  <section class="pad">${tag('Split · text left',2)}<div class="w split"><div><h2>Our customers</h2><p class="big">${CU_P}</p></div><div class="ph"><img src="${P('warehouse-team')}" alt=""></div></div></section>
+  <section class="pad band">${tag('Logo cards',3)}<div class="w"><h2>The producers behind our range.</h2><div style="margin-top:36px">${logosGrid()}</div></div></section>`},
+ A:{look:[['m ok','1','Each section has its own layout: split, mirrored split, cards, full-width photo.'],['m ok','2','Meatplus flips: photo left, text right. Our customers is one big photo with a white text panel on it.'],['m ok','3','The producers become a logo row at the end of the range section. Only one grey band is left.']],
+  html:()=>`
+  <section class="pad">${tag('Split · text left',1,1)}<div class="w split"><div class="hero"><h1>${HERO_T}</h1><p class="big">${HERO_P}</p><div class="acts"><a class="btn soft">About Sealink${AR}</a></div></div><div class="ph"><img src="${P('chefs')}" alt=""></div></div></section>
+  <section class="pad" style="background:var(--gl)">${tag('Split · photo left',2,1)}<div class="w split"><div class="ph"><img src="${P('meatplus-outlet')}" alt="" style="object-position:28% 50%"></div><div class="gtxt">${mpLogo}<h2>${MP_T}</h2><p class="big">${MP_P}</p><p class="open">Open today 8:30 am to 5 pm</p><div class="acts"><a class="btn g">Find the outlet</a></div></div></div></section>
+  <section class="pad band">${tag('Cards + logo row',3,1)}<div class="w"><div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 style="max-width:22ch">Frozen, chilled and fresh food from our own cold store.</h2><a class="btn soft">See all products${AR}</a></div>${range()}${logoRow()}</div></section>
+  <section class="cust-full">${tag('Full-width photo',2,1)}<img src="${P('warehouse-team')}" alt=""><div class="panel"><h2>Our customers</h2><p>${CU_P}</p></div></section>`},
+ B:{look:[['m ok','1','The hero is one big photo with the headline on it, so the page opens differently.'],['m ok','2','Meatplus and Our customers sit side by side as two cards. No section repeats the split.'],['m ok','3','The range and the producers share one grey band.']],
+  html:()=>`
+  <section class="hero-full hero">${tag('Full photo hero',1,1)}<img src="${P('chefs')}" alt=""><div class="inner"><div class="w"><h1>${HERO_T}</h1><p class="big">${HERO_P}</p><div class="acts"><a class="btn soft" style="color:var(--n)">About Sealink${AR}</a></div></div></div></section>
+  <section class="pad">${tag('Two cards',2,1)}<div class="w duo">
+    <article class="mpc gtxt">${mpLogo}<h2>${MP_T}</h2><p class="big" style="font-size:17px">${MP_P}</p><p class="open">Open today 8:30 am to 5 pm</p><div class="acts"><a class="btn g">Find the outlet</a></div><div class="ph"><img src="${P('meatplus-outlet')}" alt="" style="object-position:28% 50%"></div></article>
+    <article class="cuc"><div class="ph"><img src="${P('warehouse-team')}" alt=""></div><div class="in"><h2>Our customers</h2><p class="big" style="font-size:17px">${CU_P}</p></div></article>
+  </div></section>
+  <section class="pad band">${tag('Cards + logo row',3,1)}<div class="w"><div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 style="max-width:22ch">Frozen, chilled and fresh food from our own cold store.</h2><a class="btn soft">See all products${AR}</a></div>${range()}${logoRow()}</div></section>`},
+ C:{look:[['m ok','1','Centred hero with three photos under it. Meatplus is a slim green bar, not a full section.'],['m ok','2','Our customers is a large centred statement with one wide photo. Every section is shaped differently.'],['m ok','3','No grey bands. The producers are a logo row under the range.']],
+  html:()=>`
+  <section class="hero hero-c">${tag('Centred + photo strip',1,1)}<div class="w"><h1>${HERO_T}</h1><p class="big">${HERO_P}</p><div class="acts"><a class="btn soft">About Sealink${AR}</a></div>
+    <div class="strip"><div class="ph"><img src="${P('chefs')}" alt=""></div><div class="ph"><img src="${P('warehouse-racks')}" alt=""></div><div class="ph"><img src="${P('apples-oranges')}" alt=""></div></div></div></section>
+  <section class="mpbar" style="margin-top:96px">${tag('Slim banner',1,1)}<div class="w"><img class="l" src="meatplus/svg/lead-amber-light.svg" alt="Meatplus Foods"><div class="t"><b>${MP_T}</b><span>Our outlet in Malé is open to everyone. Open today 8:30 am to 5 pm.</span></div><a class="btn g">Find the outlet</a></div></section>
+  <section class="pad">${tag('Cards + logo row',3,1)}<div class="w"><div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 style="max-width:22ch">Frozen, chilled and fresh food from our own cold store.</h2><a class="btn soft">See all products${AR}</a></div>${range()}${logoRow()}</div></section>
+  <section class="pad statement" style="padding-top:0">${tag('Statement + wide photo',2,1)}<div class="w"><p class="k">Our customers</p><p class="huge">${CU_P}</p><div class="ph wide"><img src="${P('truck')}" alt=""></div></div></section>`}
+};
+let O='A';
+function render(){app.innerHTML=V[O].html();look.innerHTML=V[O].look.map(([k,n,t])=>`<li><span class="${k}">${n}</span>${t}</li>`).join('');document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===O))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){O=b.dataset.o;render();scrollTo(0,0)}});
+render();
+</script>
+</body>
+</html>

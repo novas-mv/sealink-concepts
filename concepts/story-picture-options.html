@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealink · About story pictures: options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--n:#1B1464;--soft:#5B5A6E;--line:#E3E4EA;--r:#F03010;--ok:#1E7343;--tint:#E7EAF6;--band:#F5F6F8}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;color:#2B2A3A;padding:36px clamp(16px,3vw,48px) 80px}
+h1{font-size:26px;font-weight:500;color:var(--n)}
+.lede{color:var(--soft);margin-top:6px;max-width:90ch}
+.opt{margin-top:44px}
+.opt>h2{font-size:19px;font-weight:500;color:var(--n)}
+.opt>h2 small{font-size:14px;color:var(--soft);font-weight:400;margin-left:8px}
+.look{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;padding:0;margin:8px 0 14px}
+.look li{list-style:none;display:flex;gap:8px;max-width:46ch}
+.m{flex:none;width:20px;height:20px;border-radius:50%;background:var(--r);color:#fff;font-size:11px;font-weight:600;display:inline-grid;place-items:center}
+.m.ok{background:var(--ok)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile figcaption{font-size:14px;color:var(--n);font-weight:500;margin-top:8px}
+.tile figcaption span{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.ph{position:relative;aspect-ratio:600/560;border-radius:8px;overflow:hidden;background:var(--band)}
+.ph svg{display:block;width:100%;height:100%}
+.ph>img.ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;right:10px;top:10px;z-index:3}
+.ill-mp{display:grid;place-items:center;background:#EEF4EF}
+.ill-mp img{width:62%;max-width:360px}
+/* A: photo + fact label */
+.lab{position:absolute;left:14px;bottom:14px;right:14px;background:#fff;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.35;color:var(--soft);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lab b{color:var(--n);font-weight:600;font-size:15px}
+.lab .lg{display:flex;gap:10px;align-items:center;flex:1;justify-content:space-between}
+.lab .lg span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px}
+.lab .lg img{height:26px;width:auto}
+.lab .lg .dk{background:var(--n);padding:4px 6px;border-radius:4px}
+.need{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,#E7EAF6 0 14px,#EEF0F8 14px 28px);color:var(--n);font-size:14px;padding:20px}
+.need b{display:block;font-size:16px;font-weight:600;margin-bottom:6px}
+.mpl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#EEF4EF;border-radius:8px;padding:18px 22px;width:62%}
+.mpl img{width:100%;display:block}
+.notes{margin-top:44px;font-size:14px;color:var(--soft);max-width:90ch}
+.notes h2{font-size:17px;color:var(--n);font-weight:500;margin-bottom:6px}
+.notes li{margin:4px 0 0 18px}
+</style>
+</head>
+<body>
+<h1>“How Sealink grew.”: new pictures for the 4 chapters</h1>
+<p class="lede">The current pictures are simple flat shapes. They do not show Malé, food, partners or people. Below: the current set, then 2 new directions. Chapter 4 keeps the Meatplus logo in both.</p>
+<div id="app"></div>
+<div class="notes"><h2>Photo licence</h2><ul>
+<li>Option A uses only photos that are already in the prototype (Unsplash License, listed on the credits page). Nothing new was downloaded.</li>
+<li>For the live site, A works best with Sealink’s own photos: an early photo of the company, and a photo of the two directors.</li>
+<li>Option B needs no photos. It is drawn in code, in the brand colours plus sea, sand and leaf tones.</li></ul></div>
+<script>
+/* ---------- Current set (copied from index.html ILL) ---------- */
+const ILL={
+ start:`<div class="ph ill" role="img" aria-label="A cargo boat with crates arriving at Malé"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><rect width="600" height="560" fill="#E7EAF6"/>
+   <circle cx="455" cy="130" r="54" fill="#fff"/>
+   <g fill="#C9CEEA"><rect x="70" y="200" width="46" height="130"/><rect x="122" y="168" width="40" height="162"/><rect x="168" y="222" width="54" height="108"/><rect x="228" y="186" width="36" height="144"/><rect x="270" y="236" width="60" height="94"/><rect x="336" y="206" width="44" height="124"/></g>
+   <rect y="330" width="600" height="230" fill="#1B1464"/>
+   <g stroke="#3A33A0" stroke-width="4" stroke-linecap="round" fill="none"><path d="M40 400h90M200 430h120M420 395h110M80 480h140M330 500h160"/></g>
+   <g transform="translate(150 262)"><path d="M0 70h300l-36 52H34z" fill="#fff"/><path d="M34 122h230l-6 8H40z" fill="#C9CEEA"/>
+     <rect x="40" y="26" width="52" height="44" fill="#F03010"/><rect x="98" y="26" width="52" height="44" fill="#fff" stroke="#1B1464" stroke-width="3"/><rect x="69" y="-18" width="52" height="44" fill="#fff" stroke="#1B1464" stroke-width="3"/><rect x="156" y="26" width="52" height="44" fill="#E7EAF6" stroke="#1B1464" stroke-width="3"/>
+     <rect x="230" y="-8" width="40" height="78" fill="#1B1464"/><rect x="238" y="4" width="24" height="16" fill="#E7EAF6"/></g>
+   <text x="40" y="96" font-family="Instrument Sans,system-ui" font-size="64" font-weight="500" fill="#1B1464" letter-spacing="-2">1994</text><text x="42" y="128" font-family="Instrument Sans,system-ui" font-size="20" fill="#5B5A6E">Malé, Maldives</text></svg></div>`,
+ partners:`<div class="ph ill"><svg viewBox="0 0 600 560"><rect width="600" height="560" fill="#E7EAF6"/>
+   <g fill="none" stroke="#1B1464" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"><path d="M150 120Q300 170 318 300"/><path d="M130 440Q230 330 318 300"/><path d="M478 432Q430 320 318 300"/></g>
+   <circle cx="318" cy="300" r="34" fill="#1B1464"/><circle cx="318" cy="300" r="12" fill="#F03010"/>
+   <text x="318" y="362" text-anchor="middle" font-family="Instrument Sans,system-ui" font-size="20" font-weight="600" fill="#1B1464">Maldives</text>
+   <g font-family="Instrument Sans,system-ui">${[[150,120,'Emborg','Denmark · 2006'],[130,440,'IOEC','South Africa · 1998'],[478,432,'Sumich','Australia · 2004']].map(([x,y,a,b])=>`<g transform="translate(${x} ${y})"><rect x="-86" y="-46" width="172" height="74" rx="12" fill="#fff"/><text x="0" y="-14" text-anchor="middle" font-size="19" font-weight="600" fill="#1B1464">${a}</text><text x="0" y="12" text-anchor="middle" font-size="15" fill="#5B5A6E">${b}</text></g>`).join('')}</g></svg></div>`,
+ family:`<div class="ph ill"><svg viewBox="0 0 600 560"><rect width="600" height="560" fill="#E7EAF6"/>
+   <g font-family="Instrument Sans,system-ui" text-anchor="middle">
+   ${[[150,190],[300,190],[450,190],[150,380],[300,380],[450,380]].map(([x,y],i)=>i<2
+     ?`<g transform="translate(${x} ${y})"><circle r="62" fill="#1B1464"/><circle cy="-14" r="20" fill="#fff"/><path d="M-34 34a34 30 0 0 1 68 0z" fill="#fff"/><text y="100" font-size="20" font-weight="600" fill="#1B1464">${i?'Dheena':'Reena'}</text><text y="124" font-size="15" fill="#5B5A6E">Director</text></g>`
+     :`<g transform="translate(${x} ${y})"><circle r="62" fill="#fff"/><circle cy="-14" r="20" fill="#C9CEEA"/><path d="M-34 34a34 30 0 0 1 68 0z" fill="#C9CEEA"/><text y="100" font-size="15" fill="#5B5A6E">Shareholder</text></g>`).join('')}
+   </g><text x="300" y="64" text-anchor="middle" font-family="Instrument Sans,system-ui" font-size="20" font-weight="500" fill="#1B1464">6 family shareholders · 2 run the company</text></svg></div>`,
+ meatplus:`<div class="ph ill ill-mp"><img src="meatplus/svg/lead-amber-light.svg" alt=""></div>`
+};
+
+/* ---------- Option A: photos + a fact label ---------- */
+const PA={
+ start:`<div class="ph"><img class="ph-img" src="assets/photos/truck.webp" alt="" style="object-position:50% 60%"><div class="lab"><b>1994</b>Sealink starts trading in Malé</div></div>`,
+ partners:`<div class="ph"><img class="ph-img" src="assets/photos/dairy-butter-cream.webp" alt=""><div class="lab"><div class="lg">
+   <span><img src="assets/brands/ioec.png" class="dk" alt="IOEC">1998</span><span><img src="assets/brands/sumich.png" alt="Sumich">2004</span><span><img src="assets/brands/emborg.svg" alt="Emborg">2006</span></div></div></div>`,
+ family:`<div class="ph"><div class="need"><div><b>Photo needed</b>Reena and Dheena Moosa, together<br>(ask Sealink for one)</div></div><div class="lab"><b>Reena Moosa</b>since 2006 &nbsp;·&nbsp; <b>Dheena Moosa</b>since 2009</div></div>`,
+ meatplus:`<div class="ph"><img class="ph-img" src="assets/photos/meatplus-outlet.webp" alt=""><div class="mpl"><img src="meatplus/svg/lead-amber-light.svg" alt="Meatplus Foods"></div></div>`
+};
+
+/* ---------- Option B: detailed drawn scenes ---------- */
+const F='font-family="Instrument Sans,system-ui"';
+const B={
+ /* Malé harbour: dense colourful skyline, gold dome, a dhoni unloading crates at the quay */
+ start:`<div class="ph ill" role="img" aria-label="Drawing: a dhoni boat unloading food crates at the harbour in Malé"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="560" fill="#E7EAF6"/>
+  <circle cx="488" cy="96" r="40" fill="#fff"/>
+  <g fill="#fff" opacity=".9"><rect x="60" y="70" width="120" height="18" rx="9"/><rect x="92" y="56" width="58" height="22" rx="11"/><rect x="330" y="120" width="96" height="14" rx="7"/></g>
+  <g>
+   <rect x="0" y="196" width="34" height="112" fill="#C9CEEA"/><rect x="34" y="168" width="42" height="140" fill="#fff"/><rect x="76" y="210" width="30" height="98" fill="#F3D9C8"/>
+   <rect x="106" y="236" width="104" height="72" fill="#fff"/><path d="M118 236a40 40 0 0 1 80 0z" fill="#E0A33A"/><rect x="155" y="186" width="6" height="12" fill="#E0A33A"/>
+   <rect x="214" y="150" width="10" height="158" fill="#fff"/><path d="M211 150h16l-8-22z" fill="#E0A33A"/>
+   <rect x="232" y="182" width="48" height="126" fill="#D7E6DC"/><rect x="280" y="140" width="40" height="168" fill="#C9CEEA"/><rect x="320" y="200" width="56" height="108" fill="#F2E5B9"/>
+   <rect x="376" y="160" width="44" height="148" fill="#fff"/><rect x="420" y="214" width="36" height="94" fill="#F3D9C8"/><rect x="456" y="176" width="58" height="132" fill="#D7E6DC"/><rect x="514" y="206" width="40" height="102" fill="#fff"/><rect x="554" y="186" width="46" height="122" fill="#C9CEEA"/>
+   <g fill="#1B1464" opacity=".28">${[[40,180,3,6],[238,196,3,5],[286,154,2,7],[326,214,4,4],[382,174,3,6],[462,190,4,5],[560,200,3,5],[6,210,2,4]].map(([x,y,c,r])=>Array.from({length:c*r},(_,k)=>`<rect x="${x+(k%c)*12}" y="${y+Math.floor(k/c)*18}" width="6" height="9"/>`).join('')).join('')}</g>
+  </g>
+  <rect y="308" width="600" height="14" fill="#9EA3BE"/><rect y="322" width="600" height="6" fill="#7E83A3"/>
+  <g fill="#5B5A6E"><rect x="420" y="300" width="8" height="10" rx="2"/><rect x="520" y="300" width="8" height="10" rx="2"/></g>
+  <g transform="translate(470 252)"><rect x="0" y="16" width="34" height="34" fill="#F03010"/><rect x="38" y="24" width="28" height="26" fill="#D9B98A" stroke="#1B1464" stroke-width="2"/><rect x="10" y="-14" width="30" height="28" fill="#fff" stroke="#1B1464" stroke-width="2"/></g>
+  <rect y="328" width="600" height="232" fill="#4E9DB3"/><rect y="400" width="600" height="160" fill="#2D7A96"/>
+  <g stroke="#A9DDE4" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M30 352h70M430 346h80M500 380h60M40 470h90M460 500h110M230 525h120"/></g>
+  <g transform="translate(70 0)">
+   <path d="M10 300C20 336 40 372 92 386L392 388C420 384 444 370 456 344L120 350C92 346 60 330 36 296Z" fill="#fff"/>
+   <path d="M60 352C80 366 100 374 122 376L430 374" stroke="#1B1464" stroke-width="6" fill="none"/><path d="M84 368L420 368" stroke="#F03010" stroke-width="4"/>
+   <path d="M10 300l-6-14 12 6z" fill="#1B1464"/>
+   <rect x="300" y="292" width="110" height="54" fill="#F2E5B9"/><rect x="294" y="284" width="122" height="10" fill="#1B1464"/>
+   <g fill="#4E9DB3"><rect x="312" y="304" width="20" height="16"/><rect x="340" y="304" width="20" height="16"/><rect x="368" y="304" width="20" height="16"/></g>
+   <rect x="196" y="190" width="5" height="160" fill="#5B5A6E"/>
+   <g stroke="#1B1464" stroke-width="2"><rect x="110" y="304" width="44" height="42" fill="#F03010" stroke="none"/><rect x="158" y="304" width="40" height="42" fill="#D9B98A"/><rect x="206" y="310" width="40" height="36" fill="#fff"/><rect x="250" y="310" width="40" height="36" fill="#D9B98A"/><rect x="132" y="266" width="40" height="38" fill="#fff"/><rect x="226" y="276" width="36" height="34" fill="#F03010" stroke="none"/></g>
+   <path d="M40 410C140 420 300 420 440 410" stroke="#1F6680" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+  </g>
+  <g transform="translate(560 308)"><path d="M0 0C-4-40 6-80 18-110" stroke="#8B6B4A" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <g fill="#2E6B4F"><path d="M18-110c-30-8-52 4-62 20 22-10 40-12 62-20z"/><path d="M18-110c24-14 50-10 60 6-22-6-38-4-60-6z"/><path d="M18-110c-10-24-2-44 14-52-4 22 0 34-14 52z"/><path d="M18-110c-22 4-36 22-36 40 10-18 22-28 36-40z"/></g></g>
+  <g ${F}><rect x="24" y="24" width="150" height="40" rx="20" fill="#1B1464"/><text x="99" y="50" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">Malé · 1994</text></g>
+ </svg></div>`,
+
+ /* Real map of the Indian Ocean, with the 3 sea routes and the real partner logos */
+ partners:`<div class="ph ill" role="img" aria-label="Map: sea routes to the Maldives from Denmark (Emborg, since 2006), South Africa (IOEC, since 1998) and Australia (Sumich, since 2004)"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="560" fill="#BFDDE8"/>
+  <g fill="#F7F1E3" stroke="#9FC3D1" stroke-width="1.5">
+   <path d="M-40 128L-11 122 30 118 52 115 94 145 136 145 144 150 174 225 191 240 224 245 212 275 199 290 178 315 174 335 178 350 178 375 157 400 149 430 140 450 119 470 86 470 73 435 60 385 65 345 48 305 48 280 10 275-40 280Z"/>
+   <path d="M216 360L220 380 207 425 195 420 195 385 207 370Z"/>
+   <path d="M-40 -10H102L94 25 69 30 60 20 52 10 44 20 31 35-11 60 6 70-32 85-32 120-11 120 10 110 27 85 60 80 86 100 94 90 102 115 119 95 136 120 161 120 157 135 153 145 157 155 174 190 191 235 199 240 228 220 249 205 258 190 245 170 224 175 212 155 220 150 249 165 270 175 291 180 300 190 317 210 321 225 329 250 333 260 346 235 346 220 367 200 380 190 396 190 405 215 422 220 422 250 430 270 447 295 443 275 434 235 451 255 468 240 455 200 472 195 501 180 518 150 522 115 610 100 610-10Z"/>
+   <ellipse cx="347" cy="266" rx="7" ry="11"/>
+   <path d="M409 275L422 280 455 330 438 325 413 290Z"/><path d="M455 331L489 336 489 343 455 340Z"/>
+   <path d="M468 295L497 265 510 275 497 320 472 315Z"/><path d="M560 310L640 300 640 350 590 345Z"/>
+   <path d="M489 410L489 470 506 475 531 465 560 455 590 475 640 495 640 350 606 355 581 360 560 360 539 370 522 390Z"/>
+  </g>
+  <g fill="none" stroke="#1B1464" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round">
+   <path d="M44 32C10 60-20 100-14 122S80 128 130 140 166 190 196 236 280 268 312 280"/>
+   <path d="M92 478C150 500 210 430 250 370S300 300 312 286"/>
+   <path d="M490 462C440 440 380 380 340 320S322 292 320 288"/>
+  </g>
+  <g fill="#1B1464">${[[64,128,0],[226,370,-55],[400,384,-130]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-12-4h24l-5 8h-14z"/><rect x="-4" y="-10" width="8" height="6"/></g>`).join('')}</g>
+  <g transform="translate(317 282)"><circle r="20" fill="#F03010" opacity=".18"/><g fill="#F03010"><circle cy="-12" r="3"/><circle cx="-2" cy="-4" r="3.5"/><circle cy="4" r="3"/><circle cx="2" cy="12" r="3"/></g></g>
+  <g ${F}><rect x="335" y="292" width="96" height="30" rx="15" fill="#1B1464"/><text x="383" y="312" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Maldives</text></g>
+  <g ${F} font-size="12.5" fill="#5B5A6E">
+   <circle cx="48" cy="22" r="6" fill="#1B1464"/><circle cx="88" cy="472" r="6" fill="#1B1464"/><circle cx="496" cy="462" r="6" fill="#1B1464"/>
+   <g transform="translate(116 22)"><rect width="150" height="58" rx="8" fill="#fff" stroke="#C9CEEA"/><image href="assets/brands/emborg.svg" x="10" y="10" width="56" height="30"/><text x="74" y="25" font-weight="600" fill="#1B1464">Denmark</text><text x="74" y="42">since 2006</text></g>
+   <g transform="translate(24 486)"><rect width="168" height="58" rx="8" fill="#fff" stroke="#C9CEEA"/><rect x="8" y="10" width="72" height="38" rx="4" fill="#1B1464"/><image href="assets/brands/ioec.png" x="12" y="14" width="64" height="30"/><text x="88" y="25" font-weight="600" fill="#1B1464">South Africa</text><text x="88" y="42">since 1998</text></g>
+   <g transform="translate(400 486)"><rect width="168" height="58" rx="8" fill="#fff" stroke="#C9CEEA"/><image href="assets/brands/sumich.png" x="10" y="10" width="64" height="38"/><text x="82" y="25" font-weight="600" fill="#1B1464">Australia</text><text x="82" y="42">since 2004</text></g>
+  </g>
+ </svg></div>`,
+
+ /* The directors' office: two chairs, two nameplates, the family photo on the wall, Malé through the window */
+ family:`<div class="ph ill" role="img" aria-label="Drawing: an office with two desks, nameplates for Reena Moosa and Dheena Moosa, and a family photo on the wall"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="560" fill="#E7EAF6"/><rect y="420" width="600" height="140" fill="#C9CEEA"/>
+  <g transform="translate(360 54)"><rect width="200" height="190" fill="#fff"/><rect x="10" y="10" width="180" height="170" fill="#BFE0E7"/><rect x="10" y="120" width="180" height="60" fill="#4E9DB3"/>
+   <g fill="#fff"><rect x="20" y="78" width="26" height="42"/><rect x="50" y="64" width="22" height="56"/><rect x="76" y="90" width="30" height="30"/><rect x="138" y="70" width="24" height="50"/></g><path d="M110 120a18 18 0 0 1 36 0z" fill="#E0A33A"/>
+   <rect x="96" y="10" width="8" height="170" fill="#fff"/><rect x="10" y="94" width="180" height="6" fill="#fff"/></g>
+  <g transform="translate(60 70)"><rect width="230" height="150" fill="#1B1464"/><rect x="10" y="10" width="210" height="130" fill="#F2E5B9"/>
+   ${[[44,1],[78,1],[112,0],[146,0],[180,0],[61,0]].map(([x,d],i)=>`<g transform="translate(${i===5?127:x} ${i===5?62:86})"><circle cy="-22" r="12" fill="${i<2?'#1B1464':'#9EA3BE'}"/><path d="M-18 14a18 22 0 0 1 36 0z" fill="${i<2?'#1B1464':'#9EA3BE'}"/></g>`).join('')}</g>
+  <g ${F}><text x="60" y="244" font-size="13" fill="#5B5A6E">Family photo · six shareholders</text></g>
+  <g fill="#1B1464"><rect x="110" y="270" width="120" height="110" rx="18"/><rect x="370" y="270" width="120" height="110" rx="18"/></g>
+  <g fill="#3A33A0"><rect x="126" y="286" width="88" height="70" rx="10"/><rect x="386" y="286" width="88" height="70" rx="10"/></g>
+  <rect x="30" y="372" width="540" height="22" fill="#D9B98A"/><rect x="30" y="394" width="540" height="150" fill="#C49B66"/><rect x="290" y="394" width="20" height="150" fill="#B08655"/>
+  <g transform="translate(240 330)"><rect width="60" height="42" rx="3" fill="#5B5A6E"/><rect x="4" y="4" width="52" height="34" fill="#E7EAF6"/></g>
+  <g transform="translate(500 322)"><path d="M6 50h28l-4-20H10z" fill="#F03010"/><g fill="#2E6B4F"><path d="M20 30c-14-10-20-26-14-36 10 8 14 20 14 36z"/><path d="M20 30c10-16 24-22 32-16-6 10-18 14-32 16z"/><path d="M20 30c0-18 6-30 14-34 2 14-4 24-14 34z"/></g></g>
+  <g ${F} text-anchor="middle">
+   <g transform="translate(170 338)"><path d="M-74 0h148l8 34h-164z" fill="#fff"/><path d="M-82 34h164v4h-164z" fill="#9EA3BE"/><text y="16" font-size="14.5" font-weight="600" fill="#1B1464">Reena Moosa</text><text y="30" font-size="10.5" fill="#5B5A6E">Managing Director · 2006</text></g>
+   <g transform="translate(410 338)"><path d="M-74 0h148l8 34h-164z" fill="#fff"/><path d="M-82 34h164v4h-164z" fill="#9EA3BE"/><text y="16" font-size="14.5" font-weight="600" fill="#1B1464">Dheena Moosa</text><text y="30" font-size="10.5" fill="#5B5A6E">Director · 2009</text></g>
+  </g>
+ </svg></div>`,
+ meatplus:ILL.meatplus
+};
+
+const CH=[['start','1994','A trading company in Malé'],['partners','Partners','Long partnerships abroad'],['family','Family','Two directors from the family'],['meatplus','Meatplus','Better known as Meatplus']];
+const M=(n,ok)=>`<span class="m${ok?' ok':''}">${n}</span>`;
+const row=(set,marks,ok)=>`<div class="row">${CH.map(([k,y,t],i)=>`<figure class="tile"><div style="position:relative">${set[k]}${marks[i]?`<span class="pin">${M(marks[i],ok)}</span>`:''}</div><figcaption>${t}<span>${y}</span></figcaption></figure>`).join('')}</div>`;
+document.getElementById('app').innerHTML=`
+<section class="opt"><h2>Now <small>rejected flat shapes</small></h2>
+ <ul class="look"><li>${M(1)}A toy boat on a navy block. Nothing says Malé, the sea or food.</li><li>${M(2)}Dots and boxes read like a chart, not a picture. No partner logos.</li><li>${M(3)}Six identical person icons look like a user list. The two directors do not stand out.</li></ul>
+ ${row(ILL,[1,2,3,0])}</section>
+<section class="opt"><h2>A · Photos with a fact label <small>realistic; needs Sealink’s own photos later</small></h2>
+ <ul class="look"><li>${M(1,1)}A real photo (sample: delivery truck). The label gives the year.</li><li>${M(2,1)}Real product photo plus the real partner logos and years.</li><li>${M(3,1)}A real photo of the two directors. Until Sealink sends one, the slot says “Photo needed”.</li><li>${M(4,1)}The Meatplus logo sits on a photo of the outlet.</li></ul>
+ ${row(PA,[1,2,3,4],1)}</section>
+<section class="opt"><h2>B · Detailed drawn scenes <small>ready now; no photos needed</small></h2>
+ <ul class="look"><li>${M(1,1)}Malé harbour: a dhoni (Maldivian boat) unloads food crates. Dense, colourful skyline with the gold dome.</li><li>${M(2,1)}A true map of the Indian Ocean. Sea routes from Denmark, South Africa and Australia, with the real logos.</li><li>${M(3,1)}The directors’ office: two chairs, two nameplates, the family photo on the wall.</li><li>Chapter 4: Meatplus logo, unchanged.</li></ul>
+ ${row(B,[1,2,3,0],1)}</section>`;
+</script>
+</body>
+</html>
