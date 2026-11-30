@@ -1048,6 +1048,40 @@ body.bare #bar{display:none}
 @media (max-width:860px){[data-v="paper"] .ioec .w{padding:28px;margin-inline:var(--pad);max-width:none}[data-v="paper"] .io-logo{height:auto}[data-v="paper"] .io-mark{width:150px;height:54px}}
 /* phone numbers: a finger-size tap area */
 #site a[href^="tel:"]:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+/* products on phones: search and Filters stay at the top while you scroll */
+[data-v="paper"] .pl-mbar{display:none}
+@media (max-width:860px){
+  [data-v="paper"] .pl-mbar{display:flex;gap:8px;align-items:center;position:sticky;top:var(--hdh,64px);z-index:6;background:#fff;padding:10px 0;margin-bottom:6px;order:-3}
+  [data-v="paper"] .pl-mbar .pl-q{flex:1;min-width:0}
+  [data-v="paper"] .pl-mbar .pl-fbtn{height:46px;flex:none}
+  [data-v="paper"] .pl-fin>.pl-q{display:none}
+}
+/* producer logos: one card per producer, the caption inside the card */
+[data-v="paper"] .logo-t{background:#fff;border-radius:16px;padding:12px 12px 18px;gap:14px;transition:background-color .2s}
+[data-v="paper"] .logo-t>span:last-child{padding-inline:6px}
+[data-v="paper"] .logo-t .lg,[data-v="paper"] .band .logo-t .lg{background:var(--band)}
+[data-v="paper"] .pz:not(.band) .logo-t{background:var(--band)}
+[data-v="paper"] .pz:not(.band) .logo-t .lg{background:#fff}
+[data-v="paper"] .logo-t:hover{background:var(--tint)}
+@media (max-width:860px){[data-v="paper"] .logo-t .lg{height:96px}}
+/* About on phones: the story is a photo strip you swipe, read in order; bios open with "Read more" */
+[data-v="paper"] .st-prog,[data-v="paper"] .st-hint,[data-v="paper"] .chap-n,[data-v="paper"] .bio-more{display:none}
+@media (max-width:900px){
+  [data-v="paper"] .st-prog{display:flex;gap:4px;margin-top:16px}
+  [data-v="paper"] .st-prog i{flex:1;height:3px;border-radius:2px;background:#D5D7E0;transition:background .3s}
+  [data-v="paper"] .st-prog i.on{background:var(--n)}
+  [data-v="paper"] .st-text{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  [data-v="paper"] .st-text::-webkit-scrollbar{display:none}
+  [data-v="paper"] .st-text .chap{flex:0 0 84%;scroll-snap-align:start;padding-block:16px 4px;gap:6px;align-content:start}
+  [data-v="paper"] .chap-m{margin-bottom:6px}
+  [data-v="paper"] .chap-n{display:block;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--soft)}
+  [data-v="paper"] .chap h3{font-size:22px}
+  [data-v="paper"] .chap p{font-size:15.5px}
+  [data-v="paper"] .st-hint{display:block;text-align:right;font-size:13px;color:var(--soft);margin-top:8px}
+  [data-v="paper"] .st-hint::after{content:" \2192"}
+  [data-v="paper"] .person2:not(.open) .role~p~p{display:none}
+  [data-v="paper"] .bio-more{display:inline-flex;align-items:center;height:40px;margin-top:14px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:500 14px var(--f);cursor:pointer}
+}
 /* contact: one Meatplus outlet at the top */
 [data-v="paper"] .ct-top{padding-bottom:48px}
 [data-v="paper"] .mpo{padding-bottom:104px}
@@ -1291,7 +1325,8 @@ function products(V){
    <div class="w pl" id="plist">
      <aside class="pl-f" aria-label="Filters"><div class="pl-fin"></div></aside>
      <div class="pl-res">
-       <div class="rbar"><span class="pcount" aria-live="polite"></span><button class="pl-fbtn" type="button" aria-expanded="false">Filters</button><span class="sort">Sort: A to Z</span></div>
+       <div class="pl-mbar"><label class="pl-q pl-mq">${ICO_S}<input type="search" id="pqm" placeholder="Search products" aria-label="Search products"></label><button class="pl-fbtn" type="button" aria-expanded="false">Filters</button></div>
+       <div class="rbar"><span class="pcount" aria-live="polite"></span><span class="sort">Sort: A to Z</span></div>
        <div class="pl-act"></div>
        <div class="pl-grid"></div>
        <div class="nores" hidden><p></p></div>
@@ -1335,10 +1370,16 @@ function wireProducts(el){
   const redraw=()=>{page=1;side();draw()};
   root.addEventListener('click',e=>{
     const t=e.target.closest('[data-tg]');if(t){const [k,v]=t.dataset.tg.split('|');S[k]=S[k].includes(v)?S[k].filter(x=>x!==v):[...S[k],v];redraw();return}
-    if(e.target.closest('[data-clear]')){S.st=[];S.cat=[];S.brand=[];S.q='';redraw();return}
+    if(e.target.closest('[data-clear]')){S.st=[];S.cat=[];S.brand=[];S.q='';root.querySelector('#pqm').value='';redraw();return}
     const pg=e.target.closest('.pager [data-pg]');if(pg&&!pg.disabled){page=+pg.dataset.pg;draw(true)}});
-  fin.addEventListener('input',e=>{if(e.target.id==='pq'){S.q=e.target.value;page=1;draw();const any=S.st.length||S.cat.length||S.brand.length||S.q;const c=fin.querySelector('.pl-clr');if(!!c!==!!any){const pos=e.target.selectionStart;side();const q=fin.querySelector('#pq');q.focus();q.setSelectionRange(pos,pos)}}});
-  fbtn.addEventListener('click',()=>{const o=aside.classList.toggle('open');fbtn.setAttribute('aria-expanded',o)});
+  const qm=root.querySelector('#pqm');
+  qm.addEventListener('input',()=>{S.q=qm.value;page=1;draw();const q=fin.querySelector('#pq');if(q)q.value=S.q});
+  fin.addEventListener('input',e=>{if(e.target.id==='pq'){S.q=e.target.value;qm.value=S.q;page=1;draw();const any=S.st.length||S.cat.length||S.brand.length||S.q;const c=fin.querySelector('.pl-clr');if(!!c!==!!any){const pos=e.target.selectionStart;side();const q=fin.querySelector('#pq');q.focus();q.setSelectionRange(pos,pos)}}});
+  fbtn.addEventListener('click',()=>{const o=aside.classList.toggle('open');fbtn.setAttribute('aria-expanded',o);
+    if(o){const hd=el.querySelector('.hd'),bar=root.querySelector('.pl-mbar');const off=(hd?hd.offsetHeight:0)+(bar?bar.offsetHeight:0)+8;
+      const y=aside.getBoundingClientRect().top+scrollY-off;if(y<scrollY)scrollTo({top:y,behavior:'auto'})}});
+  /* keep the phone search bar just under the header, whatever its height */
+  const hdEl=el.querySelector('.hd');if(hdEl)root.style.setProperty('--hdh',hdEl.offsetHeight+'px');
   side();draw();
 }
 /* IOEC is a fruit supplier, not a brand: a full-width callout on the Brands page */
@@ -1429,10 +1470,12 @@ function about(V){
     ['ill:meatplus','apples and oranges','50% 50%','Meatplus','Better known as Meatplus','Sealink’s trading brand is Meatplus, and most people in the Maldives know the company by that name.',''],
   ];
   const story = `<section class="pz band"><div class="w"><h2>How Sealink grew.</h2>
+     <div class="st-prog" aria-hidden="true">${CH.map((c,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
      <div class="story"><div class="st-pics">${CH.map((c,i)=>`<figure class="spic${i?'':' on'}" data-i="${i}">${c[0].startsWith('ill:')?ILL[c[0].slice(4)]:pic(c[0],c[1],c[2])}</figure>`).join('')}</div>
-     <div class="st-text">${CH.map((c,i)=>`<div class="chap" data-i="${i}"><div class="chap-m">${c[0].startsWith('ill:')?ILL[c[0].slice(4)]:pic(c[0],c[1],c[2])}</div><h3>${c[4]}</h3><p>${c[5]}</p>${c[6]?`<p>${c[6]}</p>`:''}</div>`).join('')}</div></div>
+     <div class="st-text">${CH.map((c,i)=>`<div class="chap" data-i="${i}"><div class="chap-m">${c[0].startsWith('ill:')?ILL[c[0].slice(4)]:pic(c[0],c[1],c[2])}</div><span class="chap-n">0${i+1} / 0${CH.length}</span><h3>${c[4]}</h3><p>${c[5]}</p>${c[6]?`<p>${c[6]}</p>`:''}</div>`).join('')}</div></div>
+     <p class="st-hint" aria-hidden="true">Swipe</p>
    </div></section>`;
-  const person=(n,role,since,bio)=>`<article class="person2"><div class="mono" aria-hidden="true">${n.split(' ').map(w=>w[0]).join('')}</div><h3>${n}</h3><p class="role">${role} · joined in ${since}</p>${bio.map(t=>`<p>${t}</p>`).join('')}</article>`;
+  const person=(n,role,since,bio)=>`<article class="person2"><div class="mono" aria-hidden="true">${n.split(' ').map(w=>w[0]).join('')}</div><h3>${n}</h3><p class="role">${role} · joined in ${since}</p>${bio.map(t=>`<p>${t}</p>`).join('')}${bio.length>1?'<button type="button" class="bio-more" aria-expanded="false">Read more</button>':''}</article>`;
   return header(V,'about')+`<main>
    <section class="ab-top"><div class="w">
      <h1>Moosa Hassan founded Sealink in 1994. His family still owns it.</h1>
@@ -1558,6 +1601,11 @@ function wire(el){
         chaps.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;k=i}});
         if(k===last)return;last=k;pics.forEach(p=>{const i=+p.dataset.i;p.classList.toggle('on',i===k);p.classList.toggle('before',i<k)})};
       addEventListener('scroll',pickCh,{passive:true});pickCh()}}
+  /* phone story strip: the 4-part line follows the chapter in view */
+  el.querySelectorAll('.st-text').forEach(t=>{const bars=[...el.querySelectorAll('.st-prog i')];
+    const upd=()=>{const k=Math.round(t.scrollLeft/Math.max(1,t.firstElementChild.offsetWidth+12));bars.forEach((b,i)=>b.classList.toggle('on',i<=k))};
+    t.addEventListener('scroll',upd,{passive:true});upd()});
+  el.querySelectorAll('.bio-more').forEach(b=>b.addEventListener('click',()=>{const a=b.closest('.person2'),o=a.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read more'}));
   /* timeline track: buttons, keys and drag */
   el.querySelectorAll('.trk').forEach(trk=>{
     const pin=trk.closest('.trk-pin'),st=pin&&pin.querySelector('.trk-st'),items=[...trk.children];
