@@ -830,6 +830,13 @@ body.bare #bar{display:none}
 [data-v="paper"] .mpg .open{margin-top:12px;font-size:16px;color:var(--soft)}
 [data-v="paper"] .mpg .x{background:#fff;color:var(--ink2)}
 [data-v="paper"] .mpg .ph{min-height:440px}
+/* Meatplus section: green hue again, green logo */
+[data-v="paper"] .mpg{background:#EEF4EF;color:#2F4A3C}
+[data-v="paper"] .mpg h2{color:#123F2C}
+[data-v="paper"] .mpg .open{color:#4F6A5C}
+[data-v="paper"] .mpg .x{background:#fff;color:#123F2C}
+[data-v="paper"] .mpg .btn{background:#123F2C;border-color:#123F2C;color:#fff}
+[data-v="paper"] .mpg .btn:hover{box-shadow:0 8px 20px rgba(18,63,44,.22)}
 /* range: three static columns */
 [data-v="paper"] .range h2{max-width:24ch}
 [data-v="paper"] .rcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
@@ -882,6 +889,127 @@ body.bare #bar{display:none}
 [data-v="paper"] .person2{display:block;padding:32px}
 [data-v="paper"] .person2 .role{margin-top:4px}
 [data-v="paper"] .person2 p:not(.role){color:#D9D7EF}
+/* round 9: IOEC logo straight on navy, timeline sits low, real outlet photo and map */
+[data-v="paper"] .io-logo{height:auto;background:none;border-radius:0;place-items:center start}
+[data-v="paper"] .io-logo img{max-width:100%;max-height:none;width:200px}
+[data-v="paper"] .trk-pin.pinned .trk-st{min-height:calc(100vh - 76px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:24px 10vh}
+[data-v="paper"] .trk-pin.pinned .trk-h{width:100%;box-sizing:border-box}
+[data-v="paper"] .mpo-map .mpo-gmap{position:absolute;inset:0;width:100%;height:100%;border:0}
+[data-v="paper"] .mpo-map .lnk{position:relative;z-index:1}
+[data-v="paper"] #site .card{cursor:pointer}
+[data-v="paper"] #site .card:focus-visible{outline:2px solid var(--n);outline-offset:3px}
+/* nav: current page underline sits on the bottom edge of the header */
+[data-v="paper"] .hd .w{align-items:stretch}
+[data-v="paper"] .hd .w>*{align-self:center}
+[data-v="paper"] .hd .w>nav{align-self:stretch;align-items:stretch}
+[data-v="paper"] .hd nav a{display:flex;align-items:center;padding-bottom:0;background-position:0 calc(100% - 0px);background-size:0 2px}
+[data-v="paper"] .hd nav a:hover,[data-v="paper"] .hd nav a[aria-current]{background-size:100% 2px}
+/* products list: white page, flat grey cards, sticky filter panel */
+[data-v="paper"]{--st-Frozen:#4F43B8;--st-Chilled:#235FBF;--st-Fresh:#1E7343;--st-Dry:#7A5A12}
+[data-v="paper"] .pl{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start;padding-block:32px 80px}
+[data-v="paper"] .pl-f{position:sticky;top:96px}
+[data-v="paper"] .pl-fin{max-height:calc(100vh - 116px);overflow-y:auto;overflow-x:hidden;padding:0 10px;margin:0 -10px;display:grid;gap:24px}
+[data-v="paper"] .pl-q{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;border-radius:999px;background:var(--band);color:var(--n)}
+[data-v="paper"] .pl-q svg{width:16px;height:16px;flex:none}
+[data-v="paper"] .pl-q input{flex:1;min-width:0;border:0;background:none;font:400 15px var(--f);color:var(--ink2);outline:0}
+[data-v="paper"] .pl-q:focus-within{box-shadow:0 0 0 2px var(--n)}
+[data-v="paper"] .pl-g h3{font-size:13.5px;font-weight:600;color:var(--n);margin:0 0 8px}
+[data-v="paper"] .pl-chips{display:flex;flex-wrap:wrap;gap:6px}
+[data-v="paper"] .pl-chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 11px;border-radius:999px;border:0;background:var(--band);color:var(--ink2);font:400 14px var(--f);cursor:pointer}
+[data-v="paper"] .pl-chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+[data-v="paper"] .pl-chip.on{background:var(--n);color:#fff}
+[data-v="paper"] .pl-chip.on i{background:#fff}
+[data-v="paper"] .pl-row{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:6px 10px;margin-inline:-10px;width:calc(100% + 20px);border:0;border-radius:8px;background:none;text-align:left;font:400 14.5px/1.3 var(--f);color:var(--ink2);cursor:pointer}
+[data-v="paper"] .pl-row:hover{background:var(--band)}
+[data-v="paper"] .pl-row .nm{flex:1}
+[data-v="paper"] .pl-row .c{font-size:13px;color:var(--soft)}
+[data-v="paper"] .pl-row .ck{flex:none;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #B9BBC9;display:grid;place-items:center}
+[data-v="paper"] .pl-row.on{color:var(--n);font-weight:500}
+[data-v="paper"] .pl-row.on .ck{background:var(--n);box-shadow:none}
+[data-v="paper"] .pl-row.on .ck::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+[data-v="paper"] .pl-clr{justify-self:start;border:0;background:none;padding:0;color:var(--n);font:500 15px var(--f);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+[data-v="paper"] .pl .rbar{margin-bottom:14px}
+[data-v="paper"] .pl .pcount{font-weight:500;color:var(--n)}
+[data-v="paper"] .pl-fbtn{display:none}
+[data-v="paper"] .pl-act{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+[data-v="paper"] .pl-act[hidden]{display:none}
+[data-v="paper"] .pl-act button{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;border:0;background:var(--tint);color:var(--n);font:500 13.5px var(--f);cursor:pointer}
+[data-v="paper"] .pl-act span{font-size:16px;line-height:1}
+[data-v="paper"] .pl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+[data-v="paper"] .pc{display:flex;flex-direction:column;background:var(--band);border-radius:12px;cursor:pointer}
+[data-v="paper"] .pc:focus-visible{outline:2px solid var(--n);outline-offset:3px}
+[data-v="paper"] .pc-im{aspect-ratio:1/1;display:grid;place-items:center;padding:22px}
+[data-v="paper"] .pc-im img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+[data-v="paper"] .pc .nph{display:grid;place-content:center;text-align:center;gap:4px;width:100%;height:100%;background:none!important;margin:0;padding:0}
+[data-v="paper"] .pc .nph b{font-size:22px;font-weight:500;color:var(--n);letter-spacing:-.02em}
+[data-v="paper"] .pc .nph span{font-size:13px;color:var(--soft)}
+[data-v="paper"] .pc-tx{display:flex;flex-direction:column;gap:4px;padding:0 18px 18px;flex:1}
+[data-v="paper"] .pc-br{font-size:13px;color:var(--soft)}
+[data-v="paper"] .pc h3{font-size:16px;font-weight:500;line-height:1.3;color:var(--n)}
+/* hover: flat, no shadow. The card darkens a step, the pack grows a little, an arrow slides in */
+[data-v="paper"] .pc{position:relative;transition:background-color .25s var(--ease)}
+[data-v="paper"] .pc-im img{transition:transform .45s var(--ease)}
+[data-v="paper"] .pc::after{content:"";position:absolute;right:16px;bottom:16px;width:32px;height:32px;border-radius:50%;background:var(--n) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center no-repeat;opacity:0;transform:translateX(-6px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+[data-v="paper"] .pc:hover,[data-v="paper"] .pc:focus-visible{background:var(--tint)}
+[data-v="paper"] .pc{transition:background-color .2s var(--ease),box-shadow .2s var(--ease)}
+[data-v="paper"] .pc:hover .pc-im img{transform:scale(1.05)}
+[data-v="paper"] .pc:hover::after,[data-v="paper"] .pc:focus-visible::after{opacity:1;transform:none}
+@media (hover:none){[data-v="paper"] .pc::after{display:none}}
+@media (prefers-reduced-motion:reduce){[data-v="paper"] .pc-im img,[data-v="paper"] .pc::after{transition:none}[data-v="paper"] .pc:hover .pc-im img{transform:none}}
+[data-v="paper"] .pc-pk{font-size:14px;color:var(--soft)}
+[data-v="paper"] .pc-st{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;font-size:13px;font-weight:500;color:var(--c)}
+[data-v="paper"] .pc-st i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+[data-v="paper"] .rel .pc{flex:1}
+@media (max-width:1180px){[data-v="paper"] .pl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  [data-v="paper"] .pl{grid-template-columns:minmax(0,1fr);gap:0;padding-top:16px}
+  [data-v="paper"] .pl-f{position:static;display:none;margin-bottom:20px}
+  [data-v="paper"] .pl-f.open{display:block}
+  [data-v="paper"] .pl-fin{max-height:none}
+  [data-v="paper"] .pl-fbtn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--band);color:var(--n);font:500 15px var(--f);cursor:pointer}
+  [data-v="paper"] .pl-res{display:contents}
+  [data-v="paper"] .pl .rbar{order:-2}
+  [data-v="paper"] .pl-f{order:-1}
+  [data-v="paper"] .pl .sort{display:none}
+  [data-v="paper"] .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  [data-v="paper"] .pc-im{padding:14px}
+  [data-v="paper"] .pc-tx{padding:0 12px 14px}
+}
+/* product details: flat, only the sheet fields */
+[data-v="paper"] .pd2,[data-v="final"] .pd2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:start;padding-block:28px 88px}
+.pd2 .pd-shot{position:sticky;top:96px;aspect-ratio:1/1;border-radius:16px;background:#F2F3F6;display:grid;place-items:center;padding:56px}
+.pd2 .pd-shot img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.pd2 .pd-none{display:grid;gap:6px;text-align:center}.pd2 .pd-none b{font-size:32px;font-weight:500;color:#1B1464;letter-spacing:-.02em}.pd2 .pd-none span{color:#5B5A6E}
+.pd2 .pd-info{padding-top:8px}
+.pd2 .pd-br{font-size:16px;color:#5B5A6E}
+.pd2 h1{font-size:clamp(34px,3.6vw,52px);line-height:1.05;letter-spacing:-.03em;color:#1B1464;margin-top:6px}
+.pd2 .pd-spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:40px;border-top:1px solid #E3E4EA}
+.pd2 .pd-spec>div{padding:18px 0;border-bottom:1px solid #E3E4EA}
+.pd2 .pd-spec>div:has(.pd-packs){grid-column:1/-1}
+.pd2 dt{font-size:13.5px;color:#5B5A6E}
+.pd2 dd{margin:6px 0 0}
+.pd2 .pd-v{font-size:19px;color:#2B2A3A;margin:0}
+.pd2 .pd-v a{color:#1B1464;text-decoration:underline;text-underline-offset:3px}
+.pd2 .pd-packs{display:flex;flex-wrap:wrap;gap:8px}
+.pd2 .pd-packs>*{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:#F2F3F6;color:#1B1464;font-size:16px;font-weight:500;text-decoration:none}
+.pd2 .pd-packs button:not(.on):hover{background:#E7EAF6}
+.pd2 .pd-packs .on{background:#1B1464;color:#fff}
+.pd2 .pd-ask{margin-top:36px;padding:24px;border-radius:16px;background:#F2F3F6}
+.pd2 .pd-ask p{font-size:16px;color:#2B2A3A;max-width:44ch}
+.pd2 .pd-ask .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pd-rel{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:860px){
+  .pd2,[data-v="paper"] .pd2,[data-v="final"] .pd2{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:16px 56px}
+  .pd2 .pd-shot{position:static;padding:32px}
+  .pd2 .pd-spec{grid-template-columns:minmax(0,1fr)}
+  .pd-rel{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* flat design: no drop shadows, no lift on hover */
+[data-v="paper"] .qbar,[data-v="final"] .fform,[data-v="paper"] .qsec .fform,[data-v="paper"] .hd.open nav,[data-v="paper"] .tabs.seg [role=tablist],
+[data-v="paper"] .card:hover,[data-v="paper"] .btn:hover,[data-v="paper"] .mpg .btn:hover,[data-v="paper"] .logo-t:hover .lg,[data-v="paper"] .mpg .o:hover,[data-v="paper"] .bcard:hover{box-shadow:none!important}
+[data-v="paper"] .btn:hover,[data-v="paper"] .logo-t:hover .lg,[data-v="paper"] .mpg .o:hover,[data-v="paper"] .bcard:hover,[data-v="paper"] .card:hover{transform:none!important}
+[data-v="paper"] .hd.scd{box-shadow:0 1px 0 var(--line)!important}
+[data-v="paper"] .hd.open nav{border-bottom:1px solid var(--line)}
 /* contact: one Meatplus outlet at the top */
 [data-v="paper"] .ct-top{padding-bottom:48px}
 [data-v="paper"] .mpo{padding-bottom:104px}
@@ -935,109 +1063,93 @@ body.bare #bar{display:none}
 <script>
 /* ---------- Content ---------- */
 const IMG='products/';
-const LOGO='assets/sealink-logo-trace.svg', LOGO_W='assets/sealink-logo-white-red-a.svg', MP='assets/meatplus-navy-on-light.svg', MP_N='assets/meatplus-on-navy.svg';
+const LOGO='assets/sealink-logo-trace.svg', LOGO_W='assets/sealink-logo-white-red-a.svg', MP='meatplus/svg/lead-amber-light.svg', MP_N='assets/meatplus-on-navy.svg';
 const PARTNERS=[
   {name:'Emborg',logo:'emborg.svg',maker:'Uhrenholt',country:'Denmark',since:2006,short:'We are its sole distributor in the Maldives.',role:'Sole distributor since 2006',lines:'Butter, cheese, cream, frozen vegetables, frozen fruit, UHT milk, yogurt'},
   {name:'Sumich',logo:'sumich.png',country:'Australia',since:2004,short:'We are its sole distributor in the Maldives.',role:'Sole distributor, partner since 2004',lines:'Carrots and other vegetables'},
   {name:'IOEC',logo:'ioec.png',dark:1,country:'South Africa',since:1998,short:'Our oldest partner.',role:'Partner since 1998',lines:'Apples and oranges'},
 ];
-const CATS=['Cheese','Butter and cream','Milk and yogurt','Frozen vegetables','Frozen fruit','Plant-based','Fish and sausages','Fresh produce'];
-/* Emborg range from the client name list. Pack shots from emborg.com where available. */
-const E=(name,pack,origin,st,cat,ph,o={})=>({name,pack,origin,st,cat,ph,brand:'Emborg',...o});
+const CATS=["Cheese", "Cream and yogurt", "Frozen vegetables and fruit", "Butter", "Milk", "Fresh fruit", "Australian vegetables and oil"];
+/* Product list for the website (client spreadsheet, Dec 2026). Pack shots from emborg.com where available. */
 const PRODUCTS=[
- {name:'Apples',brand:'IOEC',st:'Fresh',cat:'Fresh produce',ph:'apples'},
- {name:'Carrots',brand:'Sumich',st:'Fresh',cat:'Fresh produce',ph:'carrots'},
- {name:'Oranges',brand:'IOEC',st:'Fresh',cat:'Fresh produce',ph:'oranges'},
- E('American with Cheddar, sliced','24 × 200 g','Austria','Chilled','Cheese','em-american-cheddar-slices'),
- E('Blueberries','20 × 400 g','Belgium','Frozen','Frozen fruit','em-blueberries'),
- E('Blueberries and Strawberries','20 × 400 g','Poland','Frozen','Frozen fruit','em-blueberries-strawberries'),
- E('Brie Portion Cup, 50% fat','12 × 125 g','Denmark','Chilled','Cheese','em-brie-cheese'),
- E('Broccoli Mix','12 × 450 g','Belgium','Frozen','Frozen vegetables','em-broccoli-mix'),
- E('Burger Slices, coloured','8 × 1.033 kg','Germany','Chilled','Cheese','em-perfect-burger-slices'),
- E('Burger Slices, white','8 × 1.033 kg','Germany','Chilled','Cheese','em-perfect-sandwich-slices'),
- E('Butter, salted, 80% fat','20 × 200 g','Belgium','Chilled','Butter and cream','em-salted-butter'),
- E('Butter, unsalted, 82% fat','20 × 200 g','Belgium','Chilled','Butter and cream','em-unsalted-butter'),
- E('Butter, unsalted, 82% fat','24 × 400 g','Belgium','Chilled','Butter and cream','em-unsalted-butter'),
- E('Butter, unsalted, 82% fat','8 × 1 kg','Belgium','Chilled','Butter and cream','em-unsalted-butter'),
- E('Camembert Portion Cup, 50% fat','12 × 125 g','Denmark','Chilled','Cheese','em-creamy-camembert'),
- E('Cauliflower Rice','12 × 450 g','','Frozen','Frozen vegetables','em-cauliflower-rice'),
- E('Cheddar Mild White, 48% fat','16 × 200 g','Great Britain','Chilled','Cheese','em-natural-cheddar-block'),
- E('Cheese Slices with Cheddar','48 × 100 g','Austria','Chilled','Cheese','em-cheddar-cheese-slices'),
- E('Cheese Slices with Cheddar','24 × 200 g','Austria','Chilled','Cheese','em-cheddar-cheese-slices'),
- E('Cheese Slices with Cheddar','16 × 400 g','Austria','Chilled','Cheese','em-cheddar-cheese-slices'),
- E('Cheese Triangles Portion','16 × 140 g','Austria','Chilled','Cheese','em-cheese-triangles'),
- E('Chicken Franks, skinless, halal, 10 pieces','32 × 340 g','Denmark','Chilled','Fish and sausages','chicken-franks'),
- E('Chick-free Strips','4 × 200 g','','Frozen','Plant-based',''),
- E('Chopped Spinach','24 × 450 g','Belgium','Frozen','Frozen vegetables','em-chopped-spinach'),
- E('Cook & Bake Buttery','20 × 250 g','','Chilled','Butter and cream','',{img:'cook-and-bake-buttery-20-x-250g.webp',inq:1}),
- E('Cook & Bake, Unsalted, 80% fat','20 × 200 g','Belgium','Chilled','Butter and cream','em-cook-and-bake'),
- E('Cook & Whip, UHT','6 × 1 L','Spain','Chilled','Butter and cream',''),
- E('Cooking Cream, 15% fat, UHT','12 × 1 L','Germany','Chilled','Butter and cream','em-cooking-cream'),
- E('Cooking Cream, 20% fat, UHT','12 × 1 L','Germany','Chilled','Butter and cream','em-cooking-cream'),
- E('Cooking Cream, 20% fat, UHT','27 × 200 g','Denmark','Chilled','Butter and cream','em-cooking-cream'),
- E('Corn on the Cob, 4 whole','12 × 950 g','','Frozen','Frozen vegetables','em-4-whole-corn-on-the-cob'),
- E('Cream Cheese, Natural, 70% fat','12 × 200 g','Germany','Chilled','Cheese','em-european-cream-cheese',{img:'cream-cheese-12-x-200g.webp',inq:1}),
- E('Cream Cheese, Natural, 70% fat','2 × 1.5 kg','Germany','Chilled','Cheese','em-european-cream-cheese'),
- E('Culinary Cooking, UHT','6 × 1 L','Spain','Chilled','Butter and cream',''),
- E('Danablu Portion, 50% fat','10 × 100 g','Denmark','Chilled','Cheese','em-danablu-cheese'),
- E('Dutch with Gouda, sliced','24 × 200 g','Austria','Chilled','Cheese','em-dutch-gouda-slices'),
- E('Feta with Olives and Herbs','6 × 300 g','Germany','Chilled','Cheese','',{img:'greek-style-cheese-with-herbs-6-x-300g.webp',inq:1}),
- E('French Fries, crinkle cut','8 × 1 kg','Denmark','Frozen','Frozen vegetables','em-crinkle-cut-fries'),
- E('French Fries, shoestring','8 × 1 kg','Denmark','Frozen','Frozen vegetables','em-shoestring-french-fries'),
- E('French Fries, straight cut','10 × 1 kg','Denmark','Frozen','Frozen vegetables','em-straight-cut-french-fries'),
- E('Full Cream Milk, UHT, 3.5% fat','12 × 1 L','Poland','Chilled','Milk and yogurt','em-full-cream-milk'),
- E('Garden Mix','24 × 450 g','Belgium','Frozen','Frozen vegetables','em-garden-mix'),
- E('Garden Peas','24 × 450 g','Belgium','Frozen','Frozen vegetables','em-frozen-green-peas'),
- E('Gouda Wedge, 48% fat','12 × 200 g','','Chilled','Cheese','em-natural-gouda-block'),
- E('Gouda Wedges, portion 350 g','16 × 350 g','','Chilled','Cheese','em-natural-gouda-block'),
- E('Gran Amici, grated','10 × 1 kg','','Chilled','Cheese',''),
- E('Gran Amici, hard cheese','8 × 1 kg','','Chilled','Cheese',''),
- E('Gran Amici, hard cheese Italian style, shredded','10 × 1 kg','','Chilled','Cheese',''),
- E('Greek Style Portion, 45% fat','10 × 200 g','Germany','Chilled','Cheese','em-greek-style-cheese-block'),
- E('Havarti Portion, 55%+ fat','12 × 200 g','Germany','Chilled','Cheese','em-havarti'),
- E('Italian with Mozzarella, sliced','24 × 200 g','Austria','Chilled','Cheese','em-italian-mozzarella-slices'),
- E('Malaysian Wok Mix','12 × 450 g','Belgium','Frozen','Frozen vegetables','em-malaysian-wokmix'),
- E('Meat Free Burger, plant-based','6 × 227 g','','Frozen','Plant-based',''),
- E('Meat Free Mince, plant-based','6 × 300 g','','Frozen','Plant-based',''),
- E('Mixed Vegetables','24 × 450 g','Belgium','Frozen','Frozen vegetables','em-mixed-vegetables'),
- E('Mozzarella Loaf','5 × 2.5 kg','Poland','Chilled','Cheese',''),
- E('Mozzarella Loaf, 40% fat','4 × 2.38 kg','Belgium','Chilled','Cheese',''),
- E('Mozzarella Portion, 40% fat','36 × 200 g','Poland','Chilled','Cheese','em-mozzarella-cheese-block'),
- E('Mozzarella Thin Blade, shredded, 40% fat','8 × 2 kg','France','Chilled','Cheese','em-mozzarella-cheese'),
- E('Mozzarella, shredded, 40% fat','15 × 200 g','Germany','Chilled','Cheese','em-mozzarella-cheese'),
- E('Oriental Mix','12 × 450 g','','Frozen','Frozen vegetables',''),
- E('Parmesan, shredded','15 × 150 g','','Chilled','Cheese','em-parmigiano-reggiano'),
- E('Peas and Carrots, diced','24 × 450 g','Belgium','Frozen','Frozen vegetables','em-peas-carrots'),
- E('Perfect Burger Slices','24 × 200 g','Austria','Chilled','Cheese','em-perfect-burger-slices'),
- E('Perfect Pasta','10 × 1 L','Italy','Chilled','Butter and cream','em-perfect-pasta-cream'),
- E('Perfect Slices','24 × 200 g','Austria','Chilled','Cheese','em-perfect-sandwich-slices'),
- E('Pizza Topping Block','4 × 2.3 kg','','Chilled','Cheese','em-pizza-topping-block'),
- E('Pizza Topping, shredded','15 × 200 g','Germany','Chilled','Cheese','em-natural-shredded-pizza-topping'),
- E('Pizza Topping, shredded, IQF, 25% fat','7 × 2 kg','Spain','Frozen','Cheese','em-natural-shredded-pizza-topping'),
- E('Plant-based Cheddar-style Slices','12 × 150 g','','Chilled','Plant-based','plant-slices-cheddar'),
- E('Plant-based Mozzarella-style Slices','12 × 150 g','','Chilled','Plant-based','plant-slices-mozzarella'),
- E('Plant-based Original Slices','12 × 150 g','','Chilled','Plant-based','plant-slices-original'),
- E('Portion Butter, salted','200 × 8 g','Netherlands','Chilled','Butter and cream','em-salted-butter'),
- E('Portion Butter, unsalted','200 × 8 g','Netherlands','Chilled','Butter and cream','em-unsalted-butter'),
- E('Red Cheddar Portion, 48% fat','16 × 200 g','Great Britain','Chilled','Cheese','em-red-cheddar-block'),
- E('Red Cheddar, shredded, 50% fat','15 × 200 g','Germany','Chilled','Cheese','em-natural-shredded-red-cheddar'),
- E('Processed Cheddar, coloured','16 × 400 g','','Chilled','Cheese','em-american-cheddar-slices'),
- E('Sliced Mushrooms','12 × 450 g','Belgium','Frozen','Frozen vegetables','em-sliced-mushrooms'),
- E('Smoked Salmon','40 × 100 g','','Chilled','Fish and sausages',''),
- E('Sour Cream, 24% fat, no gelatine','12 × 1 L','Germany','Chilled','Butter and cream','em-rich-sour-cream'),
- E('Strawberries','24 × 450 g','Poland','Frozen','Frozen fruit','em-strawberries'),
- E('Sweet Corn','24 × 450 g','Belgium','Frozen','Frozen vegetables','em-sweet-corn'),
- E('Swiss, Emmental, sliced','24 × 200 g','Austria','Chilled','Cheese','em-swiss-cheese-slices'),
- E('Swissano','4 × 3.4 kg','','Chilled','Cheese',''),
- E('UGO Peach Passion Milk Dessert, 0.1% fat','20 × 100 g','Germany','Chilled','Milk and yogurt','em-ugo-peach-passion'),
- E('UGO Raspberry Milk Dessert, 0.1% fat','20 × 100 g','Germany','Chilled','Milk and yogurt','em-ugo-raspberry'),
- E('UGO Strawberry Milk Dessert, 0.1% fat','20 × 100 g','Germany','Chilled','Milk and yogurt','em-ugo-strawberry'),
- E('Whip Topping, UHT','6 × 1 L','Spain','Chilled','Butter and cream','em-whip-topping'),
- E('Whipped Cream, sweetened, spray can, 29% fat','12 × 250 g','Belgium','Chilled','Butter and cream','em-whipped-cream-spray'),
- E('Whipped Cream, sweetened, spray can, 29% fat','12 × 500 g','Belgium','Chilled','Butter and cream','em-whipped-cream-spray'),
- E('Whipping Cream, 35.1% fat, UHT','12 × 1 L','Germany','Chilled','Butter and cream','em-whipping-cream'),
- E('Whipping Cream, 35.1% fat, UHT','27 × 200 ml','Denmark','Chilled','Butter and cream','em-whipping-cream'),
- E('Yogurt, Natural, 3.5% fat','12 × 1 L','Germany','Chilled','Milk and yogurt','em-natural-yogurt'),
+ {"name": "American Slices, Cheddar", "brand": "Emborg", "pack": "24 × 200 g", "origin": "Austria", "st": "Chilled", "cat": "Cheese", "ph": "em-american-cheddar-slices"},
+ {"name": "American Slices, Cheddar", "brand": "Emborg", "pack": "16 × 400 g", "origin": "Austria", "st": "Chilled", "cat": "Cheese", "ph": "em-american-cheddar-slices"},
+ {"name": "Italian Slice, Mozzarella", "brand": "Emborg", "pack": "24 × 200 g", "origin": "Austria", "st": "Chilled", "cat": "Cheese", "ph": "em-italian-mozzarella-slices"},
+ {"name": "Perfect Slices, Sandwich", "brand": "Emborg", "pack": "24 × 200 g", "origin": "Austria", "st": "Chilled", "cat": "Cheese", "ph": "em-perfect-sandwich-slices"},
+ {"name": "Perfect Slices, Burger", "brand": "Emborg", "pack": "24 × 200 g", "origin": "Austria", "st": "Chilled", "cat": "Cheese", "ph": "em-perfect-burger-slices"},
+ {"name": "Mozzarella", "brand": "Emborg", "pack": "36 × 200 g", "origin": "Poland", "st": "Chilled", "cat": "Cheese", "ph": "em-mozzarella-cheese-block"},
+ {"name": "Mozzarella Thin Blade Shredded", "brand": "Emborg", "pack": "8 × 2 kg", "origin": "France", "st": "Chilled", "cat": "Cheese", "ph": "em-mozzarella-cheese"},
+ {"name": "Mozzarella Loaf", "brand": "Emborg", "pack": "5 × 2.5 kg", "origin": "Poland", "st": "Chilled", "cat": "Cheese", "ph": ""},
+ {"name": "Mozzarella Loaf", "brand": "Emborg", "pack": "4 × 2.38 kg", "origin": "Belgium", "st": "Chilled", "cat": "Cheese", "ph": ""},
+ {"name": "Mozzarella, Shredded", "brand": "Emborg", "pack": "15 × 200 g", "origin": "Germany", "st": "Chilled", "cat": "Cheese", "ph": "em-mozzarella-cheese"},
+ {"name": "Red Cheddar Shredded", "brand": "Emborg", "pack": "15 × 200 g", "origin": "Germany", "st": "Chilled", "cat": "Cheese", "ph": "em-natural-shredded-red-cheddar"},
+ {"name": "Pizza Topping Shredded", "brand": "Emborg", "pack": "15 × 200 g", "origin": "Germany", "st": "Chilled", "cat": "Cheese", "ph": "em-natural-shredded-pizza-topping"},
+ {"name": "Pizza Topping Total Shredded", "brand": "Emborg", "pack": "7 × 2 kg", "origin": "Spain", "st": "Frozen", "cat": "Cheese", "ph": "em-natural-shredded-pizza-topping"},
+ {"name": "Pizza Topping Block", "brand": "Emborg", "pack": "4 × 2.3 kg", "origin": "Poland", "st": "Chilled", "cat": "Cheese", "ph": "em-pizza-topping-block"},
+ {"name": "Burger Slices, White", "brand": "Emborg", "pack": "8 × 1.033 kg", "origin": "Germany", "st": "Chilled", "cat": "Cheese", "ph": "em-perfect-sandwich-slices"},
+ {"name": "Burger Slices, Coloured", "brand": "Emborg", "pack": "8 × 1.033 kg", "origin": "Germany", "st": "Chilled", "cat": "Cheese", "ph": "em-perfect-burger-slices"},
+ {"name": "Cream Cheese Natural", "brand": "Emborg", "pack": "12 × 200 g", "origin": "Germany", "st": "Chilled", "cat": "Cheese", "img": "cream-cheese-12-x-200g.webp"},
+ {"name": "Cream Cheese Natural", "brand": "Emborg", "pack": "2 × 1.5 kg", "origin": "Germany", "st": "Chilled", "cat": "Cheese", "ph": "em-european-cream-cheese"},
+ {"name": "Camembert Soft White Cheese", "brand": "Emborg", "pack": "12 × 125 g", "origin": "Denmark", "st": "Chilled", "cat": "Cheese", "ph": "em-creamy-camembert"},
+ {"name": "Brie White Cheese", "brand": "Emborg", "pack": "12 × 125 g", "origin": "Denmark", "st": "Chilled", "cat": "Cheese", "ph": "em-brie-cheese"},
+ {"name": "Havarti Cheese", "brand": "Emborg", "pack": "12 × 200 g", "origin": "Germany", "st": "Chilled", "cat": "Cheese", "ph": "em-havarti"},
+ {"name": "Danablu Cheese", "brand": "Emborg", "pack": "10 × 100 g", "origin": "Denmark", "st": "Chilled", "cat": "Cheese", "ph": "em-danablu-cheese"},
+ {"name": "Cheddar Cheese, Mild White", "brand": "Emborg", "pack": "16 × 200 g", "origin": "Great Britain", "st": "Chilled", "cat": "Cheese", "ph": "em-natural-cheddar-block"},
+ {"name": "Cheddar Cheese, Red", "brand": "Emborg", "pack": "16 × 200 g", "origin": "Great Britain", "st": "Chilled", "cat": "Cheese", "ph": "em-red-cheddar-block"},
+ {"name": "Cheese Triangles Portion", "brand": "Emborg", "pack": "16 × 140 g", "origin": "Austria", "st": "Chilled", "cat": "Cheese", "ph": "em-cheese-triangles"},
+ {"name": "Gouda Wedge", "brand": "Emborg", "pack": "12 × 200 g", "origin": "Austria", "st": "Chilled", "cat": "Cheese", "ph": "em-natural-gouda-block"},
+ {"name": "Greek Style Feta Cheese", "brand": "Emborg", "pack": "10 × 200 g", "origin": "Germany", "st": "Chilled", "cat": "Cheese", "ph": "em-greek-style-cheese-block"},
+ {"name": "Greek Style Feta Cheese with Olives & Herbs", "brand": "Emborg", "pack": "6 × 300 g", "origin": "Germany", "st": "Chilled", "cat": "Cheese", "img": "greek-style-cheese-with-herbs-6-x-300g.webp"},
+ {"name": "Gran Amici, Grated", "brand": "Emborg", "pack": "10 × 1 kg", "origin": "Netherlands", "st": "Chilled", "cat": "Cheese", "ph": ""},
+ {"name": "UGO Strawberry Milk Dessert 0.1% fat", "brand": "Emborg", "pack": "20 × 100 g", "origin": "Germany", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-ugo-strawberry"},
+ {"name": "UGO Raspberry Milk Dessert 0.1% fat", "brand": "Emborg", "pack": "20 × 100 g", "origin": "Germany", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-ugo-raspberry"},
+ {"name": "UGO Peach Passion Milk Dessert 0.1% fat", "brand": "Emborg", "pack": "20 × 100 g", "origin": "Germany", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-ugo-peach-passion"},
+ {"name": "Yogurt Natural 3.5% fat", "brand": "Emborg", "pack": "12 × 1 L", "origin": "Germany", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-natural-yogurt"},
+ {"name": "Cook & Whip UHT", "brand": "Emborg", "pack": "6 × 1 L", "origin": "Spain", "st": "Chilled", "cat": "Cream and yogurt", "ph": ""},
+ {"name": "Whip Topping UHT", "brand": "Emborg", "pack": "6 × 1 L", "origin": "Spain", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-whip-topping"},
+ {"name": "Culinary Cooking, UHT", "brand": "Emborg", "pack": "6 × 1 L", "origin": "Spain", "st": "Chilled", "cat": "Cream and yogurt", "ph": ""},
+ {"name": "Cooking Cream 20% fat UHT", "brand": "Emborg", "pack": "12 × 1 L", "origin": "Germany", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-cooking-cream"},
+ {"name": "Cooking Cream 15% fat UHT", "brand": "Emborg", "pack": "12 × 1 L", "origin": "Germany", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-cooking-cream"},
+ {"name": "Cooking Cream 20% fat UHT", "brand": "Emborg", "pack": "27 × 200 g", "origin": "Denmark", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-cooking-cream"},
+ {"name": "Whipping Cream 35.1% fat UHT", "brand": "Emborg", "pack": "12 × 1 L", "origin": "Germany", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-whipping-cream"},
+ {"name": "Whipping Cream 35.1% fat UHT", "brand": "Emborg", "pack": "27 × 200 ml", "origin": "Denmark", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-whipping-cream"},
+ {"name": "Whipped Cream 29% fat, sweetened in Spray Can", "brand": "Emborg", "pack": "12 × 250 g", "origin": "Belgium", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-whipped-cream-spray"},
+ {"name": "Whipped Cream 29% fat, sweetened in Spray Can", "brand": "Emborg", "pack": "12 × 500 g", "origin": "Belgium", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-whipped-cream-spray"},
+ {"name": "Perfect Pasta", "brand": "Emborg", "pack": "10 × 1 L", "origin": "Italy", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-perfect-pasta-cream"},
+ {"name": "Sour Cream No Gelatine 24% fat", "brand": "Emborg", "pack": "12 × 1 L", "origin": "Germany", "st": "Chilled", "cat": "Cream and yogurt", "ph": "em-rich-sour-cream"},
+ {"name": "Strawberries", "brand": "Emborg", "pack": "24 × 450 g", "origin": "Poland", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-strawberries"},
+ {"name": "Blueberries and Strawberries", "brand": "Emborg", "pack": "20 × 400 g", "origin": "Poland", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-blueberries-strawberries"},
+ {"name": "Blueberries", "brand": "Emborg", "pack": "20 × 400 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-blueberries"},
+ {"name": "Sweet Corn", "brand": "Emborg", "pack": "24 × 450 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-sweet-corn"},
+ {"name": "Chopped Spinach", "brand": "Emborg", "pack": "24 × 450 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-chopped-spinach"},
+ {"name": "French Fries, Shoestring", "brand": "Emborg", "pack": "8 × 1 kg", "origin": "Denmark", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-shoestring-french-fries"},
+ {"name": "French Fries, Straight cut", "brand": "Emborg", "pack": "10 × 1 kg", "origin": "Denmark", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-straight-cut-french-fries"},
+ {"name": "French Fries, Crinkle cut", "brand": "Emborg", "pack": "8 × 1 kg", "origin": "Denmark", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-crinkle-cut-fries"},
+ {"name": "French Fries, Straight cut", "brand": "Emborg", "pack": "10 × 1 kg", "origin": "India", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-straight-cut-french-fries"},
+ {"name": "French Fries, Straight cut", "brand": "Emborg", "pack": "4 × 2.5 kg", "origin": "India", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-straight-cut-french-fries"},
+ {"name": "Mixed Vegetables", "brand": "Emborg", "pack": "24 × 450 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-mixed-vegetables"},
+ {"name": "Peas and Carrots, Diced", "brand": "Emborg", "pack": "24 × 450 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-peas-carrots"},
+ {"name": "Broccoli Mix", "brand": "Emborg", "pack": "12 × 450 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-broccoli-mix"},
+ {"name": "Garden Peas", "brand": "Emborg", "pack": "24 × 450 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-frozen-green-peas"},
+ {"name": "Sliced Mushrooms", "brand": "Emborg", "pack": "12 × 450 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-sliced-mushrooms"},
+ {"name": "Garden Mix", "brand": "Emborg", "pack": "24 × 450 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-garden-mix"},
+ {"name": "Oriental Mix", "brand": "Emborg", "pack": "12 × 450 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": ""},
+ {"name": "Malaysian Wok Mix", "brand": "Emborg", "pack": "12 × 450 g", "origin": "Belgium", "st": "Frozen", "cat": "Frozen vegetables and fruit", "ph": "em-malaysian-wokmix"},
+ {"name": "Portion Butter Unsalted", "brand": "Emborg", "pack": "200 × 8 g", "origin": "Netherlands", "st": "Chilled", "cat": "Butter", "ph": "em-unsalted-butter"},
+ {"name": "Portion Butter Salted", "brand": "Emborg", "pack": "200 × 8 g", "origin": "Netherlands", "st": "Chilled", "cat": "Butter", "ph": "em-salted-butter"},
+ {"name": "Butter unsalted", "brand": "Emborg", "pack": "20 × 200 g", "origin": "Belgium", "st": "Chilled", "cat": "Butter", "ph": "em-unsalted-butter"},
+ {"name": "Butter salted", "brand": "Emborg", "pack": "20 × 200 g", "origin": "Belgium", "st": "Chilled", "cat": "Butter", "ph": "em-salted-butter"},
+ {"name": "Butter unsalted", "brand": "Emborg", "pack": "8 × 1 kg", "origin": "Belgium", "st": "Chilled", "cat": "Butter", "ph": "em-unsalted-butter"},
+ {"name": "Cook & Bake, Unsalted", "brand": "Emborg", "pack": "20 × 200 g", "origin": "Belgium", "st": "Chilled", "cat": "Butter", "ph": "em-cook-and-bake"},
+ {"name": "Butter unsalted", "brand": "Emborg", "pack": "24 × 400 g", "origin": "Belgium", "st": "Chilled", "cat": "Butter", "ph": "em-unsalted-butter"},
+ {"name": "Full Cream Milk UHT 3.5% fat", "brand": "Emborg", "pack": "12 × 1 L", "origin": "Poland", "st": "Chilled", "cat": "Milk", "ph": "em-full-cream-milk"},
+ {"name": "Apples", "brand": "", "pack": "", "origin": "South Africa", "st": "Fresh", "cat": "Fresh fruit", "ph": "apples"},
+ {"name": "Oranges", "brand": "", "pack": "", "origin": "South Africa, Egypt", "st": "Fresh", "cat": "Fresh fruit", "ph": "oranges"},
+ {"name": "Carrots", "brand": "Sumich", "pack": "", "origin": "Australia", "st": "Fresh", "cat": "Australian vegetables and oil", "ph": "carrots"},
+ {"name": "Cabbage Green", "brand": "Sumich", "pack": "", "origin": "Australia", "st": "Fresh", "cat": "Australian vegetables and oil", "ph": ""},
+ {"name": "Cabbage Red", "brand": "Sumich", "pack": "", "origin": "Australia", "st": "Fresh", "cat": "Australian vegetables and oil", "ph": ""},
+ {"name": "Olive oil", "brand": "Sumich", "pack": "12 × 500 ml", "origin": "Australia", "st": "Dry", "cat": "Australian vegetables and oil", "ph": ""},
+ {"name": "Olive oil", "brand": "Sumich", "pack": "4 × 3 L", "origin": "Australia", "st": "Dry", "cat": "Australian vegetables and oil", "ph": ""}
 ].sort((a,b)=>a.name.localeCompare(b.name)||(a.pack||'').localeCompare(b.pack||'',undefined,{numeric:true}));
 const PHOTO='assets/photos/';
 const pic=(f,alt,pos='50% 50%')=>`<div class="ph pic"><img src="${PHOTO+f}.webp" alt="Sample photo: ${alt}" style="object-position:${pos}"></div>`;
@@ -1070,7 +1182,7 @@ const tabs=(id,label,items,cls='')=>`<div class="tabs ${cls}"><div role="tablist
   ${items.map((t,i)=>`<div role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" tabindex="0"${i?' hidden':''}>${t.body}</div>`).join('')}</div>`;
 const carousel=(label,head,slides)=>`<div class="car" role="region" aria-roledescription="carousel" aria-label="${label}"><div class="top">${head}<div class="ctl"><span class="cnt" aria-live="polite"></span><button type="button" class="prev" aria-label="Previous">${ARR(0)}</button><button type="button" class="next" aria-label="Next">${ARR(1)}</button></div></div>
   <div class="track" tabindex="0" aria-label="${label}, scroll sideways">${slides.join('')}</div><div class="prog" aria-hidden="true"><i></i></div></div>`;
-const outlet=V=>`<div class="outlet"><div class="w"><img src="${MP}" alt="Meatplus Foods"><span>Shopping for home? Visit the Meatplus outlet in Malé.</span><span>Open today ${x('[HOURS TODAY]')}</span><a class="lnk" ${L('contact','&to=outlets')}>Find the outlet</a></div></div>`;
+const outlet=V=>`<div class="outlet"><div class="w"><img src="${MP}" alt="Meatplus Foods"><span>Shopping for home? Visit the Meatplus outlet in Malé.</span><span>Open today ${'8:30 am to 5 pm'}</span><a class="lnk" ${L('contact','&to=outlets')}>Find the outlet</a></div></div>`;
 const footer=V=>`<footer class="ft"><div class="w"><div class="cols">
   <div><div class="lpair"><img class="sl" src="${LOGO_W}" alt="Sealink Pvt Ltd"><i class="lsep" aria-hidden="true"></i><img class="mp" src="${MP_N}" alt="Meatplus Foods, Sealink’s trading brand"></div><p style="margin-top:26px">Head office<br>G. Fanas, 5th floor, Ameenee Magu, Malé</p></div>
   <div><h4>Contact</h4><p>+960 333 2933<br>WhatsApp ${x('[NUMBER]')}<br>Viber ${x('[NUMBER]')}</p></div>
@@ -1082,14 +1194,8 @@ function home(V){
   const hero = `<section class="hero"><div class="w"><div>
         <h1>A family business bringing food to the Maldives since 1994.</h1>
         <p class="who">Sealink began as a small family business in Malé, and it is still family owned. We import fresh, chilled and frozen food for resorts, hotels and restaurants, and for home shoppers at Meatplus in Malé.</p>
+        <p style="margin-top:28px"><a class="lnk" ${L('about')}>About Sealink</a></p>
       </div>${pic(...HERO[V])}</div></section>`;
-  /* family: dark navy split */
-  const family = `<section class="dark"><div class="w row2">
-     <div><h2>Still owned by the family that started it.</h2>
-       <p class="intro">The family that started Sealink in 1994 still owns it.</p>
-       <p style="margin-top:32px"><a class="lnk" ${L('about')}>About Sealink</a></p></div>
-     ${pic('warehouse-team','warehouse team at work','50% 55%')}
-   </div></section>`;
   /* range: three static columns, one per storage type (view only, no tabs) */
   const pick=(st,names)=>names.map(n=>PRODUCTS.find(p=>p.st===st&&p.name.startsWith(n))).filter(Boolean);
   const tile=p=>`<a class="tile" ${L('product','&i='+PRODUCTS.indexOf(p))}><span class="im"><img src="${pimg(p)}" alt="" loading="lazy"></span><span class="tb2"><small>${p.brand}</small>${p.name.split(',')[0]}</span></a>`;
@@ -1118,7 +1224,7 @@ function home(V){
      <div class="top2"><div><h2>The producers behind our range.</h2></div><a class="lnk" ${L('brands')}>See our brands</a></div>
      ${partnerTiles()}
    </div></section>`;
-  return header(V,'home')+`<main>${hero}${mpSection()}${family}${range}${customers}${partners}</main>`+footer(V);
+  return header(V,'home')+`<main>${hero}${mpSection()}${range}${customers}${partners}</main>`+footer(V);
 }
 const partnerTiles=()=>`<div class="logos">${PARTNERS.slice().sort((a,b)=>a.since-b.since).map(p=>`<a class="logo-t" ${L('brands')}><span class="lg${p.dark?' dk':''}"${p.dark?' style="background:var(--n)"':''}><img src="${lg(p)}" alt="${p.name}"></span><span><b>${p.name}, ${p.country}</b><span class="since2">Since ${p.since}</span></span></a>`).join('')}</div>`;
 /* Meatplus: right under the hero, new logo */
@@ -1126,70 +1232,75 @@ const mpSection=()=>`<section class="mpg" aria-labelledby="mp-h"><div class="w">
    <div class="mpg-in"><div class="txt"><img class="mpg-logo" src="${MP}" alt="Meatplus Foods">
      <h2 id="mp-h">Most people in the Maldives know us as Meatplus.</h2>
      <p>Meatplus is Sealink’s trading brand, with an outlet in Malé. Anyone can walk in and shop: fruit and vegetables, cheese, butter, cream and milk.</p>
-     <p class="open">Open today ${x('[HOURS TODAY]')}</p>
+     <p class="open">Open today ${'8:30 am to 5 pm'}</p>
      <div class="acts"><a class="btn" ${L('contact','&to=outlets')}>Find the outlet</a></div></div>
      ${pic('apples-oranges','apples and oranges','50% 50%')}</div>
  </div></section>`;
 
 function card(p,V){
   const src = p.img ? IMG+p.img : p.ph && !p.ph.startsWith('X:') ? IMG+p.ph+'.webp' : '';
-  const img = src ? `<img src="${src}" alt="${p.brand} ${p.name}, ${p.pack||''}" loading="lazy">` : `<div class="nph"><b>${p.brand}</b><span>Pack photo to come</span></div>`;
-  const pack = (p.pack || '[PACK]') + (p.origin ? ' · '+p.origin : '');
-  const st = `<p class="st">${p.st}</p>`;
-  const meta = `<div class="meta"><p class="br">${p.brand}</p><h3>${p.name}</h3><div class="chips"><span class="pk">${pack}</span>${st.replace('<p','<span').replace('</p>','</span>')}</div></div>`;
-  return `<article class="card"><div class="img">${img}</div>${meta}<button class="add${p.inq?' in':''}" type="button">${p.inq?'Added to quote':'Add to quote'}</button></article>`;
+  const img = src ? `<img src="${src}" alt="" loading="lazy">` : `<div class="nph"><b>${p.brand||p.cat}</b><span>Photo to come</span></div>`;
+  const pack = [p.pack,p.origin].filter(Boolean).join(' · ');
+  const st = p.st==='Dry'?'Dry store':p.st;
+  return `<article class="pc" data-i="${PRODUCTS.indexOf(p)}" tabindex="0" aria-label="${p.brand?p.brand+' ':''}${p.name}${p.pack?', '+p.pack:''}: view details"><div class="pc-im">${img}</div><div class="pc-tx">${p.brand?`<span class="pc-br">${p.brand}</span>`:''}<h3>${p.name}</h3>${pack?`<span class="pc-pk">${pack}</span>`:''}<span class="pc-st" style="--c:var(--st-${p.st})"><i></i>${st}</span></div></article>`;
 }
 function products(V){
-  const tabs = ['All','Frozen','Chilled','Fresh'].map((s,i)=>`<button type="button" class="stg${i===0?' on':''}" data-st="${i?s:''}" aria-pressed="${i===0}">${s}</button>`).join('');
-  const chk=(g,l)=>`<label><input type="checkbox" data-g="${g}" value="${l}"> ${l}</label>`;
   return header(V,'products')+`<main>
    <section class="phero"><div class="w">
      <div class="ptitle"><h1>Products</h1><span class="pbar" aria-hidden="true"></span><a class="pmpl" ${L('contact','&to=outlets')}><img src="${MP}" alt="Meatplus Foods outlet"></a></div>
-     <p class="pintro">Resorts, hotels and restaurants buy by the case: add products to your quote list and we’ll send you prices. Shopping for home? Visit the Meatplus outlet.</p>
-     <form class="search" role="search" onsubmit="return false"><label class="q">${ICO_S}<input type="search" id="pq" placeholder="Search products, brands or codes" aria-label="Search products"></label><button class="go" type="submit">Search</button></form>
+     <p class="pintro">Resorts, hotels and restaurants buy by the case: send us a quote request and we’ll send you prices. Shopping for home? Visit the Meatplus outlet.</p>
    </div></section>
-   <div class="stabs"><div class="w" role="group" aria-label="Storage">${tabs}</div></div>
-   <div class="w pbody" id="plist">
-     <aside class="filters" aria-label="Filters">
-       <h3>Type</h3>${['Frozen','Chilled','Fresh'].map(s=>chk('st',s)).join('')}
-       <h3>Category</h3>${CATS.map(c=>chk('cat',c)).join('')}
-       <h3>Brand</h3>${['Emborg','Sumich','IOEC'].map(b=>chk('brand',b)).join('')}
-     </aside>
-     <div class="res">
-       <div class="rbar"><b class="pcount" aria-live="polite">${PRODUCTS.length} products</b><button class="fbtn" type="button">Filters</button><span class="sort">Sort: A to Z</span></div>
-       <div class="grid"></div>
+   <div class="w pl" id="plist">
+     <aside class="pl-f" aria-label="Filters"><div class="pl-fin"></div></aside>
+     <div class="pl-res">
+       <div class="rbar"><span class="pcount" aria-live="polite"></span><button class="pl-fbtn" type="button" aria-expanded="false">Filters</button><span class="sort">Sort: A to Z</span></div>
+       <div class="pl-act"></div>
+       <div class="pl-grid"></div>
        <div class="nores" hidden><p></p></div>
        <nav class="pager" aria-label="Product pages"></nav>
      </div>
    </div>
-   <div class="qbar"><div class="w"><b>Your quote list</b><span class="n">3 items</span><a class="btn" ${L('contact','&to=quote')}>Send quote request</a></div></div>
   </main>`+footer(V);
 }
 /* Products list: storage pills, filters and search narrow the list; 20 per page */
 const PER=20;
 function wireProducts(el){
   const root=el.querySelector('#plist'); if(!root)return;
-  const grid=root.querySelector('.grid'),pager=root.querySelector('.pager'),cnt=root.querySelector('.pcount'),nores=root.querySelector('.nores'),q=el.querySelector('#pq');
-  const pills=[...el.querySelectorAll('.stabs .stg')];
-  let page=1,pill='';
+  const fin=root.querySelector('.pl-fin'),grid=root.querySelector('.pl-grid'),pager=root.querySelector('.pager'),cnt=root.querySelector('.pcount'),nores=root.querySelector('.nores'),act=root.querySelector('.pl-act'),fbtn=root.querySelector('.pl-fbtn'),aside=root.querySelector('.pl-f');
+  const S={st:[],cat:[],brand:[],q:''};let page=1;
+  const STS=['Frozen','Chilled','Fresh','Dry'].filter(v=>PRODUCTS.some(p=>p.st===v)),BRS=[...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))];
+  const lab=v=>v==='Dry'?'Dry store':v;
   const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const list=()=>{const on=g=>[...root.querySelectorAll(`input[data-g=${g}]:checked`)].map(i=>i.value);
-    const st=on('st'),cat=on('cat'),br=on('brand'),t=(q&&q.value||'').trim().toLowerCase();
-    return PRODUCTS.filter(p=>(!pill||p.st===pill)&&(!st.length||st.includes(p.st))&&(!cat.length||cat.includes(p.cat))&&(!br.length||br.includes(p.brand))&&(!t||(p.name+' '+p.brand+' '+p.cat+' '+(p.pack||'')).toLowerCase().includes(t)))};
+  const n=(k,v)=>PRODUCTS.filter(p=>p[k]===v).length;
+  const list=()=>{const t=S.q.trim().toLowerCase();return PRODUCTS.filter(p=>(!S.st.length||S.st.includes(p.st))&&(!S.cat.length||S.cat.includes(p.cat))&&(!S.brand.length||S.brand.includes(p.brand))&&(!t||(p.name+' '+p.brand+' '+p.cat+' '+(p.pack||'')+' '+(p.origin||'')).toLowerCase().includes(t)))};
+  const row=(k,v)=>{const on=S[k].includes(v);return `<button type="button" class="pl-row${on?' on':''}" data-tg="${k}|${v}" aria-pressed="${on}"><span class="ck" aria-hidden="true"></span><span class="nm">${v}</span><span class="c">${n(k,v)}</span></button>`};
+  const chip=v=>{const on=S.st.includes(v);return `<button type="button" class="pl-chip${on?' on':''}" data-tg="st|${v}" aria-pressed="${on}" style="--c:var(--st-${v})"><i></i>${lab(v)}</button>`};
+  const side=()=>{const any=S.st.length||S.cat.length||S.brand.length||S.q;
+    fin.innerHTML=`<label class="pl-q">${ICO_S}<input type="search" id="pq" placeholder="Search products" aria-label="Search products" value="${esc(S.q)}"></label>
+      <div class="pl-g"><h3>Storage</h3><div class="pl-chips">${STS.map(chip).join('')}</div></div>
+      <div class="pl-g"><h3>Category</h3>${CATS.map(c=>row('cat',c)).join('')}</div>
+      <div class="pl-g"><h3>Brand</h3>${BRS.map(b=>row('brand',b)).join('')}</div>
+      ${any?'<button type="button" class="pl-clr" data-clear>Clear all filters</button>':''}`};
   const draw=scroll=>{const all=list(),pages=Math.max(1,Math.ceil(all.length/PER));page=Math.min(page,pages);
     grid.innerHTML=all.slice((page-1)*PER,page*PER).map(p=>card(p,'paper')).join('');
     cnt.textContent=`${all.length} product${all.length===1?'':'s'}`+(pages>1?` · page ${page} of ${pages}`:'');
+    const a=[...S.st.map(v=>['st',v]),...S.cat.map(v=>['cat',v]),...S.brand.map(v=>['brand',v])];
+    act.innerHTML=a.map(([k,v])=>`<button type="button" data-tg="${k}|${v}" aria-label="Remove filter ${lab(v)}">${lab(v)}<span aria-hidden="true">×</span></button>`).join('');
+    act.hidden=!a.length;
     nores.hidden=all.length>0;
-    if(!all.length)nores.querySelector('p').innerHTML=`No results${q&&q.value.trim()?` for ‘${esc(q.value.trim())}’`:''}. Try another word or a category, or ask us on WhatsApp. We may be able to bring it in.`;
-    const b=(n,l,lab,dis,cur)=>`<button type="button" data-pg="${n}"${dis?' disabled':''}${cur?' aria-current="page"':''}${lab?` aria-label="${lab}"`:''}>${l}</button>`;
+    if(!all.length)nores.querySelector('p').innerHTML=`No results${S.q.trim()?` for ‘${esc(S.q.trim())}’`:''}. Try another word or clear a filter, or ask us on WhatsApp. We may be able to bring it in.`;
+    const b=(n,l,lb,dis,cur)=>`<button type="button" data-pg="${n}"${dis?' disabled':''}${cur?' aria-current="page"':''}${lb?` aria-label="${lb}"`:''}>${l}</button>`;
     pager.hidden=pages<2;
     pager.innerHTML=pages<2?'':b(page-1,ARR(0)+'<span>Previous</span>','Previous page',page===1)+`<span class="nums2">${Array.from({length:pages},(_,i)=>b(i+1,i+1,'Page '+(i+1),0,i+1===page)).join('')}</span>`+b(page+1,'<span>Next</span>'+ARR(1),'Next page',page===pages);
     if(scroll){const hd=el.querySelector('.hd');scrollTo({top:root.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-12,behavior:RM.matches?'auto':'smooth'})}};
-  pager.addEventListener('click',e=>{const t=e.target.closest('[data-pg]');if(!t||t.disabled)return;page=+t.dataset.pg;draw(true)});
-  root.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')){page=1;draw()}});
-  pills.forEach(b=>b.addEventListener('click',()=>{pill=b.dataset.st;pills.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});page=1;draw()}));
-  if(q){q.addEventListener('input',()=>{page=1;draw()});q.form.addEventListener('submit',()=>{page=1;draw(true)})}
-  draw();
+  const redraw=()=>{page=1;side();draw()};
+  root.addEventListener('click',e=>{
+    const t=e.target.closest('[data-tg]');if(t){const [k,v]=t.dataset.tg.split('|');S[k]=S[k].includes(v)?S[k].filter(x=>x!==v):[...S[k],v];redraw();return}
+    if(e.target.closest('[data-clear]')){S.st=[];S.cat=[];S.brand=[];S.q='';redraw();return}
+    const pg=e.target.closest('.pager [data-pg]');if(pg&&!pg.disabled){page=+pg.dataset.pg;draw(true)}});
+  fin.addEventListener('input',e=>{if(e.target.id==='pq'){S.q=e.target.value;page=1;draw();const any=S.st.length||S.cat.length||S.brand.length||S.q;const c=fin.querySelector('.pl-clr');if(!!c!==!!any){const pos=e.target.selectionStart;side();const q=fin.querySelector('#pq');q.focus();q.setSelectionRange(pos,pos)}}});
+  fbtn.addEventListener('click',()=>{const o=aside.classList.toggle('open');fbtn.setAttribute('aria-expanded',o)});
+  side();draw();
 }
 /* IOEC is a fruit supplier, not a brand: a full-width callout on the Brands page */
 const ioec=()=>{const p=PARTNERS.find(q=>q.name==='IOEC');return `<section class="ioec" aria-labelledby="ioec-h"><div class="w">
@@ -1294,8 +1405,7 @@ function about(V){
      <div class="people2">
        ${person('Reena Moosa','Managing Director','2006',['Reena oversees the Finance and Accounts Department.','Before joining Sealink she worked in human resources at Malé Water and Sewerage Company (MWSC) for five years. She holds a Bachelor of Commerce (Small Business Management) from Curtin University of Technology, Australia.'])}
        ${person('Dheena Moosa','Director, Operations, Sales and Marketing','2009',['Dheena oversees the Operations, Sales and Marketing Department.','Before joining Sealink she worked in the government sector for over six years, on national planning and development and on social protection in the Maldives. She served three years on the board of the Maldives Pension Administration Office, representing the private sector. She holds a Master of Development Economics from the Australian National University and a Bachelor of Commerce (Economics and Management) from Curtin University of Technology, Australia.'])}
-     </div>
-     <p class="owners">Founder Moosa Hassan is still a shareholder, with Shaazly Shafeeg, Zeena Moosa and Lubna Moosa. They do not work in the daily running of the company.</p></div></section>
+     </div></div></section>
    <section class="pz"><div class="w row2">
      <div><h2>Who we supply</h2>
        <p class="intro">We supply resort and hotel kitchens, restaurants and caterers, and people who shop at Meatplus. When customers ask for something we don’t stock, we try to bring it in.</p>
@@ -1311,20 +1421,20 @@ function about(V){
 }
 
 function contact(V){
-  const GMAPS='https://www.google.com/maps/search/?api=1&query=Meatplus+Mal%C3%A9+Maldives';
+  const GMAPS='https://maps.app.goo.gl/iQtJdoMqM1ZvqXvZ9', GEMBED='https://maps.google.com/maps?q=4.1715321,73.5096646&z=17&output=embed';
   return header(V,'contact')+`<main>
    <section class="ab-top ct-top"><div class="w"><h1>Call, message or visit us in Malé.</h1>
      <p class="intro">To shop for home, visit the Meatplus outlet. Buying for a resort, hotel or restaurant? Send us a quote request below.</p></div></section>
    <section class="mpo" id="outlets"><div class="w"><div class="mpo-card">
      <div class="mpo-info"><img class="mpo-logo" src="${MP}" alt="Meatplus Foods">
-       <h2>${x('[OUTLET NAME]')}</h2>
+       <h2>Meatplus Maldives</h2>
        <p class="mpo-lede">Meatplus is Sealink’s trading brand. Anyone can walk in and shop.</p>
-       ${facts([[fi('pin','Address'),x('[OUTLET ADDRESS, MALÉ]')],[fi('phone','Phone'),x('[OUTLET PHONE]')],[fi('clock','Open today'),x('[HOURS TODAY]')]])}
+       ${facts([[fi('pin','Address'),'5th floor, G. Fanas, Ameenee Magu, Malé'],[fi('phone','Phone'),'<a href="tel:+9607900198">790 0198</a>'],[fi('clock','Open today'),'8:30 am to 5 pm']])}
        <details class="acc"><summary>Opening hours by day</summary><div><p>${x('[OPENING HOURS BY DAY]')}</p></div></details>
-       <div class="acts"><a class="btn" href="${GMAPS}" target="_blank" rel="noopener">Get directions</a><a class="btn s" href="#">Call the outlet</a></div></div>
+       <div class="acts"><a class="btn" href="${GMAPS}" target="_blank" rel="noopener">Get directions</a><a class="btn s" href="tel:+9607900198">Call the outlet</a></div></div>
      <div class="mpo-media">
-       <div class="ph mpo-photo">${x('[OUTLET PHOTO]')}</div>
-       <div class="ph map mpo-map"><i class="pin" aria-hidden="true"></i><span class="mlab">${x('[MAP: outlet location]')}</span><a class="lnk" href="${GMAPS}" target="_blank" rel="noopener">Open in Google Maps</a></div>
+       <div class="ph pic mpo-photo"><img src="${PHOTO}meatplus-outlet.webp" style="object-position:28% 50%" alt="The Meatplus Foods outlet in Malé, with its green front"></div>
+       <div class="ph map mpo-map"><iframe class="mpo-gmap" src="${GEMBED}" title="Map: Meatplus outlet in Malé" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="lnk" href="${GMAPS}" target="_blank" rel="noopener">Open in Google Maps</a></div>
      </div>
    </div></div></section>
    <section class="pz band"><div class="w split">
@@ -1338,15 +1448,6 @@ function contact(V){
        <p class="alt">Prefer to message? WhatsApp ${x('[NUMBER]')}, Viber ${x('[NUMBER]')}, or call ${PHONE}.</p></div>
      ${quoteForm()}
    </div></section>
-   <section class="fband" style="margin-top:0"><div class="w">
-     <div class="side"><h2>Write to us</h2><p>Questions about our brands, the Meatplus outlet or working at Sealink.</p></div>
-     <form class="fform" onsubmit="return false" aria-label="Contact form">
-       ${field('Your name')}${field('Phone or WhatsApp','tel')}
-       ${field('Email','email','','(optional)')}${field('Topic',['Brands and partners','Meatplus outlet','Careers','Something else'])}
-       ${field('Message','area','full')}
-       <div class="send full"><button class="btn" type="button">Send message</button></div>
-     </form>
-   </div></section>
   </main>`+footer(V);
 }
 
@@ -1354,21 +1455,25 @@ const DEFAULT_PRODUCT=()=>Math.max(0,PRODUCTS.findIndex(p=>p.name.startsWith('Cr
 const pimg=p=>p.img?IMG+p.img:p.ph?IMG+p.ph+'.webp':'';
 function product(V,s){
   const i=PRODUCTS[s&&s.i]?s.i:DEFAULT_PRODUCT(), p=PRODUCTS[i], src=pimg(p);
-  const rel=PRODUCTS.map((q,j)=>[q,j]).filter(([q,j])=>j!==i&&q.cat===p.cat&&q.name!==p.name).slice(0,4);
+  /* only the fields in the client sheet: product, brand, origin, packing (+ its group as category) */
+  const sib=PRODUCTS.map((q,j)=>[q,j]).filter(([q])=>q.name===p.name&&q.brand===p.brand&&q.pack);
+  const rel=PRODUCTS.map((q,j)=>[q,j]).filter(([q,j])=>q.cat===p.cat&&q.name!==p.name).filter(([q],k,a)=>a.findIndex(([r])=>r.name===q.name)===k).slice(0,4);
+  const packs=sib.length>1
+    ?`<div class="pd-packs" role="group" aria-label="Pack sizes">${sib.map(([q,j])=>`<button type="button" data-pk="${j}" class="${j===i?'on':''}" aria-pressed="${j===i}">${q.pack}${sib.filter(([r])=>r.pack===q.pack).length>1&&q.origin?` · ${q.origin}`:''}</button>`).join('')}</div>`
+    :p.pack?`<p class="pd-v">${p.pack}</p>`:'';
+  const spec=[packs?[sib.length>1?'Pack sizes':'Pack size',packs]:null,p.origin||sib.some(([q])=>q.origin)?['Origin',`<p class="pd-v pd-or">${p.origin||''}</p>`]:null,['Category',`<p class="pd-v"><a ${L('products')}>${p.cat}</a></p>`]].filter(Boolean);
   return header(V,'products')+`<main>
-   <div class="w crumbs"><a ${L('products')}>Products</a> / ${p.cat} / ${p.name}</div>
-   <section class="w pd">
-     <div class="shot">${src?`<img src="${src}" alt="${p.brand} ${p.name}, ${p.pack||''}">`:`<div class="none"><b>${p.brand}</b>Pack photo to come</div>`}</div>
-     <div>
-       <p class="br">${p.brand}</p><h1>${p.name}</h1>
-       <div class="chips"><span>${p.pack||x('[PACK]')}</span><span class="tag-st">${p.st}</span></div>
-       <p class="desc">${x('[DESCRIPTION: 2–3 lines]')}</p>
-       <div class="acts"><button class="btn" type="button">Add to quote</button><a class="btn s" ${L('contact')}>Ask us</a></div>
-       <p class="pnote">We send prices with your quote.</p>
-       ${facts([['Pack size',p.pack||x('[PACK]')],['Origin',p.origin||x('[ORIGIN]')],['Storage',`${p.st}, ${x('[STORAGE TEMPERATURE]')}`],['Category',p.cat],['Product code',x('[SKU CODE]')],['Shelf life',x('[SHELF LIFE]')],['Halal',x('[HALAL STATUS]')],['Spec sheet',x('[SPEC SHEET PDF]')]])}
+   <div class="w crumbs"><a ${L('products')}>Products</a> / ${p.cat}</div>
+   <section class="w pd2">
+     <div class="pd-shot">${src?`<img src="${src}" alt="${p.brand?p.brand+' ':''}${p.name}${p.pack?', '+p.pack:''}">`:`<div class="pd-none"><b>${p.brand||p.cat}</b><span>Photo to come</span></div>`}</div>
+     <div class="pd-info">
+       ${p.brand?`<p class="pd-br">${p.brand}</p>`:''}<h1>${p.name}</h1>
+       <dl class="pd-spec">${spec.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+       <div class="pd-ask"><p>Prices depend on the quantity. Send us a quote request and we reply with prices.</p>
+         <div class="acts"><a class="btn" ${L('contact','&to=quote')}>Request a quote</a><a class="btn s" ${L('contact')}>Ask us</a></div></div>
      </div>
    </section>
-   ${rel.length?`<section class="sec last"><div class="w">${sh('More in '+p.cat.toLowerCase())}<div class="rel">${rel.map(([q])=>card(q,V)).join('')}</div></div></section>`:'<div class="sec last"></div>'}
+   ${rel.length?`<section class="sec last"><div class="w">${sh('More in '+p.cat.toLowerCase())}<div class="pl-grid pd-rel">${rel.map(([q])=>card(q,V)).join('')}</div></div></section>`:'<div class="sec last"></div>'}
   </main>`+footer(V);
 }
 
@@ -1477,11 +1582,19 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-set-v],[da
 /* final look: a product card's photo or name opens the product page */
 document.addEventListener('click',e=>{
   if(CUR.v!=='final')return;
-  const t=e.target.closest('#site .card .img,#site .card h3'); if(!t)return;
-  const c=t.closest('.card'), name=c.querySelector('h3').textContent, pk=(c.querySelector('.pk')||{}).textContent||'';
-  const i=PRODUCTS.findIndex(p=>p.name===name&&(!p.pack||pk.startsWith(p.pack)));
+  const t=e.target.closest('#site .pc'); if(!t)return;
+  const i=+t.dataset.i;
   if(i>=0)go({p:'product',i,to:null});
 });
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#site .pd-packs [data-pk]'); if(!b||b.classList.contains('on'))return;
+  const j=+b.dataset.pk, q=PRODUCTS[j], root=b.closest('.pd2');
+  b.parentNode.querySelectorAll('[data-pk]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+  const im=root.querySelector('.pd-shot img'), src=pimg(q); if(im&&src){im.src=src;im.alt=`${q.brand?q.brand+' ':''}${q.name}${q.pack?', '+q.pack:''}`}
+  const or=root.querySelector('.pd-or'); if(or)or.textContent=q.origin||'';
+  history.replaceState(null,'',location.pathname+location.search+'#'+location.hash.slice(1).replace(/([&]?)i=\d+/,'$1i='+j));
+});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('#site .pc');if(c&&e.key==='Enter')c.click()});
 addEventListener('hashchange',render); addEventListener('resize',()=>document.querySelectorAll('#site .tabs [role=tablist]').forEach(moveInd)); render();
 </script>
 </body>

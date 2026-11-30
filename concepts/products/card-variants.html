@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealink · product card variants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--n:#1B1464;--ink2:#2B2A3A;--soft:#5B5A6E;--line:#E3E4EA;--band:#F5F6F8;--tint:#E7EAF6;--r:#F03010;--rad:10px;
+  --chill:#235FBF;--frozen:#4F43B8;--fresh:#1E7343;--ease:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;color:var(--ink2);background:#fff;padding:48px clamp(20px,4vw,64px) 96px}
+h1{font-size:32px;font-weight:500;color:var(--n);letter-spacing:-.02em}
+.lede{color:var(--soft);margin-top:8px;max-width:70ch}
+section.v{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.vh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.vh h2{font-size:24px;font-weight:500;color:var(--n)}
+.vh .tag{font-size:13px;font-weight:600;color:#fff;background:var(--n);border-radius:999px;padding:3px 11px}
+.vh .tag.cur{background:var(--soft)}
+.why{margin-top:8px;color:var(--soft);max-width:80ch}
+.look{margin-top:14px;display:grid;gap:6px;font-size:15px;max-width:80ch}
+.look li{list-style:none;display:flex;gap:10px}
+.m{flex:none;width:22px;height:22px;border-radius:50%;background:var(--r);color:#fff;font-size:12px;font-weight:600;display:inline-grid;place-items:center}
+.m.ok{background:var(--fresh)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,280px));gap:24px;margin-top:28px}
+@media (max-width:900px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.pin{position:absolute;z-index:3}
+.card,.a-card,.b-card,.c-card{position:relative}
+img{display:block}
+
+/* CURRENT */
+.card{display:flex;flex-direction:column;border-radius:var(--rad)}
+.card .img{height:220px;display:flex;align-items:center;justify-content:center;padding:18px}
+.card .img img{max-height:184px;max-width:100%;object-fit:contain}
+.card .meta{padding:16px 18px 0;flex:1}
+.card .br{font-size:14px;color:var(--soft)}
+.card h3{font-size:17px;font-weight:500;color:var(--n);line-height:1.3}
+.card .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.card .chips span{font-size:13px;padding:3px 9px;border-radius:3px;background:var(--band)}
+.card .chips .st{background:var(--tint);color:var(--n);font-weight:500}
+.card .add{margin:16px 18px 18px;height:44px;border:1px solid #C9CBD8;border-radius:4px;background:#fff;color:var(--n);font:500 16px 'Instrument Sans';}
+
+/* A · SHELF */
+.a-card{display:flex;flex-direction:column;gap:14px}
+.a-img{position:relative;aspect-ratio:1/1;border-radius:var(--rad);background:var(--band);display:grid;place-items:center;overflow:hidden}
+.a-img img{width:78%;height:78%;object-fit:contain;transition:transform .5s var(--ease)}
+.a-card:hover .a-img img{transform:scale(1.04)}
+.a-st{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;background:#fff;color:var(--ink2);border-radius:999px;padding:4px 10px 4px 8px}
+.a-st i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.a-add{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--n);color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(27,20,100,.2)}
+.a-add.in{background:var(--fresh)}
+.a-br{font-size:13.5px;color:var(--soft)}
+.a-card h3{font-size:17px;font-weight:500;color:var(--n);line-height:1.3;margin-top:2px}
+.a-pk{font-size:14.5px;color:var(--soft);margin-top:6px}
+
+/* B · SPEC SHEET */
+.b-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;background:#fff}
+.b-band{height:4px;background:var(--c)}
+.b-img{height:190px;display:grid;place-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.b-img img{max-height:158px;max-width:100%;object-fit:contain}
+.b-body{padding:16px 18px 0;flex:1}
+.b-br{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.b-card h3{font-size:17px;font-weight:500;color:var(--n);line-height:1.3;margin-top:4px;min-height:2.6em}
+.b-spec{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:14px;font-size:14px}
+.b-spec dt{color:var(--soft)}
+.b-spec dd{color:var(--ink2);font-weight:500;display:flex;align-items:center;gap:6px}
+.b-spec dd i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.b-add{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:14px 18px;border:0;border-top:1px solid var(--line);background:#fff;color:var(--n);font:500 15.5px 'Instrument Sans';cursor:pointer;text-align:left}
+.b-add:hover{background:var(--band)}
+.b-add b{font-size:20px;font-weight:500}
+.b-add.in{background:var(--tint)}
+
+/* C · QUICK ADD (by the case) */
+.c-card{display:flex;flex-direction:column;border-radius:14px;background:var(--band);padding:12px;gap:12px}
+.c-img{aspect-ratio:4/3;border-radius:10px;background:#fff;display:grid;place-items:center}
+.c-img img{width:76%;height:82%;object-fit:contain}
+.c-body{padding:2px 6px 0;flex:1}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.c-br{font-size:13.5px;color:var(--soft)}
+.c-st{font-size:12.5px;font-weight:600;color:var(--c)}
+.c-card h3{font-size:17px;font-weight:500;color:var(--n);line-height:1.3;margin-top:4px}
+.c-pk{font-size:14px;color:var(--soft);margin-top:4px}
+.c-act{display:flex;gap:8px;align-items:center}
+.c-qty{display:flex;align-items:center;height:44px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.c-qty button{width:38px;height:42px;border:0;background:none;color:var(--n);font-size:18px;cursor:pointer}
+.c-qty span{min-width:42px;text-align:center;font-size:14px;color:var(--ink2)}
+.c-add{flex:1;height:44px;border-radius:999px;border:0;background:var(--n);color:#fff;font:500 15px 'Instrument Sans';cursor:pointer}
+.c-add.in{background:#fff;color:var(--n);box-shadow:inset 0 0 0 1px var(--n)}
+</style>
+</head>
+<body>
+<h1>Product card: 3 directions</h1>
+<p class="lede">Same three products in each direction: chilled cheese, frozen corn, fresh apples. Red numbers mark problems in the current card. Green numbers show where each direction fixes them. Click the add buttons to see the added state.</p>
+
+<!-- CURRENT -->
+<section class="v">
+  <div class="vh"><span class="tag cur">Now</span><h2>Current card</h2></div>
+  <ul class="look">
+    <li><span class="m">1</span>The photo floats in a big white space. The card has no edge, so the image and the text do not read as one item.</li>
+    <li><span class="m">2</span>The text starts further in than the photo, so the left edge is not straight.</li>
+    <li><span class="m">3</span>Two chips wrap onto two lines. Chilled looks the same as the pack size, but it is the most useful fact for a kitchen.</li>
+    <li><span class="m">4</span>A full-width outlined button on all 20 cards is heavy. It adds a lot of lines to the grid.</li>
+  </ul>
+  <div class="row" id="cur"></div>
+</section>
+
+<!-- A -->
+<section class="v">
+  <div class="vh"><span class="tag">A</span><h2>Shelf</h2></div>
+  <p class="why">Photo on a soft grey square, like a product on a shelf. Storage sits on the photo. A round add button sits in the photo corner. The text below is short and quiet.</p>
+  <ul class="look">
+    <li><span class="m ok">1</span>The grey square frames the photo, so each product reads as one item.</li>
+    <li><span class="m ok">2</span>The photo and the text share one left edge.</li>
+    <li><span class="m ok">3</span>Storage has a colour dot on the photo. The pack size and origin are one plain line.</li>
+    <li><span class="m ok">4</span>One small round button. It turns green with a tick when the product is added.</li>
+  </ul>
+  <div class="row" id="a"></div>
+</section>
+
+<!-- B -->
+<section class="v">
+  <div class="vh"><span class="tag">B</span><h2>Spec sheet</h2></div>
+  <p class="why">For trade buyers who compare items. A thin colour bar on top shows storage. Pack, origin and storage sit in a small table. The add action is a quiet row at the bottom of the card.</p>
+  <ul class="look">
+    <li><span class="m ok">1</span>A hairline border holds the photo, text and action together.</li>
+    <li><span class="m ok">2</span>All text lines up inside the card.</li>
+    <li><span class="m ok">3</span>Each fact has a label (Pack, Origin, Storage), so buyers can scan down a row of cards.</li>
+    <li><span class="m ok">4</span>The add action is a flat row with a plus sign, so it does not look like a big button.</li>
+  </ul>
+  <div class="row" id="b"></div>
+</section>
+
+<!-- C -->
+<section class="v">
+  <div class="vh"><span class="tag">C</span><h2>Quick add by the case</h2></div>
+  <p class="why">Resorts buy by the case, so the card asks how many cases. The photo is on a white tile inside a grey card. Storage is a coloured word next to the brand.</p>
+  <ul class="look">
+    <li><span class="m ok">1</span>The grey card holds everything. The white tile makes the pack photo stand out.</li>
+    <li><span class="m ok">2</span>One inner edge for the photo and the text.</li>
+    <li><span class="m ok">3</span>Storage is a coloured word on the brand line. It does not use a chip.</li>
+    <li><span class="m ok">4</span>A case count and an add button. The quote list gets the number of cases.</li>
+  </ul>
+  <div class="row" id="c"></div>
+</section>
+
+<script>
+const P=[
+  {br:'Emborg',name:'American with Cheddar, sliced',pk:'24 × 200 g',or:'Austria',st:'Chilled',c:'var(--chill)',img:'em-american-cheddar-slices.webp'},
+  {br:'Emborg',name:'Corn on the Cob, 4 whole',pk:'12 × 950 g',or:'Denmark',st:'Frozen',c:'var(--frozen)',img:'em-4-whole-corn-on-the-cob.webp'},
+  {br:'IOEC',name:'Apples',pk:'[PACK]',or:'South Africa',st:'Fresh',c:'var(--fresh)',img:'apples.webp'}
+];
+const pk=p=>p.pk+' · '+p.or;
+const M=(n,x,y)=>`<span class="pin m" style="left:${x};top:${y}">${n}</span>`;
+cur.innerHTML=P.map((p,i)=>`<article class="card">
+  <div class="img"><img src="${p.img}" alt="${p.br} ${p.name}"></div>
+  <div class="meta"><p class="br">${p.br}</p><h3>${p.name}</h3><div class="chips"><span>${pk(p)}</span><span class="st">${p.st}</span></div></div>
+  <button class="add" type="button">Add to quote</button></article>`).join('');
+a.innerHTML=P.map(p=>`<article class="a-card" style="--c:${p.c}">
+  <div class="a-img"><span class="a-st"><i></i>${p.st}</span><img src="${p.img}" alt="${p.br} ${p.name}">
+  <button class="a-add" type="button" aria-label="Add ${p.name} to quote">+</button></div>
+  <div><p class="a-br">${p.br}</p><h3>${p.name}</h3><p class="a-pk">${pk(p)}</p></div></article>`).join('');
+b.innerHTML=P.map(p=>`<article class="b-card" style="--c:${p.c}"><div class="b-band"></div>
+  <div class="b-img"><img src="${p.img}" alt="${p.br} ${p.name}"></div>
+  <div class="b-body"><p class="b-br">${p.br}</p><h3>${p.name}</h3>
+  <dl class="b-spec"><dt>Pack</dt><dd>${p.pk}</dd><dt>Origin</dt><dd>${p.or}</dd><dt>Storage</dt><dd><i></i>${p.st}</dd></dl></div>
+  <button class="b-add" type="button"><span>Add to quote</span><b>+</b></button></article>`).join('');
+c.innerHTML=P.map(p=>`<article class="c-card" style="--c:${p.c}">
+  <div class="c-img"><img src="${p.img}" alt="${p.br} ${p.name}"></div>
+  <div class="c-body"><div class="c-top"><span class="c-br">${p.br}</span><span class="c-st">${p.st}</span></div><h3>${p.name}</h3><p class="c-pk">${pk(p)}</p></div>
+  <div class="c-act"><div class="c-qty"><button type="button" aria-label="Fewer cases">−</button><span>1 case</span><button type="button" aria-label="More cases">+</button></div>
+  <button class="c-add" type="button">Add</button></div></article>`).join('');
+{const k=cur.querySelector('.card');[['.img',1,'calc(100% - 30px)',8],['.meta',2,'-30px',18],['.chips',3,'-30px',2],['.add',4,'-30px',10]].forEach(([q,n,x,dy])=>{const e=k.querySelector(q);k.insertAdjacentHTML('beforeend',M(n,x,(e.offsetTop+dy)+'px'))})}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.a-add,.b-add,.c-add,.add,.c-qty button');if(!t)return;
+  if(t.closest('.c-qty')){const s=t.parentNode.querySelector('span');let n=parseInt(s.textContent)+(t.textContent==='+'?1:-1);n=Math.max(1,n);s.textContent=n+(n===1?' case':' cases');return}
+  const on=t.classList.toggle('in');
+  if(t.classList.contains('a-add'))t.textContent=on?'✓':'+';
+  else if(t.classList.contains('b-add'))t.innerHTML=on?'<span>Added to quote</span><b>✓</b>':'<span>Add to quote</span><b>+</b>';
+  else if(t.classList.contains('c-add'))t.textContent=on?'Added':'Add';
+  else t.textContent=on?'Added to quote':'Add to quote';
+});
+</script>
+</body>
+</html>
