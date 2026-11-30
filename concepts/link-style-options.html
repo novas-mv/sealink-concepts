@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealink · homepage links: options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--n:#1B1464;--soft:#5B5A6E;--line:#E3E4EA;--band:#F5F6F8;--tint:#E7EAF6;--r:#F03010;--ok:#1E7343}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color-scheme:light;font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;color:#2B2A3A;padding:36px clamp(16px,3vw,48px) 80px}
+h1{font-size:26px;font-weight:500;color:var(--n)}
+.lede{color:var(--soft);margin-top:6px;max-width:80ch}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;align-items:start}
+@media (max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col h2{font-size:18px;font-weight:500;color:var(--n)}
+.col .sub{font-size:14px;color:var(--soft);margin:2px 0 12px;min-height:3em}
+.look{display:grid;gap:6px;font-size:14px;padding:0;margin-bottom:14px}
+.look li{list-style:none;display:flex;gap:8px}
+.m{flex:none;width:20px;height:20px;border-radius:50%;background:var(--r);color:#fff;font-size:11px;font-weight:600;display:inline-grid;place-items:center}
+.m.ok{background:var(--ok)}
+.pg{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.s{position:relative;padding:26px 24px}
+.s.band{background:var(--band)}
+.s .lab{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.s h3{font-size:22px;font-weight:500;color:var(--n);letter-spacing:-.02em;line-height:1.2;max-width:18ch}
+.s p{font-size:14.5px;color:var(--soft);margin-top:6px}
+.s .go{margin-top:18px}
+.pin{position:absolute;right:10px;top:10px}
+/* now */
+.lnk{font-weight:500;color:var(--n);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px}
+.lnk::after{content:" \2192"}
+/* A: secondary button */
+.b2{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;background:var(--tint);color:var(--n);font-weight:500;text-decoration:none;transition:background .2s}
+.band .b2{background:#fff}
+.b2:hover{background:#D9DDF1}.band .b2:hover{background:var(--tint)}
+.b2 svg{width:16px;height:16px;transition:transform .25s}
+.b2:hover svg{transform:translateX(3px)}
+/* B: text with round arrow */
+.ar{display:inline-flex;align-items:center;gap:12px;color:var(--n);font-weight:500;text-decoration:none}
+.ar i{width:36px;height:36px;border-radius:50%;background:var(--n);display:grid;place-items:center;transition:transform .25s}
+.ar i svg{width:15px;height:15px}
+.ar:hover i{transform:translateX(3px)}
+</style>
+</head>
+<body>
+<h1>Homepage links: button or arrow?</h1>
+<p class="lede">The homepage has 3 links: "About Sealink" (hero), "See all products" (range, grey band) and "See our brands" (producers, grey band). Hover over each one to see its hover state.</p>
+<div class="cols" id="cols"></div>
+<script>
+const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const ARW=ARR.replace('currentColor','#fff');
+const S=[['Hero','','A family business bringing food to the Maldives since 1994.','About Sealink'],['Frozen, chilled and fresh','band','Frozen, chilled and fresh food from our own cold store.','See all products'],['Producers','band','The producers behind our range.','See our brands']];
+const C=[
+ {h:'Now · underlined text link',sub:'A thin underline with an arrow character.',look:[['m','1','The underline looks like body text, so the next step is easy to miss.'],['m','2','The arrow is a text character and sits tight against the word.'],['m','3','The site has pill buttons everywhere else, so these links feel like a different system.']],
+  go:t=>`<a class="lnk" href="#">${t}</a>`},
+ {h:'Option A · secondary button',sub:'A soft pill button: light blue on white, white on the grey band. Navy text and an arrow icon.',look:[['m ok','1','It reads as an action, the same as "Find the outlet".'],['m ok','2','The arrow is an icon with space before it. It moves on hover.'],['m ok','3','Same pill shape as the main navy buttons, but quieter, so the navy buttons still lead.']],
+  go:t=>`<a class="b2" href="#">${t}${ARR}</a>`},
+ {h:'Option B · text with round arrow',sub:'Plain navy text with a navy circle arrow, the same arrow as the product card hover.',look:[['m ok','1','No underline. The circle makes the link easy to see.'],['m ok','2','The arrow matches the product cards, so one arrow means "go" across the site.'],['m','3','It is a third style next to the navy and outline buttons.']],
+  go:t=>`<a class="ar" href="#">${t}<i>${ARW}</i></a>`}
+];
+cols.innerHTML=C.map(c=>`<div class="col"><h2>${c.h}</h2><p class="sub">${c.sub}</p><ul class="look">${c.look.map(([k,n,t])=>`<li><span class="${k}">${n}</span>${t}</li>`).join('')}</ul>
+ <div class="pg">${S.map(([lab,cls,h,t],i)=>`<div class="s ${cls}"><div class="lab">${lab}</div><h3>${h}</h3><div class="go">${c.go(t)}</div>${i===1?`<span class="pin ${c.look[0][0]}">1</span>`:''}</div>`).join('')}</div></div>`).join('');
+</script>
+</body>
+</html>

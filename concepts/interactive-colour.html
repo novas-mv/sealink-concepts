@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealink · clickable vs text colour</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--n:#1B1464;--soft:#5B5A6E;--line:#E3E4EA;--band:#F5F6F8;--r:#F03010;--ok:#1E7343}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light}
+body{background:#fff;font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;color:#2B2A3A;padding:36px clamp(16px,3vw,48px) 80px}
+h1.t{font-size:26px;font-weight:500;color:var(--n)}
+.lede{color:var(--soft);margin-top:6px;max-width:84ch}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;align-items:start}
+@media (max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col>h2{font-size:18px;font-weight:500;color:#1B1464}
+.col>.sub{font-size:14px;color:var(--soft);margin:2px 0 12px;min-height:4.5em}
+.look{display:grid;gap:6px;font-size:14px;padding:0;margin-bottom:14px}
+.look li{list-style:none;display:flex;gap:8px}
+.m{flex:none;width:20px;height:20px;border-radius:50%;background:var(--r);color:#fff;font-size:11px;font-weight:600;display:inline-grid;place-items:center}
+.m.ok{background:var(--ok)}
+.sw{display:flex;gap:10px;margin-bottom:12px;font-size:13px;color:var(--soft)}
+.sw span{display:inline-flex;align-items:center;gap:6px}
+.sw i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+/* the mock: every colour comes from --text (headings, names) and --act (clickable) */
+.mock{border:1px solid var(--line);border-radius:12px;overflow:hidden;--act-soft:color-mix(in srgb,var(--act) 12%,white)}
+.mock .nav{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.mock .nav b{font-weight:600;letter-spacing:.18em;color:var(--text);font-size:13px}
+.mock .nav a{color:var(--nav);font-weight:500}
+.mock .nav a.on{box-shadow:inset 0 -2px 0 var(--nav);padding-bottom:4px}
+.mock .nav .q{margin-left:auto;white-space:nowrap;background:var(--nav);color:#fff;border-radius:999px;padding:7px 14px;font-weight:500;font-size:13px}
+.mock .sec{padding:24px 18px;position:relative}
+.mock .sec.band{background:var(--band)}
+.mock h3{font-size:24px;font-weight:500;line-height:1.15;letter-spacing:-.02em;color:var(--text)}
+.mock p{font-size:14.5px;color:#3A3A48;margin-top:8px}
+.mock .acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.mock .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--act);color:#fff;font-weight:500;font-size:14px}
+.mock .btn.soft{background:color-mix(in srgb,var(--nav) 12%,white);color:var(--nav)}
+.mock .band .btn.soft{background:#fff}
+.mock .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.mock .chips span{height:30px;padding:0 12px;border-radius:999px;background:var(--band);display:inline-flex;align-items:center;font-size:13px;color:#2B2A3A}
+.mock .chips span.on{background:var(--nav);color:#fff}
+.mock .card{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;background:var(--band);border-radius:12px;padding:10px;margin-top:14px}
+.mock .card.hov{background:color-mix(in srgb,var(--nav) 10%,white)}
+.mock .card img{width:72px;height:72px;object-fit:contain;mix-blend-mode:multiply}
+.mock .card small{display:block;font-size:12px;color:var(--soft)}
+.mock .card b{font-weight:500;color:var(--text);font-size:15px}
+.mock .card i{width:30px;height:30px;border-radius:50%;background:var(--act);display:grid;place-items:center;opacity:0}
+.mock .card.hov i{opacity:1}
+.mock .card i svg{width:13px;height:13px}
+.mock .lab{font-size:11px;color:var(--soft);margin-top:6px}
+.mock .lnk{color:var(--act);font-weight:500;font-size:14px;display:inline-block;margin-top:12px}
+.mock .pin{position:absolute;right:10px;top:10px}
+</style>
+</head>
+<body>
+<h1 class="t">Clickable parts vs plain text: 2 colour options</h1>
+<p class="lede">Now, headings, product names, buttons, links and the nav are all the same navy, so you cannot see what you can click. Each mock shows the nav, a heading with buttons, filter chips and a product card. The bottom card shows its hover state.</p>
+<div class="cols" id="cols"></div>
+<script>
+const AR='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const C=[
+ {h:'Now',text:'#1B1464',act:'#1B1464',nav:'#1B1464',sw:[['Text','#1B1464'],['Clickable','#1B1464']],sub:'Headings, names and everything you can click use the same navy.',
+  look:[['m','1','The headline and the "Find products" button are the same colour, so the button does not stand out.'],['m','2','The nav links look like the headings.'],['m','3','The product name and the arrow are the same navy, so nothing says "this card is clickable".']]},
+ {h:'Option 1 · Ink text, navy for actions',text:'#1E1E2A',act:'#1B1464',nav:'#1B1464',sw:[['Text','#1E1E2A'],['Clickable','#1B1464']],sub:'Headings and product names change to ink: a near-black with a slight blue tint. Navy is kept only for things you can click. No new colour.',
+  look:[['m ok','1','Ink headings and navy buttons now look different, so the buttons stand out.'],['m ok','2','Navy now means "you can click this" everywhere: nav, buttons, links, chosen chips.'],['m ok','3','The brand navy stays. The page looks calmer, but the difference is small.']]},
+ {h:'Option 2 · Navy, dark Sealink red for main actions',text:'#1B1464',act:'#B4230D',nav:'#1B1464',sw:[['Text','#1B1464'],['Main action','#B4230D'],['Other clickable','#1B1464']],sub:'A darker version of the logo red, only on main action buttons, text links and the card arrow. The nav, soft buttons and chips stay navy.',
+  look:[['m ok','1','The main button on each section is the only red there, so it stands out at once.'],['m ok','2','The nav, chips and soft buttons stay navy, so red stays rare and means "do this next".'],['m ok','3','White text on this red reads well: 6.6 to 1 (the rule is 4.5 to 1).']]}
+];
+const mock=c=>`<div class="mock" style="--text:${c.text};--act:${c.act};--nav:${c.nav}">
+ <div class="nav"><b>SEALINK</b><a>Brands</a><a class="on">Products</a><span class="q">Request a quote</span></div>
+ <div class="sec"><h3>A family business bringing food to the Maldives since 1994.</h3><p>We import fresh, chilled and frozen food for resorts, hotels and restaurants.</p><div class="acts"><span class="btn">Find products</span><span class="btn soft">About Sealink</span></div></div>
+ <div class="sec band"><h3 style="font-size:20px">Frozen, chilled and fresh food.</h3><div class="chips"><span>Frozen</span><span class="on">Chilled</span><span>Fresh</span></div>
+  <div class="card"><img src="products/em-american-cheddar-slices.webp" alt=""><div><small>Emborg</small><b>American Slices, Cheddar</b></div><i>${AR}</i></div>
+  <div class="card hov"><img src="products/em-unsalted-butter.webp" alt=""><div><small>Emborg</small><b>Butter unsalted</b></div><i>${AR}</i></div>
+  <p class="lab">Bottom card: hover state</p><a class="lnk">See our brands →</a></div></div>`;
+cols.innerHTML=C.map(c=>`<div class="col"><h2>${c.h}</h2><p class="sub">${c.sub}</p><div class="sw">${c.sw.map(([l,v])=>`<span style="--c:${v}"><i></i>${l} ${v}</span>`).join('')}</div><ul class="look">${c.look.map(([k,n,t])=>`<li><span class="${k}">${n}</span>${t}</li>`).join('')}</ul>${mock(c)}</div>`).join('');
+</script>
+</body>
+</html>

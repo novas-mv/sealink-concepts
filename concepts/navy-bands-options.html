@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealink · Brands page: two navy bands</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--n:#1B1464;--soft:#5B5A6E;--line:#E3E4EA;--band:#F5F6F8;--tint:#E7EAF6;--r:#F03010;--ok:#1E7343}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light}
+body{background:#fff;font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;color:#2B2A3A;padding:36px clamp(16px,3vw,48px) 80px}
+h1.t{font-size:26px;font-weight:500;color:var(--n)}
+.lede{color:var(--soft);margin-top:6px;max-width:84ch}
+.opt{margin-top:44px}
+.opt>h2{font-size:18px;font-weight:500;color:var(--n)}
+.look{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;padding:0;margin:8px 0 14px}
+.look li{list-style:none;display:flex;gap:8px;max-width:50ch}
+.m{flex:none;width:20px;height:20px;border-radius:50%;background:var(--r);color:#fff;font-size:11px;font-weight:600;display:inline-grid;place-items:center}
+.m.ok{background:var(--ok)}
+.pg{border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+.pin{position:absolute;right:12px;z-index:2}
+/* IOEC block */
+.io{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,.9fr);gap:44px;align-items:center;padding:52px 48px}
+.io .lg{width:160px;height:56px;background:var(--c);-webkit-mask:url(assets/brands/ioec.png) left center/contain no-repeat;mask:url(assets/brands/ioec.png) left center/contain no-repeat}
+.io small{font-size:13px;color:var(--s)}
+.io h3{font-size:26px;font-weight:500;line-height:1.18;color:var(--h);margin-top:6px}
+.io p{font-size:14.5px;margin-top:10px;color:var(--b)}
+.io .go{display:inline-flex;margin-top:18px;height:40px;align-items:center;padding:0 16px;border-radius:999px;background:var(--btn);color:var(--btnt);font-weight:500;font-size:14px}
+.io img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.navy{--c:#fff;--s:#A9A5D6;--h:#fff;--b:#D9D7EF;--btn:#fff;--btnt:var(--n);background:var(--n)}
+.lite{--c:var(--n);--s:var(--soft);--h:var(--n);--b:#3A3A48;--btn:#fff;--btnt:var(--n)}
+.wrap{padding:24px 48px 0}
+.card{border-radius:18px;background:var(--tint)}
+.card .io{padding:40px}
+.other{padding:44px 48px}
+.other h3{font-size:24px;font-weight:500;color:var(--n)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.tiles span{height:70px;border-radius:10px;background:var(--band);display:grid;place-items:center;font-size:12px;color:var(--soft)}
+.ft{padding:36px 48px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;font-size:13.5px}
+.ft b{display:block;font-weight:500;margin-bottom:8px}
+.ft.dk{background:var(--n);color:#D9D7EF}.ft.dk b{color:#fff}
+.ft.lt{background:var(--band);color:#3A3A48;border-top:1px solid var(--line)}.ft.lt b{color:var(--n)}
+.ft img{height:30px;margin-bottom:12px}
+@media (max-width:900px){.io{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<h1 class="t">Brands page: the two navy bands</h1>
+<p class="lede">The end of the Brands page has a navy IOEC section, then a short white section, then the navy footer. Each mock shows that same stretch of the page.</p>
+<div id="app"></div>
+<script>
+const io=(cls)=>`<div class="io ${cls}"><div class="lg" role="img" aria-label="IOEC"></div><div><small>Partner since 1998</small><h3>Our oldest partner: apples and oranges from South Africa.</h3><p>We have worked with IOEC in South Africa on our fruit imports since 1998.</p><span class="go">See our fresh fruit →</span></div><img src="assets/photos/life-fruit.webp" alt=""></div>`;
+const other=`<div class="other"><h3>Other brands we carry</h3><div class="tiles"><span>[BRAND 1 LOGO]</span><span>[BRAND 2 LOGO]</span><span>[BRAND 3 LOGO]</span><span>[BRAND 4 LOGO]</span></div></div>`;
+const ft=(cls,logo)=>`<div class="ft ${cls}"><div><img src="${logo}" alt=""><br>Head office<br>G. Fanas, 5th floor, Ameenee Magu, Malé</div><div><b>Contact</b>+960 333 2933<br>Mobile 777 5548</div><div><b>Sealink</b>Meatplus outlet<br>Contact<br>Legal</div></div>`;
+const O=[
+ {h:'Now',look:[['m','1','Two full-width navy bands sit close together: IOEC and the footer.'],['m','2','The short white section between them looks squeezed.']],
+  html:`<div class="pg"><span class="pin m" style="top:12px">1</span>${io('navy')}${other}<span class="pin m" style="bottom:110px">2</span>${ft('dk','assets/sealink-logo-white-red-a.svg')}</div>`},
+ {h:'Option A · IOEC as a light card, footer stays navy',look:[['m ok','1','IOEC becomes a light navy card inside the white page. The logo turns navy. Only the footer is a navy band.'],['m ok','2','The white page runs from the brand cards to the footer with no break.']],
+  html:`<div class="pg"><div class="wrap"><div class="card">${io('lite')}</div></div>${other}${ft('dk','assets/sealink-logo-white-red-a.svg')}</div>`},
+ {h:'Option B · IOEC stays navy, footer turns light',look:[['m ok','1','IOEC keeps its strong navy band. The footer becomes light grey with navy text.'],['m','2','The footer then looks different from every other page, so the change goes on all pages.']],
+  html:`<div class="pg">${io('navy')}${other}${ft('lt','assets/sealink-logo-trace.svg')}</div>`}
+];
+app.innerHTML=O.map(o=>`<section class="opt"><h2>${o.h}</h2><ul class="look">${o.look.map(([c,n,t])=>`<li><span class="${c}">${n}</span>${t}</li>`).join('')}</ul>${o.html}</section>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealink · leadership cards: icon options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--n:#1B1464;--soft:#5B5A6E;--line:#E3E4EA;--r:#F03010;--ok:#1E7343}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light}
+body{background:#fff;font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;color:#2B2A3A;padding:36px clamp(16px,3vw,48px) 80px}
+h1{font-size:26px;font-weight:500;color:var(--n)}
+.lede{color:var(--soft);margin-top:6px;max-width:84ch}
+.opt{margin-top:40px}
+.opt>h2{font-size:18px;font-weight:500;color:var(--n)}
+.look{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;padding:0;margin:8px 0 14px}
+.look li{list-style:none;display:flex;gap:8px;max-width:52ch}
+.m{flex:none;width:20px;height:20px;border-radius:50%;background:var(--r);color:#fff;font-size:11px;font-weight:600;display:inline-grid;place-items:center}
+.m.ok{background:var(--ok)}
+.navy{background:var(--n);border-radius:14px;padding:44px 40px;position:relative}
+.navy h3.t{font-size:34px;font-weight:500;color:#fff;letter-spacing:-.02em}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+@media (max-width:860px){.people{grid-template-columns:minmax(0,1fr)}}
+.p{background:rgba(255,255,255,.06);border-radius:14px;padding:28px;color:#D9D7EF;position:relative}
+.p h4{font-size:22px;font-weight:500;color:#fff}
+.p .role{font-size:14.5px;color:#A9A5D6;margin-top:4px}
+.p p{font-size:15px;margin-top:12px}
+.pin{position:absolute;right:12px;top:12px}
+/* A monogram */
+.mono{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:500;letter-spacing:.02em;margin-bottom:20px}
+/* B role icon */
+.ico{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--n);display:grid;place-items:center;margin-bottom:20px}
+.ico svg{width:24px;height:24px}
+.yr{font-size:72px;line-height:1;font-weight:500;letter-spacing:-.045em;color:rgba(255,255,255,.22);margin-bottom:18px}
+.yr small{display:block;font-size:13px;letter-spacing:0;font-weight:500;color:#A9A5D6;margin-top:8px}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:4px}
+.head .ico{margin:0}
+</style>
+</head>
+<body>
+<h1>Leadership cards: 3 options</h1>
+<p class="lede">The leadership cards on About have only text, so the navy section looks plain. Each option adds one small mark per person. No photos are needed.</p>
+<div id="app"></div>
+<script>
+const P=[['Reena Moosa','Managing Director · joined in 2006','Reena oversees the Finance and Accounts Department.','RM','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>'],
+ ['Dheena Moosa','Director, Operations, Sales and Marketing · joined in 2009','Dheena oversees the Operations, Sales and Marketing Department.','DM','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>']];
+const O=[
+ {h:'Now',look:[['m','1','Two text-only cards on navy. Nothing breaks up the text.'],['m','2','The name and role are the only hint of who the person is.']],mark:()=>'',lay:'top'},
+ {h:'Option A · Initials',look:[['m ok','1','A soft circle with initials at the top of each card.'],['m','2','Both people share the surname Moosa, so "RM" and "DM" look almost the same.']],mark:p=>`<div class="mono">${p[3]}</div>`,lay:'top'},
+ {h:'Option B · Role icon',look:[['m ok','1','A white circle with an icon for the area each person runs: finance (a chart) and operations (a truck).'],['m ok','2','The same round icons as the timeline on this page, so the page feels like one design.']],mark:p=>`<div class="ico">${p[4]}</div>`,lay:'side'},
+ {h:'Option C · Big join year',look:[['m ok','1','The year each person joined, large and faint, at the top of the card: 2006 and 2009.'],['m ok','2','The same big year style as the timeline above, and it tells a fact. No icons to choose.']],mark:p=>`<div class="yr">${p[1].match(/\d{4}/)[0]}<small>Joined Sealink</small></div>`,lay:'top'}
+];
+app.innerHTML=O.map((o,k)=>`<section class="opt"><h2>${o.h}</h2><ul class="look">${o.look.map(([c,n,t])=>`<li><span class="${c}">${n}</span>${t}</li>`).join('')}</ul>
+ <div class="navy"><h3 class="t">Leadership</h3><div class="people">${P.map((p,i)=>`<article class="p">${i===0?`<span class="pin ${o.look[0][0]}">1</span>`:''}${o.lay==='side'&&k===2?`<div class="head">${o.mark(p)}<div><h4>${p[0]}</h4><p class="role">${p[1]}</p></div></div>`:`${o.mark(p)}<h4>${p[0]}</h4><p class="role">${k===3?p[1].split(' · ')[0]:p[1]}</p>`}<p>${p[2]}</p></article>`).join('')}</div></div></section>`).join('');
+</script>
+</body>
+</html>
