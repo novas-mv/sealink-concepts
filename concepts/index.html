@@ -1046,6 +1046,8 @@ body.bare #bar{display:none}
 [data-v="paper"] .io-since{color:var(--soft)}
 [data-v="paper"] .io-mark{display:block;width:200px;height:72px;background:var(--n);-webkit-mask:var(--logo) left center/contain no-repeat;mask:var(--logo) left center/contain no-repeat}
 @media (max-width:860px){[data-v="paper"] .ioec .w{padding:28px;margin-inline:var(--pad);max-width:none}[data-v="paper"] .io-logo{height:auto}[data-v="paper"] .io-mark{width:150px;height:54px}}
+/* phone numbers: a finger-size tap area */
+#site a[href^="tel:"]:not(.btn){display:inline-flex;align-items:center;min-height:44px}
 /* contact: one Meatplus outlet at the top */
 [data-v="paper"] .ct-top{padding-bottom:48px}
 [data-v="paper"] .mpo{padding-bottom:104px}
@@ -1700,7 +1702,7 @@ html.mo-more [data-v="paper"] :is(.btn,.pd-back,.pd-cat,.pl-chip,.pd-packs>*,.pc
   };
   const par=()=>{if(mode!=='more')return;const vh=innerHeight;
     site.querySelectorAll('main section:not(.hero) .ph.pic img').forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
-      im.style.setProperty('--py',(((r.top+r.height/2)-vh/2)*-0.06).toFixed(1)+'px')})};
+      const lim=r.height*0.045,v=((r.top+r.height/2)-vh/2)*-0.06;im.style.setProperty('--py',Math.max(-lim,Math.min(lim,v)).toFixed(1)+'px')})};
   const apply=()=>{document.documentElement.classList.add('mo-more');prep();par()};
   new MutationObserver(()=>prep()).observe(site,{childList:true,subtree:true});
   addEventListener('scroll',par,{passive:true});addEventListener('resize',par);
