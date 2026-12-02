@@ -537,6 +537,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease,ease),transform .8s var(--ease,ease)}
 .rv.in{opacity:1;transform:none}
 #site>div{animation:pagein .45s ease both}
+/* the view transition does the fade instead; both at once double-fades the header */
+#site>div.vt{animation:none}
 @keyframes pagein{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
@@ -1555,11 +1557,24 @@ function go(o){const s={...state(),...o};
   if(FINAL_ONLY.includes(s.p)&&s.v!=='final'){if(o.v)s.p='home';else s.v='final'}
   if(s.p!=='product'){s.i=null}
   location.hash=`p=${s.p}${s.i!=null?'&i='+s.i:''}${s.bare?'&bare':''}`}
+/* Page change: the View Transitions API cross-fades the old page into the new one.
+   The sticky header has its own transition name, so it stays still while the content below fades and rises.
+   Falls back to a plain swap in older browsers and for reduced motion. */
+let PREV=null;
 function render(){
-  const s=state(), el=document.getElementById('site'); CUR=s;
+  const s=state(), same=PREV&&PREV.p===s.p&&PREV.i===s.i;
+  const first=!PREV; PREV=s;
+  if(first||same||RM.matches||!document.startViewTransition||document.visibilityState!=='visible'){draw(s);return}
+  document.documentElement.classList.add('pg-vt');
+  const vt=document.startViewTransition(()=>draw(s,true));
+  vt.ready.catch(()=>{});
+  vt.finished.finally(()=>document.documentElement.classList.remove('pg-vt'));
+}
+function draw(s,vt){
+  const el=document.getElementById('site'); CUR=s;
   el.dataset.v=s.v; el.dataset.p=s.p; document.body.classList.toggle('bare',s.bare);
   const html=PAGES[s.p](s.v==='final'?'paper':s.v,s);
-  el.innerHTML=s.v==='final'?`<div data-v="paper">${html}</div>`:html;
+  el.innerHTML=s.v==='final'?`<div data-v="paper"${vt?' class="vt"':''}>${html}</div>`:html;
   document.querySelectorAll('[data-set-v]').forEach(a=>a.setAttribute('aria-current',a.dataset.setV===s.v));
   document.querySelectorAll('[data-set-p]').forEach(a=>a.setAttribute('aria-current',a.dataset.setP===s.p));
   document.title=`Sealink · ${s.p}`;
@@ -1670,6 +1685,20 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('#site .pc');if(c&&e.key==='Enter')c.click()});
 addEventListener('hashchange',render); addEventListener('resize',()=>document.querySelectorAll('#site .tabs [role=tablist]').forEach(moveInd)); render();
 </script>
+<!-- Page transitions between nav pages (see render). -->
+<style>
+@media (prefers-reduced-motion:no-preference){
+html.pg-vt #site .hd{view-transition-name:site-hd}
+/* only the new header is shown: two stacked header snapshots read as a doubled, misaligned nav */
+::view-transition-group(site-hd){animation:none}
+::view-transition-old(site-hd){display:none}
+::view-transition-new(site-hd){animation:none}
+::view-transition-old(root){animation:pg-out .22s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:pg-in .5s cubic-bezier(.22,.7,.2,1) both .08s}
+@keyframes pg-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes pg-in{from{opacity:0;transform:translateY(14px)}}
+}
+</style>
 <!-- Motion: staggered reveals, a hero entrance, gentle photo parallax and button press (off for reduced motion). -->
 <style>
 @media (prefers-reduced-motion:no-preference){
