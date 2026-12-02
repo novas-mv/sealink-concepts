@@ -212,7 +212,7 @@ const SORT=(a,b)=>a.name.localeCompare(b.name)||(a.pack||'').localeCompare(b.pac
 const ALL=window.SL_PRODUCTS.slice().sort(SORT).map((p,i)=>({...p,i}));
 const CATS=[...new Set(window.SL_PRODUCTS.map(p=>p.cat))], STS=['Frozen','Chilled','Fresh','Dry'];
 const img=p=>{const s=p.img?'../products/'+p.img:p.ph?p.ph+'.webp':'';return s?`<img src="${s}" alt="" loading="lazy">`:`<div class="noimg"><span><b>${p.brand||p.cat}</b>Photo to come</span></div>`};
-const href=p=>`../index.html#v=paper&p=product&i=${p.i}`;
+const href=p=>`../../final/#p=product&i=${p.i}`;
 const stw=p=>`<span class="stw" style="--c:var(--${p.st})"><i></i>${p.st==='Dry'?'Dry store':p.st}</span>`;
 const pkline=p=>[p.pack,p.origin].filter(Boolean).join(' · ');
 let O='A', S={st:[],cat:[],br:[],q:'',pg:1};
